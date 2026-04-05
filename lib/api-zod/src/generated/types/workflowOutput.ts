@@ -15,6 +15,14 @@ import type { WorkflowStage } from "./workflowStage";
 export interface WorkflowOutput {
   /** Bullet points explaining how each major inference was derived from the input */
   analysisDerivation: string[];
+  /** Short category label for the workflow type (2-4 words, from a constrained set) */
+  processType: string;
+  /** Single sentence identifying the dominant structural problem in the current process */
+  primaryFailureMode: string;
+  /** Optional inferences about the business context (2-4 items) */
+  assumptions?: string[];
+  /** Concrete operational benefits enabled by the recommended improvements (3-4 items) */
+  outcomes: string[];
   workflowSummary: string;
   workflowStages: WorkflowStage[];
   processFlow: ProcessStep[];

@@ -39,6 +39,10 @@ export interface Improvement {
 
 export interface WorkflowOutput {
   analysisDerivation: string[];
+  processType: string;
+  primaryFailureMode: string;
+  assumptions?: string[];
+  outcomes: string[];
   workflowSummary: string;
   workflowStages: WorkflowStage[];
   processFlow: ProcessStep[];

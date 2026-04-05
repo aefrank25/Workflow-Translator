@@ -233,6 +233,40 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
           />
           <div className="px-6 py-5">
             <p className="text-sm text-foreground leading-relaxed">{output.workflowSummary}</p>
+
+            {/* Meta block: Process Type, Primary Failure Mode, Assumptions */}
+            {(output.processType || output.primaryFailureMode || (output.assumptions && output.assumptions.length > 0)) && (
+              <div className="mt-5 pt-4 border-t border-border/60 space-y-3">
+                <div className="flex flex-wrap gap-4">
+                  {output.processType && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Process Type</span>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
+                        {output.processType}
+                      </span>
+                    </div>
+                  )}
+                  {output.primaryFailureMode && (
+                    <div className="flex items-start gap-2 min-w-0">
+                      <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground shrink-0 mt-0.5">Primary Failure</span>
+                      <span className="text-xs text-foreground leading-relaxed">{output.primaryFailureMode}</span>
+                    </div>
+                  )}
+                </div>
+                {output.assumptions && output.assumptions.length > 0 && (
+                  <div className="flex items-start gap-2">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground shrink-0 mt-0.5">Assumptions</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {output.assumptions.map((a, i) => (
+                        <span key={i} className="inline-flex items-center px-2 py-0.5 rounded-md bg-muted/60 border border-border text-[11px] text-muted-foreground">
+                          {a}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </SectionCard>
 
@@ -539,6 +573,38 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
           </div>
         </SectionCard>
       </div>
+
+      {/* What This Enables (unnumbered, after Section 07) */}
+      {output.outcomes && output.outcomes.length > 0 && (
+        <div className="mt-4 rounded-xl border border-border bg-card overflow-hidden shadow-sm">
+          <div className="px-6 pt-5 pb-4 border-b border-border/60">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="text-muted-foreground">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                  <polyline points="16 7 22 7 22 13" />
+                </svg>
+              </span>
+              <span className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground">
+                Expected Outcomes
+              </span>
+            </div>
+            <h2 className="text-base font-semibold text-foreground">What This Enables</h2>
+          </div>
+          <div className="px-6 py-5">
+            <ul className="space-y-2.5">
+              {output.outcomes.map((outcome, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    {i + 1}
+                  </span>
+                  <span className="text-sm text-foreground leading-relaxed">{outcome}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
 
       {/* Report footer */}
       <div className="mt-8 pt-5 border-t border-border flex items-center justify-between">

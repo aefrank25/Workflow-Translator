@@ -182,6 +182,22 @@ components:
           description: Bullet points explaining how each major inference was derived from the input
           items:
             type: string
+        processType:
+          type: string
+          description: Short category label for the workflow type (2-4 words, from a constrained set)
+        primaryFailureMode:
+          type: string
+          description: Single sentence identifying the dominant structural problem in the current process
+        assumptions:
+          type: array
+          description: Optional inferences about the business context (2-4 items)
+          items:
+            type: string
+        outcomes:
+          type: array
+          description: Concrete operational benefits enabled by the recommended improvements (3-4 items)
+          items:
+            type: string
         workflowSummary:
           type: string
         workflowStages:
@@ -208,6 +224,9 @@ components:
             $ref: "#/components/schemas/Improvement"
       required:
         - analysisDerivation
+        - processType
+        - primaryFailureMode
+        - outcomes
         - workflowSummary
         - workflowStages
         - processFlow

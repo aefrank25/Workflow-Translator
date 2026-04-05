@@ -11,6 +11,10 @@ Return a JSON object with exactly this structure:
   "analysisDerivation": [
     "3–6 bullet points. Each one traces a specific signal in the input to an inference you made. Format: 'Based on [specific thing mentioned] → [what was inferred]'. Example: 'Based on references to managing jobs in a shared spreadsheet → inferred absence of a dedicated scheduling or job tracking system'. Be concrete, not generic."
   ],
+  "processType": "A short 2–4 word category label for this workflow. MUST be chosen from this list (pick the closest match): 'Lead Management', 'Sales Pipeline', 'Intake & Qualification', 'Service Delivery', 'Customer Support', 'Order Fulfillment', 'Onboarding', 'Project Delivery', 'Scheduling & Dispatch', 'Billing & Collections'. Do not invent new labels.",
+  "primaryFailureMode": "One sentence only. Name the single biggest structural problem in the current process — not a list, not 'multiple issues'. Pick the dominant failure and state it precisely. Example: 'Jobs are tracked in a shared spreadsheet with no access controls, causing data conflicts and missed assignments.'",
+  "assumptions": ["Optional. 2–4 short declarative sentences describing reasonable inferences about the business context that were not explicitly stated but appear evident from the description. Example: 'Process appears to be managed primarily by the owner', 'No dedicated scheduling or job management software is currently in use'. Omit this field entirely if confidence is low — do not guess."],
+  "outcomes": ["3–4 concrete outcome statements. Each MUST directly correspond to one or more of the firstThreeImprovements or recommendedSystemStructure changes in this same output. Each outcome should name a real operational change that becomes possible once the recommendation is implemented. Avoid generic statements like 'improve efficiency' or 'better visibility'. Instead: 'All booking requests routed through one scheduling tool, eliminating conflicting spreadsheet edits' or 'Written invoices issued for every job, creating an audit trail that resolves price disputes'."],
   "workflowSummary": "3–4 sentences max. Name the workflow archetype (e.g. 'a manual client acquisition process', 'a residential field service workflow'). Describe the current state and the primary failure mode based on the description. Use grounded language — phrases like 'based on the description', 'likely indicates', or 'suggests' are appropriate. Avoid dramatic claims.",
   "workflowStages": [
     {
@@ -59,6 +63,10 @@ Return a JSON object with exactly this structure:
 
 Constraints:
 - analysisDerivation: 3–6 bullets, each tied to a specific signal in the input
+- processType: exactly one label from the constrained list — do not invent labels
+- primaryFailureMode: exactly one sentence — the single dominant structural problem
+- assumptions: optional, 2–4 items only if clearly evidenced by the input; omit the field entirely if not confident
+- outcomes: 3–4 items, each tied directly to a specific improvement or system recommendation in this report
 - workflowStages: 3–6 stages
 - processFlow: 5–10 steps; steps should reflect what a real person would actually do, not an idealized automation
 - gapsAndFrictionPoints: 3–5 gaps, sorted High to Low risk

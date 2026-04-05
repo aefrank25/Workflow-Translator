@@ -30,6 +30,25 @@ export const TranslateWorkflowResponse = zod.object({
     .describe(
       "Bullet points explaining how each major inference was derived from the input",
     ),
+  processType: zod
+    .string()
+    .describe(
+      "Short category label for the workflow type (2-4 words, from a constrained set)",
+    ),
+  primaryFailureMode: zod
+    .string()
+    .describe(
+      "Single sentence identifying the dominant structural problem in the current process",
+    ),
+  assumptions: zod
+    .array(zod.string())
+    .optional()
+    .describe("Optional inferences about the business context (2-4 items)"),
+  outcomes: zod
+    .array(zod.string())
+    .describe(
+      "Concrete operational benefits enabled by the recommended improvements (3-4 items)",
+    ),
   workflowSummary: zod.string(),
   workflowStages: zod.array(
     zod.object({

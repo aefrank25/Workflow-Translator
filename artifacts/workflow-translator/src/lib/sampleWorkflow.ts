@@ -5,6 +5,19 @@ Staff assignments happen over a WhatsApp group chat. If someone calls in sick, I
 We don't have a formal re-booking or follow-up process. Some long-term clients just kind of stop scheduling and I only notice months later. We've never tracked which clients come back, how often, or what they spend. I have no idea which neighborhoods are most profitable or which staff members complete jobs fastest. When a client complains about quality, it goes to my personal phone and I handle it informally — nothing is logged and the same issues tend to repeat.`;
 
 export const SAMPLE_OUTPUT = {
+  processType: "Scheduling & Dispatch",
+  primaryFailureMode: "Jobs are tracked in a shared spreadsheet edited by multiple people with no access controls, causing overwritten entries, missed assignments, and no confirmation loop for clients.",
+  assumptions: [
+    "Process is managed primarily by the business owner with minimal delegation",
+    "No dedicated scheduling or job management software is currently in use",
+    "Client relationships are handled entirely through informal channels with no CRM",
+  ],
+  outcomes: [
+    "All booking requests and job assignments tracked in one scheduling tool, eliminating spreadsheet conflicts and missed entries",
+    "Written invoices issued for every job with agreed pricing on record, removing the conditions that lead to client price disputes",
+    "Complaints logged and assigned to a team lead for follow-up, making recurring quality issues visible and reducing the owner's direct involvement in every issue",
+    "Lapsed client re-engagement becomes trackable once job history is centralized, allowing proactive outreach rather than noticing churn months later",
+  ],
   analysisDerivation: [
     "Based on references to managing jobs in a shared Google Sheet edited by multiple people → inferred absence of a dedicated scheduling or job management system, and likely data integrity issues from concurrent edits",
     "Based on mention of staff assignments happening over a WhatsApp group chat → inferred that there is no formal dispatch or availability tracking in place",
