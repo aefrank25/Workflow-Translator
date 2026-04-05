@@ -5,231 +5,487 @@ interface ResultOutputProps {
   onReset: () => void;
 }
 
-const RISK_COLORS: Record<GapPoint["riskLevel"], string> = {
-  High: "bg-red-50 text-red-700 border-red-200",
-  Medium: "bg-amber-50 text-amber-700 border-amber-200",
-  Low: "bg-emerald-50 text-emerald-700 border-emerald-200",
+const RISK_BORDER: Record<GapPoint["riskLevel"], string> = {
+  High: "border-l-red-500",
+  Medium: "border-l-amber-400",
+  Low: "border-l-emerald-500",
 };
 
-function SectionHeader({ number, title }: { number: number; title: string }) {
-  return (
-    <div className="flex items-center gap-3 mb-5">
-      <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary text-primary-foreground text-xs font-semibold shrink-0">
-        {number}
-      </span>
-      <h2 className="text-lg font-semibold text-foreground">{title}</h2>
-    </div>
-  );
-}
+const RISK_BADGE: Record<GapPoint["riskLevel"], string> = {
+  High: "bg-red-50 text-red-700 border border-red-200",
+  Medium: "bg-amber-50 text-amber-700 border border-amber-200",
+  Low: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+};
 
-function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+const RISK_DOT: Record<GapPoint["riskLevel"], string> = {
+  High: "bg-red-500",
+  Medium: "bg-amber-400",
+  Low: "bg-emerald-500",
+};
+
+function SectionCard({
+  children,
+  accentColor = "border-l-primary",
+  className = "",
+}: {
+  children: React.ReactNode;
+  accentColor?: string;
+  className?: string;
+}) {
   return (
-    <div className={`bg-card border border-card-border rounded-xl p-6 shadow-sm ${className}`}>
+    <div
+      className={`bg-card border border-card-border border-l-[3px] ${accentColor} rounded-xl shadow-sm overflow-hidden ${className}`}
+    >
       {children}
     </div>
   );
 }
 
-function Tag({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+function SectionHeader({
+  icon,
+  label,
+  title,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  title: string;
+}) {
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border ${className}`}>
+    <div className="px-6 pt-5 pb-4 border-b border-border/60">
+      <div className="flex items-center gap-2 mb-1">
+        <span className="text-muted-foreground">{icon}</span>
+        <span className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground">
+          {label}
+        </span>
+      </div>
+      <h2 className="text-base font-semibold text-foreground">{title}</h2>
+    </div>
+  );
+}
+
+function Pill({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <span
+      className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium border ${className}`}
+    >
       {children}
     </span>
   );
 }
 
+const icons = {
+  summary: (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <polyline points="14 2 14 8 20 8" />
+      <line x1="16" y1="13" x2="8" y2="13" />
+      <line x1="16" y1="17" x2="8" y2="17" />
+    </svg>
+  ),
+  stages: (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+    </svg>
+  ),
+  flow: (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="5" y1="12" x2="19" y2="12" />
+      <polyline points="12 5 19 12 12 19" />
+    </svg>
+  ),
+  gaps: (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+      <line x1="12" y1="9" x2="12" y2="13" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
+  ),
+  system: (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx="12" cy="5" rx="9" ry="3" />
+      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+    </svg>
+  ),
+  metrics: (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10" />
+      <line x1="12" y1="20" x2="12" y2="4" />
+      <line x1="6" y1="20" x2="6" y2="14" />
+    </svg>
+  ),
+  improvements: (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+    </svg>
+  ),
+};
+
+const METRIC_ICONS = [
+  <svg key="0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>,
+  <svg key="1" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>,
+  <svg key="2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>,
+  <svg key="3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>,
+  <svg key="4" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32" /></svg>,
+  <svg key="5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
+];
+
 export default function ResultOutput({ output, onReset }: ResultOutputProps) {
+  const generatedAt = new Date().toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-5 pb-16">
-      <div className="flex items-center justify-between mb-2">
+    <div className="w-full max-w-4xl mx-auto pb-20">
+      {/* Report Header */}
+      <div className="flex items-start justify-between gap-4 mb-7">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">Analysis Complete</h2>
-          <p className="text-sm text-muted-foreground mt-0.5">Your structured workflow breakdown is ready</p>
+          <p className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground mb-1">
+            Workflow Analysis Report
+          </p>
+          <h1 className="text-2xl font-bold text-foreground tracking-tight">
+            Process Diagnostic
+          </h1>
+          <p className="text-xs text-muted-foreground mt-1">Generated {generatedAt} · 7 sections</p>
         </div>
         <button
           onClick={onReset}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-border bg-background text-foreground hover:bg-muted transition-colors"
+          className="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border border-border bg-card text-foreground hover:bg-muted transition-colors"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
             <path d="M3 3v5h5" />
           </svg>
-          Start Over
+          New Analysis
         </button>
       </div>
 
-      {/* 1. Workflow Summary */}
-      <Card>
-        <SectionHeader number={1} title="Workflow Summary" />
-        <p className="text-base text-foreground leading-relaxed">{output.workflowSummary}</p>
-      </Card>
-
-      {/* 2. Workflow Stages */}
-      <Card>
-        <SectionHeader number={2} title="Workflow Stages" />
-        <div className="space-y-3">
-          {output.workflowStages.map((stage, i) => (
-            <div key={i} className="border border-border rounded-lg p-4 bg-background">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Stage {i + 1}</span>
-                <span className="text-base font-semibold text-foreground">{stage.name}</span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-                <div>
-                  <span className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">Goal</span>
-                  <span className="text-foreground">{stage.goal}</span>
-                </div>
-                <div>
-                  <span className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">Entry Trigger</span>
-                  <span className="text-foreground">{stage.entryTrigger}</span>
-                </div>
-                <div>
-                  <span className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">Exit Condition</span>
-                  <span className="text-foreground">{stage.exitCondition}</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Card>
-
-      {/* 3. Process Flow */}
-      <Card>
-        <SectionHeader number={3} title="Process Flow" />
-        <div className="space-y-0">
-          {output.processFlow.map((step, i) => (
-            <div key={i} className="flex gap-4 group">
-              <div className="flex flex-col items-center">
-                <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary text-sm font-semibold shrink-0 mt-1">
-                  {step.stepNumber}
-                </div>
-                {i < output.processFlow.length - 1 && (
-                  <div className="w-px flex-1 bg-border mt-1 mb-1" />
-                )}
-              </div>
-              <div className="pb-4 flex-1">
-                <p className="font-medium text-foreground text-sm">{step.action}</p>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1.5">
-                  <span className="text-xs text-muted-foreground">
-                    <span className="font-medium">Owner:</span> {step.owner}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    <span className="font-medium">Tool:</span> {step.tool}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    <span className="font-medium">Output:</span> {step.output}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Card>
-
-      {/* 4. Gaps and Friction Points */}
-      <Card>
-        <SectionHeader number={4} title="Gaps and Friction Points" />
-        <div className="space-y-3">
-          {output.gapsAndFrictionPoints.map((gap, i) => (
-            <div key={i} className="border border-border rounded-lg p-4 bg-background">
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <p className="font-semibold text-sm text-foreground">{gap.gap}</p>
-                <Tag className={RISK_COLORS[gap.riskLevel]}>
-                  {gap.riskLevel} Risk
-                </Tag>
-              </div>
-              <p className="text-sm text-muted-foreground">{gap.whyItMatters}</p>
-            </div>
-          ))}
-        </div>
-      </Card>
-
-      {/* 5. Recommended System Structure */}
-      <Card>
-        <SectionHeader number={5} title="Recommended System Structure" />
-        <div className="space-y-4">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">System Type</span>
-            <span className="font-semibold text-foreground">{output.recommendedSystemStructure.systemType}</span>
+      <div className="space-y-4">
+        {/* 1. Workflow Summary */}
+        <SectionCard accentColor="border-l-slate-400">
+          <SectionHeader
+            icon={icons.summary}
+            label="Section 01"
+            title="Workflow Summary"
+          />
+          <div className="px-6 py-5">
+            <p className="text-sm text-foreground leading-relaxed">{output.workflowSummary}</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Core Records</p>
-              <ul className="space-y-1.5">
-                {output.recommendedSystemStructure.coreRecords.map((r, i) => (
-                  <li key={i} className="flex items-center gap-2 text-sm text-foreground">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                    {r}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Required Fields</p>
-              <ul className="space-y-1.5">
-                {output.recommendedSystemStructure.requiredFields.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-foreground">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-1.5" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Suggested Statuses</p>
-              <div className="flex flex-wrap gap-1.5">
-                {output.recommendedSystemStructure.suggestedStatuses.map((s, i) => (
-                  <Tag key={i} className="bg-accent text-accent-foreground border-accent-border">
-                    {s}
-                  </Tag>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </Card>
+        </SectionCard>
 
-      {/* 6. Measurement Suggestions */}
-      <Card>
-        <SectionHeader number={6} title="Measurement Suggestions" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {output.measurementSuggestions.map((m, i) => (
-            <div key={i} className="border border-border rounded-lg p-4 bg-background">
-              <p className="font-semibold text-sm text-foreground mb-1">{m.metric}</p>
-              <p className="text-xs text-muted-foreground leading-relaxed">{m.whyItMatters}</p>
+        {/* 2. Workflow Stages */}
+        <SectionCard accentColor="border-l-blue-500">
+          <SectionHeader
+            icon={icons.stages}
+            label="Section 02"
+            title="Workflow Stages"
+          />
+          <div className="px-6 py-5">
+            {/* Stage flow strip */}
+            <div className="flex items-center gap-1.5 flex-wrap mb-5">
+              {output.workflowStages.map((stage, i) => (
+                <div key={i} className="flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-medium text-blue-800">
+                    <span className="w-4 h-4 rounded-full bg-blue-500 text-white text-[9px] font-bold flex items-center justify-center shrink-0">
+                      {i + 1}
+                    </span>
+                    {stage.name}
+                  </span>
+                  {i < output.workflowStages.length - 1 && (
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-blue-300 shrink-0">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  )}
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </Card>
 
-      {/* 7. First 3 Improvements */}
-      <Card>
-        <SectionHeader number={7} title="First 3 Improvements" />
-        <div className="space-y-4">
-          {output.firstThreeImprovements.map((imp, i) => (
-            <div key={i} className="relative border border-border rounded-lg p-5 bg-background">
-              <div className="flex items-start gap-4">
-                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 text-primary text-sm font-bold shrink-0">
-                  {i + 1}
-                </span>
-                <div className="flex-1">
-                  <p className="font-semibold text-sm text-foreground mb-3">{imp.recommendation}</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="rounded-md bg-muted/50 p-3">
-                      <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Why First</p>
-                      <p className="text-xs text-foreground leading-relaxed">{imp.whyFirst}</p>
+            {/* Stage detail rows */}
+            <div className="space-y-2.5">
+              {output.workflowStages.map((stage, i) => (
+                <div key={i} className="rounded-lg border border-border bg-background p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold flex items-center justify-center shrink-0">
+                      {i + 1}
+                    </span>
+                    <span className="text-sm font-semibold text-foreground">{stage.name}</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Goal</p>
+                      <p className="text-xs text-foreground leading-relaxed">{stage.goal}</p>
                     </div>
-                    <div className="rounded-md bg-primary/5 p-3">
-                      <p className="text-xs font-semibold text-primary/70 uppercase tracking-wide mb-1">Expected Impact</p>
-                      <p className="text-xs text-foreground leading-relaxed">{imp.expectedImpact}</p>
+                    <div>
+                      <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Entry Trigger</p>
+                      <p className="text-xs text-foreground leading-relaxed">{stage.entryTrigger}</p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Exit Condition</p>
+                      <p className="text-xs text-foreground leading-relaxed">{stage.exitCondition}</p>
                     </div>
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </SectionCard>
+
+        {/* 3. Process Flow */}
+        <SectionCard accentColor="border-l-violet-500">
+          <SectionHeader
+            icon={icons.flow}
+            label="Section 03"
+            title="Process Flow"
+          />
+          <div className="px-6 py-5">
+            <div className="space-y-0">
+              {output.processFlow.map((step, i) => (
+                <div key={i} className="flex gap-4">
+                  <div className="flex flex-col items-center">
+                    <div className="flex items-center justify-center w-7 h-7 rounded-full bg-violet-100 text-violet-700 text-xs font-bold shrink-0 mt-0.5">
+                      {step.stepNumber}
+                    </div>
+                    {i < output.processFlow.length - 1 && (
+                      <div className="w-px flex-1 bg-violet-100 mt-1 mb-1 min-h-[16px]" />
+                    )}
+                  </div>
+                  <div className="pb-4 flex-1 min-w-0">
+                    <p className="text-sm font-medium text-foreground mb-2">{step.action}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <Pill className="bg-slate-50 text-slate-600 border-slate-200">
+                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="mr-1">
+                          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                          <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        {step.owner}
+                      </Pill>
+                      <Pill className="bg-violet-50 text-violet-700 border-violet-200">
+                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="mr-1">
+                          <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                          <line x1="8" y1="21" x2="16" y2="21" />
+                          <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                        {step.tool}
+                      </Pill>
+                      <Pill className="bg-emerald-50 text-emerald-700 border-emerald-200">
+                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="mr-1">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        {step.output}
+                      </Pill>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </SectionCard>
+
+        {/* 4. Gaps and Friction Points */}
+        <SectionCard accentColor="border-l-red-500">
+          <SectionHeader
+            icon={icons.gaps}
+            label="Section 04"
+            title="Gaps & Friction Points"
+          />
+          <div className="px-6 py-5">
+            <div className="space-y-3">
+              {output.gapsAndFrictionPoints.map((gap, i) => (
+                <div
+                  key={i}
+                  className={`rounded-lg border-l-[3px] border border-border bg-background p-4 ${RISK_BORDER[gap.riskLevel]}`}
+                >
+                  <div className="flex items-start justify-between gap-3 mb-2.5">
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${RISK_DOT[gap.riskLevel]}`} />
+                      <p className="text-sm font-semibold text-foreground leading-snug">{gap.gap}</p>
+                    </div>
+                    <span className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold tracking-wide uppercase ${RISK_BADGE[gap.riskLevel]}`}>
+                      {gap.riskLevel}
+                    </span>
+                  </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed pl-[18px]">
+                    {gap.whyItMatters}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Risk legend */}
+            <div className="mt-4 pt-4 border-t border-border flex items-center gap-4">
+              <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">Risk level</span>
+              {(["High", "Medium", "Low"] as const).map((level) => (
+                <span key={level} className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                  <span className={`w-2 h-2 rounded-full ${RISK_DOT[level]}`} />
+                  {level}
+                </span>
+              ))}
+            </div>
+          </div>
+        </SectionCard>
+
+        {/* 5. Recommended System Structure */}
+        <SectionCard accentColor="border-l-cyan-500">
+          <SectionHeader
+            icon={icons.system}
+            label="Section 05"
+            title="Recommended System Structure"
+          />
+          <div className="px-6 py-5">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">System Type</span>
+              <span className="text-sm font-semibold text-foreground">{output.recommendedSystemStructure.systemType}</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="rounded-lg bg-muted/40 border border-border p-4">
+                <div className="flex items-center gap-1.5 mb-3">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-cyan-600">
+                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                  </svg>
+                  <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Core Records</p>
+                </div>
+                <ul className="space-y-1.5">
+                  {output.recommendedSystemStructure.coreRecords.map((r, i) => (
+                    <li key={i} className="flex items-center gap-2 text-xs text-foreground">
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-lg bg-muted/40 border border-border p-4">
+                <div className="flex items-center gap-1.5 mb-3">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-cyan-600">
+                    <line x1="8" y1="6" x2="21" y2="6" />
+                    <line x1="8" y1="12" x2="21" y2="12" />
+                    <line x1="8" y1="18" x2="21" y2="18" />
+                    <line x1="3" y1="6" x2="3.01" y2="6" />
+                    <line x1="3" y1="12" x2="3.01" y2="12" />
+                    <line x1="3" y1="18" x2="3.01" y2="18" />
+                  </svg>
+                  <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Required Fields</p>
+                </div>
+                <ul className="space-y-1.5">
+                  {output.recommendedSystemStructure.requiredFields.map((f, i) => (
+                    <li key={i} className="flex items-start gap-2 text-xs text-foreground leading-relaxed">
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0 mt-1.5" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-lg bg-muted/40 border border-border p-4">
+                <div className="flex items-center gap-1.5 mb-3">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-cyan-600">
+                    <polyline points="9 11 12 14 22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                  <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Suggested Statuses</p>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {output.recommendedSystemStructure.suggestedStatuses.map((s, i) => (
+                    <Pill key={i} className="bg-cyan-50 text-cyan-700 border-cyan-200">
+                      {s}
+                    </Pill>
+                  ))}
+                </div>
               </div>
             </div>
-          ))}
-        </div>
-      </Card>
+          </div>
+        </SectionCard>
+
+        {/* 6. Measurement Suggestions */}
+        <SectionCard accentColor="border-l-emerald-500">
+          <SectionHeader
+            icon={icons.metrics}
+            label="Section 06"
+            title="Measurement Suggestions"
+          />
+          <div className="px-6 py-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {output.measurementSuggestions.map((m, i) => (
+                <div key={i} className="rounded-lg border border-border bg-background p-4">
+                  <div className="flex items-start gap-3">
+                    <div className="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0 mt-0.5">
+                      {METRIC_ICONS[i % METRIC_ICONS.length]}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-foreground mb-1">{m.metric}</p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{m.whyItMatters}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </SectionCard>
+
+        {/* 7. First 3 Improvements */}
+        <SectionCard accentColor="border-l-amber-500">
+          <SectionHeader
+            icon={icons.improvements}
+            label="Section 07"
+            title="First 3 Improvements"
+          />
+          <div className="px-6 py-5">
+            <div className="space-y-4">
+              {output.firstThreeImprovements.map((imp, i) => (
+                <div key={i} className="rounded-lg border border-border bg-background overflow-hidden">
+                  <div className="flex items-start gap-4 p-5">
+                    <div className="shrink-0">
+                      <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-base font-bold">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-foreground mb-3 leading-snug">
+                        {imp.recommendation}
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div className="rounded-md bg-muted/50 border border-border/60 p-3">
+                          <div className="flex items-center gap-1.5 mb-1.5">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-muted-foreground">
+                              <circle cx="12" cy="12" r="10" />
+                              <line x1="12" y1="8" x2="12" y2="12" />
+                              <line x1="12" y1="16" x2="12.01" y2="16" />
+                            </svg>
+                            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Why First</p>
+                          </div>
+                          <p className="text-xs text-foreground leading-relaxed">{imp.whyFirst}</p>
+                        </div>
+                        <div className="rounded-md bg-amber-50 border border-amber-200/80 p-3">
+                          <div className="flex items-center gap-1.5 mb-1.5">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-amber-600">
+                              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                              <polyline points="16 7 22 7 22 13" />
+                            </svg>
+                            <p className="text-[10px] font-semibold text-amber-700 uppercase tracking-widest">Expected Impact</p>
+                          </div>
+                          <p className="text-xs text-foreground leading-relaxed">{imp.expectedImpact}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </SectionCard>
+      </div>
+
+      {/* Report footer */}
+      <div className="mt-8 pt-5 border-t border-border flex items-center justify-between">
+        <p className="text-[11px] text-muted-foreground">
+          Workflow Translator · Process Diagnostic Report
+        </p>
+        <p className="text-[11px] text-muted-foreground">{generatedAt}</p>
+      </div>
     </div>
   );
 }
