@@ -1,0 +1,104 @@
+Build a polished web app called “Workflow Translator”.
+
+Purpose:
+This app takes a messy business process described in plain English and turns it into a structured system design output. It is NOT a workflow automation builder. It is a process-structuring and gap-detection tool.
+
+Core user:
+Small business owners, consultants, operations people, and analysts who have a messy manual process and want clarity on how it should be structured.
+
+Main experience:
+The user pastes or types a messy description of a business process, such as:
+“Leads come in through Instagram and email, I usually reply manually, sometimes I forget to follow up, and I kind of track it in notes but not consistently.”
+
+The app then generates a structured output with these exact sections in this exact order:
+1. Workflow Summary
+2. Workflow Stages
+3. Process Flow
+4. Gaps and Friction Points
+5. Recommended System Structure
+6. Measurement Suggestions
+7. First 3 Improvements
+
+Very important product rules:
+- Do not position this as automation software
+- Do not mention Zapier-style automation as the main purpose
+- The value is clarifying and structuring a process before automation
+- The output should feel like an analyst or consultant working document, not a generic AI paragraph
+- The UI should feel modern, minimal, and professional
+- The output should be clearly sectioned into cards or panels
+- The app should be easy to demo in under 60 seconds
+
+Build requirements:
+- Create a clean landing page style single-page app
+- Include a title, short subtitle, and one main input area
+- Include a large textarea labeled something like “Describe your current process”
+- Include a button labeled “Translate Workflow”
+- Include one sample input button that fills the textarea with an example messy workflow
+- After submission, show the structured output in separate visual sections/cards
+- Add a loading state while generating
+- Add a reset/clear button
+- Make the design polished enough for portfolio use
+
+Use AI generation for the output.
+For now, use a placeholder/mock AI function if needed, but structure the code so a real LLM call can be plugged in later.
+
+The generated output format must be structured like this:
+
+Workflow Summary:
+A short plain-English summary of the process and its main issue.
+
+Workflow Stages:
+For each stage, include:
+- Stage name
+- Goal
+- Entry trigger
+- Exit condition
+
+Process Flow:
+A numbered sequence where each step includes:
+- Action
+- Owner
+- Tool/system used
+- Output created
+
+Gaps and Friction Points:
+For each gap, include:
+- Gap
+- Why it matters
+- Risk level (Low, Medium, or High)
+
+Recommended System Structure:
+Include:
+- Recommended system type
+- Core records
+- Required fields
+- Suggested statuses/stages
+
+Measurement Suggestions:
+A short list of suggested metrics and why they matter
+
+First 3 Improvements:
+For each improvement, include:
+- Recommendation
+- Why first
+- Expected impact
+
+Important UX direction:
+- Make it feel like a business analysis tool, not a chatbot
+- Avoid chat bubbles
+- Avoid a conversational interface
+- Prefer a structured app layout with a strong input section and a results dashboard below it
+- Use clear headers, spacing, and visual hierarchy
+- Keep the aesthetic modern, clean, and lightweight
+
+Technical direction:
+- Build this in the simplest solid stack available in Replit
+- Keep code organized and easy to extend
+- Separate UI components cleanly
+- Create sample mock output data so the app looks good even before a real API is connected
+- Make sure the app runs immediately
+
+Also add a short positioning line near the top:
+“Turn messy business processes into structured systems with gaps, tracking logic, and next-step recommendations.”
+
+Please generate the full app, including frontend, styling, and mock generation logic, with clean code and a polished UI.
