@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: translate
+    description: Workflow translation operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,36 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /translate:
+    post:
+      operationId: translateWorkflow
+      tags: [translate]
+      summary: Translate a messy workflow description into structured output
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TranslateWorkflowBody"
+      responses:
+        "200":
+          description: Structured workflow output
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkflowOutput"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +65,147 @@ components:
           type: string
       required:
         - status
-
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    TranslateWorkflowBody:
+      type: object
+      properties:
+        description:
+          type: string
+          description: The messy business process description to translate
+      required:
+        - description
+    WorkflowStage:
+      type: object
+      properties:
+        name:
+          type: string
+        goal:
+          type: string
+        entryTrigger:
+          type: string
+        exitCondition:
+          type: string
+      required:
+        - name
+        - goal
+        - entryTrigger
+        - exitCondition
+    ProcessStep:
+      type: object
+      properties:
+        stepNumber:
+          type: integer
+        action:
+          type: string
+        owner:
+          type: string
+        tool:
+          type: string
+        output:
+          type: string
+      required:
+        - stepNumber
+        - action
+        - owner
+        - tool
+        - output
+    GapPoint:
+      type: object
+      properties:
+        gap:
+          type: string
+        whyItMatters:
+          type: string
+        riskLevel:
+          type: string
+          enum: [Low, Medium, High]
+      required:
+        - gap
+        - whyItMatters
+        - riskLevel
+    SystemStructure:
+      type: object
+      properties:
+        systemType:
+          type: string
+        coreRecords:
+          type: array
+          items:
+            type: string
+        requiredFields:
+          type: array
+          items:
+            type: string
+        suggestedStatuses:
+          type: array
+          items:
+            type: string
+      required:
+        - systemType
+        - coreRecords
+        - requiredFields
+        - suggestedStatuses
+    MeasurementSuggestion:
+      type: object
+      properties:
+        metric:
+          type: string
+        whyItMatters:
+          type: string
+      required:
+        - metric
+        - whyItMatters
+    Improvement:
+      type: object
+      properties:
+        recommendation:
+          type: string
+        whyFirst:
+          type: string
+        expectedImpact:
+          type: string
+      required:
+        - recommendation
+        - whyFirst
+        - expectedImpact
+    WorkflowOutput:
+      type: object
+      properties:
+        workflowSummary:
+          type: string
+        workflowStages:
+          type: array
+          items:
+            $ref: "#/components/schemas/WorkflowStage"
+        processFlow:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProcessStep"
+        gapsAndFrictionPoints:
+          type: array
+          items:
+            $ref: "#/components/schemas/GapPoint"
+        recommendedSystemStructure:
+          $ref: "#/components/schemas/SystemStructure"
+        measurementSuggestions:
+          type: array
+          items:
+            $ref: "#/components/schemas/MeasurementSuggestion"
+        firstThreeImprovements:
+          type: array
+          items:
+            $ref: "#/components/schemas/Improvement"
+      required:
+        - workflowSummary
+        - workflowStages
+        - processFlow
+        - gapsAndFrictionPoints
+        - recommendedSystemStructure
+        - measurementSuggestions
+        - firstThreeImprovements

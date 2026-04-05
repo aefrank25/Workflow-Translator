@@ -6,4 +6,14 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./errorResponse";
+export * from "./gapPoint";
+export * from "./gapPointRiskLevel";
 export * from "./healthStatus";
+export * from "./improvement";
+export * from "./measurementSuggestion";
+export * from "./processStep";
+export * from "./systemStructure";
+export * from "./translateWorkflowBody";
+export * from "./workflowOutput";
+export * from "./workflowStage";

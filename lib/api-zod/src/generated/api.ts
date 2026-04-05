@@ -14,3 +14,59 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Translate a messy workflow description into structured output
+ */
+export const TranslateWorkflowBody = zod.object({
+  description: zod
+    .string()
+    .describe("The messy business process description to translate"),
+});
+
+export const TranslateWorkflowResponse = zod.object({
+  workflowSummary: zod.string(),
+  workflowStages: zod.array(
+    zod.object({
+      name: zod.string(),
+      goal: zod.string(),
+      entryTrigger: zod.string(),
+      exitCondition: zod.string(),
+    }),
+  ),
+  processFlow: zod.array(
+    zod.object({
+      stepNumber: zod.number(),
+      action: zod.string(),
+      owner: zod.string(),
+      tool: zod.string(),
+      output: zod.string(),
+    }),
+  ),
+  gapsAndFrictionPoints: zod.array(
+    zod.object({
+      gap: zod.string(),
+      whyItMatters: zod.string(),
+      riskLevel: zod.enum(["Low", "Medium", "High"]),
+    }),
+  ),
+  recommendedSystemStructure: zod.object({
+    systemType: zod.string(),
+    coreRecords: zod.array(zod.string()),
+    requiredFields: zod.array(zod.string()),
+    suggestedStatuses: zod.array(zod.string()),
+  }),
+  measurementSuggestions: zod.array(
+    zod.object({
+      metric: zod.string(),
+      whyItMatters: zod.string(),
+    }),
+  ),
+  firstThreeImprovements: zod.array(
+    zod.object({
+      recommendation: zod.string(),
+      whyFirst: zod.string(),
+      expectedImpact: zod.string(),
+    }),
+  ),
+});

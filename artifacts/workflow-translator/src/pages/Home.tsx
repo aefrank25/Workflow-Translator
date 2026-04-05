@@ -1,0 +1,204 @@
+import { useState } from "react";
+import { WorkflowOutput } from "@/types/workflow";
+import { SAMPLE_INPUT } from "@/lib/sampleWorkflow";
+import ResultOutput from "@/components/ResultOutput";
+import LoadingState from "@/components/LoadingState";
+
+type AppState = "input" | "loading" | "result" | "error";
+
+export default function Home() {
+  const [appState, setAppState] = useState<AppState>("input");
+  const [description, setDescription] = useState("");
+  const [output, setOutput] = useState<WorkflowOutput | null>(null);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleLoadSample = () => {
+    setDescription(SAMPLE_INPUT);
+  };
+
+  const handleTranslate = async () => {
+    if (!description.trim()) return;
+    setAppState("loading");
+    setErrorMessage("");
+
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/translate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ description: description.trim() }),
+      });
+
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({ error: "Unknown error" }));
+        throw new Error(err.error || `Server error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      setOutput(data);
+      setAppState("result");
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "Failed to translate workflow. Please try again.");
+      setAppState("error");
+    }
+  };
+
+  const handleReset = () => {
+    setAppState("input");
+    setOutput(null);
+    setDescription("");
+    setErrorMessage("");
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b border-border bg-card">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-primary-foreground">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+            </div>
+            <span className="font-semibold text-foreground">Workflow Translator</span>
+          </div>
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground bg-muted px-2.5 py-1 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            Powered by AI
+          </span>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      {appState === "input" && (
+        <div className="border-b border-border bg-gradient-to-b from-card to-background">
+          <div className="max-w-5xl mx-auto px-6 py-12 sm:py-16 text-center">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-5">
+              Process Analysis Tool
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">
+              Workflow Translator
+            </h1>
+            <p className="text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
+              Turn messy business processes into structured systems with gaps, tracking logic, and next-step recommendations.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Main Content */}
+      <main className="max-w-5xl mx-auto px-6 py-8 sm:py-10">
+
+        {/* Input State */}
+        {(appState === "input" || appState === "error") && (
+          <div className="max-w-2xl mx-auto">
+            <div className="bg-card border border-card-border rounded-xl p-6 sm:p-8 shadow-sm">
+              <div className="flex items-center justify-between mb-4">
+                <label
+                  htmlFor="process-input"
+                  className="text-sm font-semibold text-foreground"
+                >
+                  Describe your current process
+                </label>
+                <button
+                  onClick={handleLoadSample}
+                  className="text-xs text-primary hover:text-primary/80 font-medium transition-colors"
+                >
+                  Load sample
+                </button>
+              </div>
+              <textarea
+                id="process-input"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Paste or type a description of your current business process, however messy or informal. For example: 'Leads come in through Instagram and email, I reply when I remember, and I sort of track things in notes but not consistently...'"
+                className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
+              />
+              <div className="flex items-center justify-between mt-1.5 mb-4">
+                <p className="text-xs text-muted-foreground">
+                  {description.length} characters
+                </p>
+                {description.length > 0 && description.length < 50 && (
+                  <p className="text-xs text-amber-600">Add more detail for better results</p>
+                )}
+              </div>
+
+              {appState === "error" && (
+                <div className="mb-4 px-4 py-3 rounded-lg bg-destructive/10 border border-destructive/20 text-sm text-destructive">
+                  {errorMessage}
+                </div>
+              )}
+
+              <button
+                onClick={handleTranslate}
+                disabled={!description.trim() || description.trim().length < 20}
+                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99]"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                Translate Workflow
+              </button>
+            </div>
+
+            {/* How it works */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {[
+                {
+                  icon: (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="16" y1="13" x2="8" y2="13" />
+                      <line x1="16" y1="17" x2="8" y2="17" />
+                      <polyline points="10 9 9 9 8 9" />
+                    </svg>
+                  ),
+                  title: "Paste your process",
+                  desc: "Describe it however it actually is — rough, informal, incomplete",
+                },
+                {
+                  icon: (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="8" x2="12" y2="12" />
+                      <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                  ),
+                  title: "AI analyzes the gaps",
+                  desc: "Structured analysis across 7 dimensions of your process",
+                },
+                {
+                  icon: (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                  ),
+                  title: "Get a clear roadmap",
+                  desc: "System design, gaps, metrics, and first improvements to make",
+                },
+              ].map((item, i) => (
+                <div key={i} className="flex flex-col items-center text-center p-4 rounded-lg bg-muted/40 border border-border">
+                  <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-3">
+                    {item.icon}
+                  </div>
+                  <p className="text-sm font-semibold text-foreground mb-1">{item.title}</p>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Loading State */}
+        {appState === "loading" && <LoadingState />}
+
+        {/* Result State */}
+        {appState === "result" && output && (
+          <ResultOutput output={output} onReset={handleReset} />
+        )}
+      </main>
+    </div>
+  );
+}

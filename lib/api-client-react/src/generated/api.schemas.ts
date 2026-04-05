@@ -8,3 +8,70 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ErrorResponse {
+  error: string;
+}
+
+export interface TranslateWorkflowBody {
+  /** The messy business process description to translate */
+  description: string;
+}
+
+export interface WorkflowStage {
+  name: string;
+  goal: string;
+  entryTrigger: string;
+  exitCondition: string;
+}
+
+export interface ProcessStep {
+  stepNumber: number;
+  action: string;
+  owner: string;
+  tool: string;
+  output: string;
+}
+
+export type GapPointRiskLevel =
+  (typeof GapPointRiskLevel)[keyof typeof GapPointRiskLevel];
+
+export const GapPointRiskLevel = {
+  Low: "Low",
+  Medium: "Medium",
+  High: "High",
+} as const;
+
+export interface GapPoint {
+  gap: string;
+  whyItMatters: string;
+  riskLevel: GapPointRiskLevel;
+}
+
+export interface SystemStructure {
+  systemType: string;
+  coreRecords: string[];
+  requiredFields: string[];
+  suggestedStatuses: string[];
+}
+
+export interface MeasurementSuggestion {
+  metric: string;
+  whyItMatters: string;
+}
+
+export interface Improvement {
+  recommendation: string;
+  whyFirst: string;
+  expectedImpact: string;
+}
+
+export interface WorkflowOutput {
+  workflowSummary: string;
+  workflowStages: WorkflowStage[];
+  processFlow: ProcessStep[];
+  gapsAndFrictionPoints: GapPoint[];
+  recommendedSystemStructure: SystemStructure;
+  measurementSuggestions: MeasurementSuggestion[];
+  firstThreeImprovements: Improvement[];
+}
