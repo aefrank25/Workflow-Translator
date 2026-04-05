@@ -25,6 +25,11 @@ export const TranslateWorkflowBody = zod.object({
 });
 
 export const TranslateWorkflowResponse = zod.object({
+  analysisDerivation: zod
+    .array(zod.string())
+    .describe(
+      "Bullet points explaining how each major inference was derived from the input",
+    ),
   workflowSummary: zod.string(),
   workflowStages: zod.array(
     zod.object({

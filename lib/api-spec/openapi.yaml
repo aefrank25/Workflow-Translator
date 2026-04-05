@@ -177,6 +177,11 @@ components:
     WorkflowOutput:
       type: object
       properties:
+        analysisDerivation:
+          type: array
+          description: Bullet points explaining how each major inference was derived from the input
+          items:
+            type: string
         workflowSummary:
           type: string
         workflowStages:
@@ -202,6 +207,7 @@ components:
           items:
             $ref: "#/components/schemas/Improvement"
       required:
+        - analysisDerivation
         - workflowSummary
         - workflowStages
         - processFlow

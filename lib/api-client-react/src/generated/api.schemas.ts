@@ -67,6 +67,8 @@ export interface Improvement {
 }
 
 export interface WorkflowOutput {
+  /** Bullet points explaining how each major inference was derived from the input */
+  analysisDerivation: string[];
   workflowSummary: string;
   workflowStages: WorkflowStage[];
   processFlow: ProcessStep[];

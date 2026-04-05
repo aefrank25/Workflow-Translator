@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { WorkflowOutput, GapPoint } from "@/types/workflow";
 
 interface ResultOutputProps {
@@ -131,6 +132,8 @@ const METRIC_ICONS = [
 ];
 
 export default function ResultOutput({ output, onReset }: ResultOutputProps) {
+  const [derivationOpen, setDerivationOpen] = useState(false);
+
   const generatedAt = new Date().toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
@@ -161,6 +164,64 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
           New Analysis
         </button>
       </div>
+
+      {/* Analysis Derivation Disclosure (not a numbered section) */}
+      {output.analysisDerivation && output.analysisDerivation.length > 0 && (
+        <div className="mb-4 rounded-lg border border-border bg-card overflow-hidden">
+          <button
+            onClick={() => setDerivationOpen((v) => !v)}
+            className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-muted/40 transition-colors"
+            aria-expanded={derivationOpen}
+          >
+            <div className="flex items-center gap-2.5">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="text-muted-foreground shrink-0"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span className="text-xs font-semibold text-muted-foreground">
+                How this analysis was derived
+              </span>
+            </div>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className={`text-muted-foreground shrink-0 transition-transform duration-200 ${derivationOpen ? "rotate-180" : ""}`}
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          {derivationOpen && (
+            <div className="px-5 pb-4 pt-0 border-t border-border/60">
+              <ul className="mt-3 space-y-2">
+                {output.analysisDerivation.map((point, i) => (
+                  <li key={i} className="flex items-start gap-2.5 text-xs text-muted-foreground leading-relaxed">
+                    <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 shrink-0 mt-1.5" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="space-y-4">
         {/* 1. Workflow Summary */}

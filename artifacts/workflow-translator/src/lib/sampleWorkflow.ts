@@ -5,8 +5,16 @@ Staff assignments happen over a WhatsApp group chat. If someone calls in sick, I
 We don't have a formal re-booking or follow-up process. Some long-term clients just kind of stop scheduling and I only notice months later. We've never tracked which clients come back, how often, or what they spend. I have no idea which neighborhoods are most profitable or which staff members complete jobs fastest. When a client complains about quality, it goes to my personal phone and I handle it informally — nothing is logged and the same issues tend to repeat.`;
 
 export const SAMPLE_OUTPUT = {
+  analysisDerivation: [
+    "Based on references to managing jobs in a shared Google Sheet edited by multiple people → inferred absence of a dedicated scheduling or job management system, and likely data integrity issues from concurrent edits",
+    "Based on mention of staff assignments happening over a WhatsApp group chat → inferred that there is no formal dispatch or availability tracking in place",
+    "Based on clients calling the morning of jobs to confirm → inferred that no booking confirmation is sent after scheduling",
+    "Based on payment via Venmo, cash, and Zelle with no invoices or receipts mentioned → inferred the business has no formal billing process or financial paper trail",
+    "Based on price disputes with clients and nothing to show them → inferred the absence of written agreements or documented pricing per job",
+    "Based on long-term clients quietly stopping without the owner noticing for months → inferred no client retention tracking or re-engagement process exists",
+  ],
   workflowSummary:
-    "This is a manually operated field service workflow — a Residential Cleaning Operations process — running entirely on informal communication channels with no system of record, no client confirmation loop, and no financial paper trail. The single biggest risk is operational chaos at scale: as job volume grows, the current approach guarantees missed appointments, disputed payments, and staff coordination failures that directly damage client retention and revenue.",
+    "Based on the description, this appears to be a Residential Field Service workflow — specifically, a cleaning operations process for a small team — managed primarily through informal channels including messaging apps, phone calls, and a shared spreadsheet. The description suggests the process lacks a central system of record, which likely contributes to scheduling conflicts, missed client communication, and payment disputes. The absence of invoicing and written agreements is the most immediate operational and financial risk, as it leaves the business without recourse when clients challenge charges.",
   workflowStages: [
     {
       name: "Booking",
@@ -44,71 +52,71 @@ export const SAMPLE_OUTPUT = {
       stepNumber: 1,
       action: "Receive booking request from client",
       owner: "Owner",
-      tool: "Text / Instagram DM / Phone",
+      tool: "Text message, Instagram DM, or phone call",
       output: "Verbal or written booking request",
     },
     {
       stepNumber: 2,
-      action: "Log job in scheduling system",
+      action: "Log the job in a scheduling or job management system",
       owner: "Owner / Team Lead",
-      tool: "Field service software (e.g. Jobber, HouseCall Pro)",
+      tool: "Field service management tool (e.g. Jobber, HouseCall Pro, or similar)",
       output: "Job record with date, address, service type, and client details",
     },
     {
       stepNumber: 3,
-      action: "Send automated booking confirmation to client",
-      owner: "System",
-      tool: "Jobber / HouseCall Pro (automated SMS/email)",
+      action: "Send booking confirmation to client",
+      owner: "Owner or system (if tool supports automation)",
+      tool: "Email, SMS, or field service tool confirmation feature",
       output: "Confirmation message with date, time, and assigned team",
     },
     {
       stepNumber: 4,
-      action: "Assign staff to job",
+      action: "Assign staff to the job",
       owner: "Owner / Team Lead",
-      tool: "Field service software schedule view",
-      output: "Staff assignment logged; team notified via app",
+      tool: "Scheduling view in field service tool, or messaging app",
+      output: "Staff assignment recorded; team notified of their schedule",
     },
     {
       stepNumber: 5,
-      action: "Staff travel to and execute the job",
+      action: "Carry out the cleaning job on site",
       owner: "Cleaning Staff",
-      tool: "Job app (mobile check-in/out)",
-      output: "Job started and completed timestamps recorded",
+      tool: "No system — completed manually on site",
+      output: "Job completed; any issues noted verbally or informally",
     },
     {
       stepNumber: 6,
-      action: "Log any quality issues or client notes at job close",
+      action: "Log job completion and any client notes or quality issues",
       owner: "Team Lead",
-      tool: "Field service app (job notes)",
-      output: "Issue log attached to job record",
+      tool: "Job management tool or shared note (e.g. field service app notes)",
+      output: "Job marked complete; issues recorded against job record",
     },
     {
       stepNumber: 7,
       action: "Send invoice to client",
-      owner: "Owner / System",
-      tool: "Jobber invoicing or Wave",
-      output: "Invoice sent via email or SMS with payment link",
+      owner: "Owner",
+      tool: "Invoicing tool (e.g. Wave, QuickBooks, or similar) or field service software invoicing",
+      output: "Invoice sent with agreed amount and payment instructions",
     },
     {
       stepNumber: 8,
-      action: "Record payment and issue receipt",
-      owner: "Owner / System",
-      tool: "Jobber / Wave / Stripe",
-      output: "Payment marked as received; receipt sent to client",
+      action: "Record payment once received",
+      owner: "Owner",
+      tool: "Invoicing tool or manual record",
+      output: "Payment marked as received; receipt issued to client",
     },
     {
       stepNumber: 9,
-      action: "Handle complaints through logged channel",
+      action: "Handle any client complaints or quality issues",
       owner: "Owner",
-      tool: "Field service app or email",
-      output: "Complaint logged, resolution recorded, follow-up scheduled",
+      tool: "Phone or email (currently no dedicated logging channel)",
+      output: "Issue resolved informally; no record created in current process",
     },
     {
       stepNumber: 10,
-      action: "Send re-booking outreach to lapsed clients",
-      owner: "Owner / System",
-      tool: "CRM automation (e.g. HouseCall Pro or Mailchimp)",
-      output: "Re-engagement email or text sent; response tracked",
+      action: "Reach out to clients who have not rebooked",
+      owner: "Owner",
+      tool: "Phone, text, or email (no automation currently in place)",
+      output: "Re-engagement message sent; response tracked manually if at all",
     },
   ],
   gapsAndFrictionPoints: [
@@ -201,27 +209,27 @@ export const SAMPLE_OUTPUT = {
   firstThreeImprovements: [
     {
       recommendation:
-        "Implement Jobber or HouseCall Pro as the central scheduling and client management system, and migrate all existing client records into it within two weeks",
+        "Replace the shared Google Sheet with a dedicated field service management tool (e.g. Jobber, HouseCall Pro, or similar), and migrate existing client records into it within two weeks",
       whyFirst:
-        "The Google Sheet with multiple editors is the root cause of missed entries, overwritten data, and no confirmation loop. Everything else — staffing, invoicing, complaints — depends on having a reliable job record. This is the foundation layer. Without it, the other improvements cannot function.",
+        "The shared spreadsheet with multiple editors is likely the root cause of missed entries, overwritten data, and the absence of a client confirmation loop. Based on the description, every other improvement — staffing, invoicing, complaints — depends on having a reliable job record. This is the foundation layer.",
       expectedImpact:
-        "Eliminates double-bookings and missed entries within 30 days. Automated booking confirmations reduce day-of client calls by an estimated 70%. Staff see their assignments in a mobile app, removing WhatsApp as the dispatch channel.",
+        "Reduces double-bookings and missed entries. Most field service tools include automated booking confirmations, which would likely reduce day-of client calls. Staff scheduling moves from a group chat to a structured view, reducing reassignment confusion.",
     },
     {
       recommendation:
-        "Introduce a standardized invoice for every job using Jobber's built-in invoicing or Wave (free), and stop accepting Venmo and cash as primary payment methods",
+        "Start issuing a written invoice for every job using an invoicing tool (e.g. Wave, which is free, or the invoicing feature built into a field service tool), and document agreed pricing before the job starts",
       whyFirst:
-        "The lack of written agreements and receipts is the most immediate legal and financial exposure. One disputed payment that escalates costs more than a month of the new software subscription. Formalizing payment also signals professionalism to clients, which directly improves rebooking intent.",
+        "Based on the description, price disputes have already occurred and the business currently has nothing to show clients when challenged. This is the most direct legal and financial exposure in the current process. Formalizing invoicing costs little and immediately creates an audit trail.",
       expectedImpact:
-        "Eliminates price disputes with a written record of agreed charges. Faster collection through card payment links versus chasing Venmo requests. Estimated 15–20% reduction in average invoice-to-payment cycle time within 60 days.",
+        "Removes ambiguity around pricing by creating a written record for every job. Likely to reduce payment disputes over time. Card-based payment links through an invoicing tool may also reduce the time spent chasing Venmo or cash payments.",
     },
     {
       recommendation:
-        "Create a simple complaint logging form (Google Form or Jobber job notes) and assign one team lead to close every logged complaint within 48 hours",
+        "Create a simple complaint log — a Google Form or a notes field in your scheduling tool — and assign one team lead to follow up on every logged complaint within 48 hours",
       whyFirst:
-        "Complaints handled informally through the owner's personal phone are invisible to the business. Until they are logged, it is impossible to identify recurring issues, hold staff accountable, or show clients that feedback was acted on. This change costs nothing to implement and immediately reduces the owner's operational load.",
+        "Based on the description, complaints currently go to the owner's personal phone and are never recorded. This means the same quality issues likely repeat across jobs because there is no way to identify patterns or track whether issues were resolved.",
       expectedImpact:
-        "Recurring quality issues become identifiable within 30 days of logging. Staff who generate disproportionate complaints are identifiable within 60 days. Client satisfaction scores (trackable via follow-up text after each job close) are expected to improve by one full point on a 5-point scale within 90 days.",
+        "Makes recurring quality issues visible within the first month of consistent logging. Allows the owner to delegate complaint handling rather than being the single point of contact. Clients who receive a follow-up are more likely to rebook.",
     },
   ],
 };

@@ -38,6 +38,7 @@ export interface Improvement {
 }
 
 export interface WorkflowOutput {
+  analysisDerivation: string[];
   workflowSummary: string;
   workflowStages: WorkflowStage[];
   processFlow: ProcessStep[];
