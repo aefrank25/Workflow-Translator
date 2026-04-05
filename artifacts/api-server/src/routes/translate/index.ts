@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { openai } from "@workspace/integrations-openai-ai-server";
-import { TranslateWorkflowBody } from "@workspace/api-zod";
+import { TranslateWorkflowBody, TranslateWorkflowResponse } from "@workspace/api-zod";
 
 const router = Router();
 
@@ -99,8 +99,14 @@ router.post("/", async (req, res) => {
       return;
     }
 
-    const output = JSON.parse(content);
-    res.json(output);
+    const rawOutput = JSON.parse(content);
+    const parseResult = TranslateWorkflowResponse.safeParse(rawOutput);
+    if (!parseResult.success) {
+      req.log.error({ issues: parseResult.error.issues }, "LLM response failed schema validation");
+      res.status(500).json({ error: "The generated output was not in the expected format. Please try again." });
+      return;
+    }
+    res.json(parseResult.data);
   } catch (err) {
     req.log.error({ err }, "Error translating workflow");
     res.status(500).json({ error: "Failed to translate workflow. Please try again." });

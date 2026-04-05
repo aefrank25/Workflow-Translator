@@ -105,7 +105,7 @@ export default function Home() {
                   onClick={handleLoadSample}
                   className="text-xs text-primary hover:text-primary/80 font-medium transition-colors"
                 >
-                  Load sample
+                  Load Sample
                 </button>
               </div>
               <textarea
