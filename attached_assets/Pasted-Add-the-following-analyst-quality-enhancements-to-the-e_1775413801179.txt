@@ -1,0 +1,118 @@
+Add the following analyst-quality enhancements to the existing Workflow Translator app without changing any existing section names, order, or layout. These are additive improvements only.
+
+---
+
+1. Add “Process Type” to the output
+
+- Add a new field to the output:
+  processType: string
+
+- This should be displayed directly under the Workflow Summary (before Workflow Stages)
+
+- It should be a short label such as:
+  “Lead Management”
+  “Sales Pipeline”
+  “Intake & Qualification”
+  “Service Delivery”
+
+- The AI should infer this from the input description
+
+- Keep it concise (2–4 words max)
+
+---
+
+2. Add “Primary Failure Mode”
+
+- Add a new field:
+  primaryFailureMode: string
+
+- Display it directly under Process Type
+
+- It should be a single, clear sentence describing the core issue in the process
+
+Example:
+“Leads are lost due to lack of structured follow-up tracking.”
+
+- The AI should identify the most important underlying problem, not list multiple issues
+
+---
+
+3. Add optional “Assumptions” section
+
+- Add a new field:
+  assumptions: string[] (2–4 items)
+
+- This can be displayed under the summary area or near the top of the results
+
+- Each item should be a short statement such as:
+  “Process appears to be managed by a single person”
+  “No formal CRM is in use”
+  “Follow-up is handled manually”
+
+- These should reflect reasonable inferred assumptions based on the input
+
+- If confidence is low, this section can be omitted safely
+
+---
+
+4. Add “What this enables” section at the bottom
+
+- Add a new field:
+  outcomes: string[] (3–4 items)
+
+- Display this as a new section at the very end of the results (after First 3 Improvements)
+
+- Each item should describe a concrete benefit of implementing the recommended system
+
+Examples:
+- “Consistent lead tracking across all channels”
+- “Improved follow-up reliability”
+- “Clear visibility into pipeline performance”
+
+---
+
+5. Improve visual clarity of risk levels
+
+- Update the Gaps and Friction Points UI to visually differentiate risk levels
+
+- Add colored indicators or badges:
+  High → red
+  Medium → yellow
+  Low → green
+
+- Keep this subtle and consistent with the existing design
+
+---
+
+6. Update AI generation logic
+
+In the system prompt:
+
+- Require generation of:
+  processType (short label)
+  primaryFailureMode (1 sentence)
+  assumptions (optional, 2–4 items)
+  outcomes (3–4 items)
+
+- Ensure:
+  - processType is concise and category-like
+  - primaryFailureMode reflects the single biggest issue
+  - assumptions are reasonable and not speculative
+  - outcomes clearly map to the recommended improvements
+
+---
+
+7. Backward compatibility
+
+- If any of the new fields are missing:
+  - Do not break the UI
+  - Hide the section gracefully
+
+---
+
+Do not:
+- Rename any existing sections
+- Reorder existing sections
+- Change the current layout structure
+
+Only extend the current system with these additional fields and UI elements.
