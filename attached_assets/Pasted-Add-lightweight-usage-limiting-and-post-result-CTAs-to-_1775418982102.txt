@@ -1,0 +1,92 @@
+Add lightweight usage limiting and post-result CTAs to the Workflow Translator app to control AI costs while keeping the experience smooth. Do not add full authentication or complex user systems.
+
+---
+
+1. Allow 1 free full analysis with no login
+
+- First use: no restrictions
+- User can enter input and receive full results normally
+
+---
+
+2. Add simple usage tracking (no auth)
+
+- Track usage per user using:
+  - localStorage (preferred)
+  - optionally IP/session if already available
+
+- Store a counter like:
+  workflowUsageCount
+
+---
+
+3. Enforce soft usage limit
+
+- After 1–2 completed analyses, block further submissions
+
+- When limit is reached:
+  - Disable or intercept the “Analyze & Structure Workflow” button
+  - Show message:
+
+  “You’ve reached the free analysis limit.”
+
+---
+
+4. Add post-result CTA (very important)
+
+After a successful analysis (below results), add:
+
+Primary CTA:
+“Want help implementing this in your business?”
+“I can help you set this up as a real system.”
+[Book a call]
+
+Secondary CTA (optional):
+“Get a few more analyses and save your results”
+[Enter email]
+
+- Do NOT block the first result with a gate
+- CTA should appear AFTER value is shown
+
+---
+
+5. Add graceful UX behavior
+
+- If user hits limit:
+  - Keep previous results visible
+  - Do NOT clear output
+  - Only prevent new submissions
+
+- If localStorage is unavailable:
+  - Fail open (allow usage)
+
+---
+
+6. Keep scope tight
+
+Do NOT:
+- Add authentication
+- Add payments
+- Add dashboards or user accounts
+- Change existing layout structure
+
+Only add:
+- lightweight usage tracking
+- limit enforcement
+- CTA elements
+
+---
+
+7. UI tone
+
+- Keep messaging soft and non-salesy
+- Avoid “upgrade” or “paywall” language
+- Use phrases like:
+  “free limit”
+  “additional analyses”
+  “want help implementing”
+
+---
+
+Goal:
+Protect AI usage costs while keeping the app frictionless for first-time users and strong as a portfolio/demo tool.
