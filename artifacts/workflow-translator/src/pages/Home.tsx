@@ -3,6 +3,8 @@ import { WorkflowOutput } from "@/types/workflow";
 import { SAMPLE_INPUT } from "@/lib/sampleWorkflow";
 import ResultOutput from "@/components/ResultOutput";
 import LoadingState from "@/components/LoadingState";
+import PostResultCTA from "@/components/PostResultCTA";
+import { useUsageLimit } from "@/hooks/useUsageLimit";
 
 type AppState = "input" | "loading" | "result" | "error";
 
@@ -11,6 +13,7 @@ export default function Home() {
   const [description, setDescription] = useState("");
   const [output, setOutput] = useState<WorkflowOutput | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const { hasReachedLimit, incrementUsage } = useUsageLimit();
 
   const handleLoadSample = () => {
     setDescription(SAMPLE_INPUT);
@@ -35,6 +38,7 @@ export default function Home() {
 
       const data = await response.json();
       setOutput(data);
+      incrementUsage();
       setAppState("result");
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : "Failed to translate workflow. Please try again.");
@@ -130,9 +134,15 @@ export default function Home() {
                 </div>
               )}
 
+              {hasReachedLimit && (
+                <p className="mb-3 text-xs text-muted-foreground text-center">
+                  You've reached the free analysis limit.
+                </p>
+              )}
+
               <button
                 onClick={handleTranslate}
-                disabled={!description.trim() || description.trim().length < 20}
+                disabled={!description.trim() || description.trim().length < 20 || hasReachedLimit}
                 className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99]"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -196,7 +206,10 @@ export default function Home() {
 
         {/* Result State */}
         {appState === "result" && output && (
-          <ResultOutput output={output} onReset={handleReset} />
+          <>
+            <ResultOutput output={output} onReset={handleReset} />
+            <PostResultCTA />
+          </>
         )}
       </main>
     </div>
