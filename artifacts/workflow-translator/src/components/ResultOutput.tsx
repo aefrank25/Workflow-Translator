@@ -143,10 +143,10 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
       <div className="flex items-start justify-between gap-4 mb-7">
         <div>
           <p className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground mb-1">
-            Workflow Analysis Report
+            Process Diagnostic
           </p>
           <h1 className="text-2xl font-bold text-foreground tracking-tight">
-            Process Diagnostic
+            Workflow Analysis Report
           </h1>
           <p className="text-xs text-muted-foreground mt-1">Generated {generatedAt} · 7 sections</p>
         </div>
