@@ -1,5 +1,5 @@
 kind = "slides"
-previewPath = "/pitch-deck/"
+previewPath = "/deck/"
 title = "Workflow Translator Pitch Deck"
 version = "1.0.0"
 id = "artifacts/pitch-deck"
@@ -11,7 +11,7 @@ version = "1.0.0"
 
 [[services]]
 name = "web"
-paths = [ "/pitch-deck/" ]
+paths = [ "/deck/" ]
 localPort = 18522
 
 [services.development]
@@ -28,4 +28,4 @@ to = "/index.html"
 
 [services.env]
 PORT = "18522"
-BASE_PATH = "/pitch-deck/"
+BASE_PATH = "/deck/"
