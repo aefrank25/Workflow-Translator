@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "3Wd4iW26hxjKFspmIvoMg"
+uri = "file://artifacts/pitch-deck/public/hero.png"
+type = "image"
+title = "organized desk aerial"

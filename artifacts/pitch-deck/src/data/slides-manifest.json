@@ -1,0 +1,50 @@
+[
+  {
+    "id": "a1b2c3d4-0001-4000-8000-000000000001",
+    "position": 1,
+    "filepath": "src/pages/slides/Slide1Title.tsx",
+    "title": "Title",
+    "description": "Workflow Translator — hero title slide with headline and image",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0002-4000-8000-000000000002",
+    "position": 2,
+    "filepath": "src/pages/slides/Slide2Problem.tsx",
+    "title": "Problem",
+    "description": "Most business processes live in the wrong places — text threads, spreadsheets, verbal handoffs",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0003-4000-8000-000000000003",
+    "position": 3,
+    "filepath": "src/pages/slides/Slide3Insight.tsx",
+    "title": "Insight",
+    "description": "The problem isn't missing tools — processes were never structured in the first place",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0004-4000-8000-000000000004",
+    "position": 4,
+    "filepath": "src/pages/slides/Slide4Solution.tsx",
+    "title": "Solution",
+    "description": "Workflow Translator — what you give it and what you get back",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0005-4000-8000-000000000005",
+    "position": 5,
+    "filepath": "src/pages/slides/Slide5Output.tsx",
+    "title": "Output",
+    "description": "Every report covers seven areas — from workflow summary to first 3 improvements",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0006-4000-8000-000000000006",
+    "position": 6,
+    "filepath": "src/pages/slides/Slide6WhyItMatters.tsx",
+    "title": "Why It Matters",
+    "description": "Structure is leverage — three punchy statements on why this matters",
+    "speakerNotes": ""
+  }
+]
