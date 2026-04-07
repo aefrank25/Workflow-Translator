@@ -32,7 +32,7 @@ export default function Slide4Solution() {
           </p>
           <div className="w-full h-px bg-[#D1D5DB] mb-[3vh]" />
           <p className="text-[#1A1A1A] text-[2vw] font-body leading-relaxed mb-[2vh]">
-            A structured breakdown of your workflow, gaps, and system design.
+            A clear, structured system: workflow, gaps, and next-step improvements
           </p>
           <p className="text-[#64748B] text-[1.6vw] font-body leading-relaxed">
             Seven sections of analyst-quality output. Ready to act on or share with your team.

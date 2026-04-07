@@ -56,7 +56,7 @@ export default function Slide5Output() {
       </div>
 
       <p className="text-[#64748B] text-[1.5vw] font-body">
-        Structured output you can act on or hand to a developer, consultant, or team lead.
+        Structured output you can act on immediately or hand to a developer, consultant, or team lead.
       </p>
     </div>
   );

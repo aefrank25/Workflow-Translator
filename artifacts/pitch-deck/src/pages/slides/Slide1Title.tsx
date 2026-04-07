@@ -11,7 +11,7 @@ export default function Slide1Title() {
           Workflow Translator
         </h1>
         <p className="text-[#94A3B8] text-[1.8vw] font-body leading-relaxed max-w-[36vw]">
-          Turn messy business processes into structured systems.
+          Turn messy business processes into clear, structured systems you can actually use.
         </p>
         <div className="mt-[5vh] w-[5vw] h-[0.3vh] bg-[#1D4ED8]" />
       </div>
