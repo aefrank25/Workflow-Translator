@@ -35,3 +35,15 @@ id = "olRbyqXOs_yyan5fEDNj7"
 uri = "file://attached_assets/logo-lockup.png"
 type = "image"
 title = "Workflow Translator — Logo + Name"
+
+[[outputs]]
+id = "p_m-BotDvJLbi9Sw8R3KC"
+uri = "file://attached_assets/icon.png"
+type = "image"
+title = "Icon — PNG (512×512)"
+
+[[outputs]]
+id = "vG2JUmndD0wPhjABUdi4T"
+uri = "file://attached_assets/icon.svg"
+type = "image"
+title = "Icon — SVG (scalable)"
