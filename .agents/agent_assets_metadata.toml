@@ -47,3 +47,15 @@ id = "vG2JUmndD0wPhjABUdi4T"
 uri = "file://attached_assets/icon.svg"
 type = "image"
 title = "Icon — SVG (scalable)"
+
+[[outputs]]
+id = "cfi0xv_H-JZ_47yW9e8z2"
+uri = "file://attached_assets/icon-v2.png"
+type = "image"
+title = "Icon — PNG (512×512)"
+
+[[outputs]]
+id = "71h2fsM3N5WIgfwLMf_PF"
+uri = "file://attached_assets/icon-v2.svg"
+type = "image"
+title = "Icon — SVG (scalable)"
