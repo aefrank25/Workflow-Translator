@@ -18,8 +18,20 @@ uri = "file://attached_assets/logo-wordmark.png"
 type = "image"
 title = "workflow-translator-wordmark"
 
+[[generated]]
+id = "qvInt9zvGwDvw0GKq6EjD"
+uri = "file://attached_assets/logo-lockup.png"
+type = "image"
+title = "workflow-translator-logo-lockup"
+
 [[outputs]]
 id = "gXSmFPdLn5cXS7Qnsd-El"
 uri = "file://attached_assets/logo-icon.png"
 type = "image"
 title = "Workflow Translator — App Icon (dark, recommended)"
+
+[[outputs]]
+id = "olRbyqXOs_yyan5fEDNj7"
+uri = "file://attached_assets/logo-lockup.png"
+type = "image"
+title = "Workflow Translator — Logo + Name"
