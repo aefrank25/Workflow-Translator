@@ -1,8 +1,25 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "3Wd4iW26hxjKFspmIvoMg"
 uri = "file://artifacts/pitch-deck/public/hero.png"
 type = "image"
 title = "organized desk aerial"
+
+[[generated]]
+id = "1A1dYqI9lj79HFb4J_30s"
+uri = "file://attached_assets/logo-icon.png"
+type = "image"
+title = "workflow-translator-icon"
+
+[[generated]]
+id = "D8ivCjezpJsI8bQFmCuSJ"
+uri = "file://attached_assets/logo-wordmark.png"
+type = "image"
+title = "workflow-translator-wordmark"
+
+[[outputs]]
+id = "gXSmFPdLn5cXS7Qnsd-El"
+uri = "file://attached_assets/logo-icon.png"
+type = "image"
+title = "Workflow Translator — App Icon (dark, recommended)"
