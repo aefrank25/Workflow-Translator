@@ -36,7 +36,7 @@ export default function PostResultCTA() {
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-foreground mb-0.5">Get updates when additional analyses and saved results become available.</p>
+              <p className="text-sm font-medium text-foreground mb-0.5">Hit the free analysis limit? Get updates when more analyses and saved history are available.</p>
               <p className="text-xs text-muted-foreground">No spam. We'll only reach out when it's ready.</p>
             </div>
             <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
