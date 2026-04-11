@@ -208,7 +208,7 @@ export default function Home() {
         {appState === "result" && output && (
           <>
             <ResultOutput output={output} onReset={handleReset} />
-            <div className="mt-6 flex justify-center print:hidden">
+            <div className="mt-3 flex justify-center print:hidden">
               <button
                 onClick={() => window.print()}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-card text-sm font-medium text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
@@ -221,7 +221,7 @@ export default function Home() {
                 Download your report as a PDF
               </button>
             </div>
-            <div className="print:hidden">
+            <div className="mt-10 print:hidden">
               <PostResultCTA />
             </div>
             <div className="pb-8"></div>
