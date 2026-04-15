@@ -106,9 +106,9 @@ export default function Home() {
                 </label>
                 <button
                   onClick={handleLoadSample}
-                  className="text-xs text-primary hover:text-primary/80 font-medium transition-colors"
+                  className="text-sm text-primary hover:text-primary/80 font-medium transition-colors border border-primary/30 hover:border-primary/60 px-3 py-1 rounded-lg"
                 >
-                  Load Sample
+                  Try a sample workflow →
                 </button>
               </div>
               <textarea
@@ -149,10 +149,30 @@ export default function Home() {
                 </svg>
                 Analyze My Workflow
               </button>
+
+              {/* What you'll get */}
+              <div className="mt-5 pt-5 border-t border-border">
+                <p className="text-xs font-semibold text-foreground uppercase tracking-wide mb-3">What you'll get</p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
+                  {[
+                    "Structured workflow stages",
+                    "Step-by-step process flow",
+                    "Identified gaps and risks",
+                    "Suggested improvements and system design",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-primary mt-0.5 shrink-0">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             {/* How it works */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
                 {
                   icon: (
@@ -175,7 +195,7 @@ export default function Home() {
                       <line x1="12" y1="16" x2="12.01" y2="16" />
                     </svg>
                   ),
-                  title: "AI analyzes the gaps",
+                  title: "Identify gaps and issues",
                   desc: "Structured analysis across 7 dimensions of your process",
                 },
                 {
@@ -184,8 +204,8 @@ export default function Home() {
                       <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                     </svg>
                   ),
-                  title: "Get a clear roadmap",
-                  desc: "System design, gaps, metrics, and first improvements to make",
+                  title: "Get recommended improvements",
+                  desc: "System design, metrics, and the first improvements to make",
                 },
               ].map((item, i) => (
                 <div key={i} className="flex flex-col items-center text-center p-4 rounded-lg bg-muted/40 border border-border">
