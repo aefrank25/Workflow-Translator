@@ -147,7 +147,7 @@ export default function Home() {
                 <p className="text-xs font-semibold text-foreground uppercase tracking-wide mb-3">What you'll get</p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
                   {[
-                    "Structured workflow stages",
+                    "Clear workflow structure",
                     "Step-by-step process flow",
                     "Identified gaps and risks",
                     "Suggested improvements and system design",
