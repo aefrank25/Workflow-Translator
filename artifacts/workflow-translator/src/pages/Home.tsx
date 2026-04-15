@@ -83,7 +83,8 @@ export default function Home() {
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">
               Workflow Translator
             </h1>
-            <p className="text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">Describe how your process actually runs. Get a structured workflow, clear gaps, and recommendations to improve it.</p>
+            <p className="text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">Describe how your process actually runs. 
+            Get a structured workflow, clear gaps, and recommendations to improve it.</p>
           </div>
         </div>
       )}
