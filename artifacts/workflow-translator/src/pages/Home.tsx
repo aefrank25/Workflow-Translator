@@ -13,7 +13,22 @@ export default function Home() {
   const [description, setDescription] = useState("");
   const [output, setOutput] = useState<WorkflowOutput | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [limitEmail, setLimitEmail] = useState("");
+  const [limitEmailSubmitted, setLimitEmailSubmitted] = useState(false);
   const { hasReachedLimit, incrementUsage } = useUsageLimit();
+
+  const handleLimitEmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!limitEmail.trim()) return;
+    try {
+      const existing = JSON.parse(localStorage.getItem("workflowCapturedEmails") || "[]");
+      localStorage.setItem(
+        "workflowCapturedEmails",
+        JSON.stringify([...existing, { email: limitEmail.trim(), capturedAt: new Date().toISOString() }])
+      );
+    } catch {}
+    setLimitEmailSubmitted(true);
+  };
 
   const handleLoadSample = () => {
     setDescription(SAMPLE_INPUT);
@@ -83,7 +98,7 @@ export default function Home() {
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">
               Workflow Translator
             </h1>
-            <p className="text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Describe how your process actually runs.<br />
               Get a structured workflow, clear gaps, and recommendations to improve it.
             </p>
@@ -127,31 +142,8 @@ export default function Home() {
                 )}
               </div>
 
-              {appState === "error" && (
-                <div className="mb-4 px-4 py-3 rounded-lg bg-destructive/10 border border-destructive/20 text-sm text-destructive">
-                  {errorMessage}
-                </div>
-              )}
-
-              {hasReachedLimit && (
-                <p className="mb-3 text-xs text-muted-foreground text-center">
-                  You've reached the free analysis limit.
-                </p>
-              )}
-
-              <button
-                onClick={handleTranslate}
-                disabled={!description.trim() || description.trim().length < 20 || hasReachedLimit}
-                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99]"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                </svg>
-                Analyze My Workflow
-              </button>
-
               {/* What you'll get */}
-              <div className="mt-5 pt-5 border-t border-border">
+              <div className="mb-5 pb-5 border-b border-border">
                 <p className="text-xs font-semibold text-foreground uppercase tracking-wide mb-3">What you'll get</p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
                   {[
@@ -169,6 +161,60 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
+
+              {appState === "error" && (
+                <div className="mb-4 px-4 py-3 rounded-lg bg-destructive/10 border border-destructive/20 text-sm text-destructive">
+                  {errorMessage}
+                </div>
+              )}
+
+              {hasReachedLimit ? (
+                limitEmailSubmitted ? (
+                  <div className="flex items-start gap-3 px-4 py-4 rounded-lg bg-emerald-50 border border-emerald-200">
+                    <div className="w-7 h-7 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-600">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">You're on the list.</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">We'll reach out when additional analyses and saved results become available.</p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="rounded-lg border border-border bg-muted/30 px-4 py-4">
+                    <p className="text-sm font-semibold text-foreground mb-0.5">You've used your free analyses.</p>
+                    <p className="text-xs text-muted-foreground mb-3">Get updates when saved results and additional analyses become available.</p>
+                    <form onSubmit={handleLimitEmailSubmit} className="flex gap-2">
+                      <input
+                        type="email"
+                        value={limitEmail}
+                        onChange={(e) => setLimitEmail(e.target.value)}
+                        placeholder="your@email.com"
+                        required
+                        className="flex-1 px-3 py-2 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
+                      />
+                      <button
+                        type="submit"
+                        className="shrink-0 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
+                      >
+                        Continue
+                      </button>
+                    </form>
+                  </div>
+                )
+              ) : (
+                <button
+                  onClick={handleTranslate}
+                  disabled={!description.trim() || description.trim().length < 20}
+                  className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99]"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
+                  Analyze My Workflow
+                </button>
+              )}
             </div>
 
             {/* How it works */}
@@ -204,7 +250,7 @@ export default function Home() {
                       <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                     </svg>
                   ),
-                  title: "Get recommended improvements",
+                  title: "Improvement plan",
                   desc: "System design, metrics, and the first improvements to make",
                 },
               ].map((item, i) => (
@@ -212,7 +258,7 @@ export default function Home() {
                   <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-3">
                     {item.icon}
                   </div>
-                  <p className="text-sm font-semibold text-foreground mb-1">{item.title}</p>
+                  <p className="text-[13px] font-semibold text-foreground mb-1 leading-snug">{item.title}</p>
                   <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
                 </div>
               ))}
@@ -240,9 +286,11 @@ export default function Home() {
                 Download your report as a PDF
               </button>
             </div>
-            <div className="mt-10 print:hidden">
-              <PostResultCTA />
-            </div>
+            {hasReachedLimit && (
+              <div className="mt-10 print:hidden">
+                <PostResultCTA />
+              </div>
+            )}
             <div className="pb-8"></div>
           </>
         )}
