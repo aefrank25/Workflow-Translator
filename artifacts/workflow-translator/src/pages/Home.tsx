@@ -73,7 +73,6 @@ export default function Home() {
           </span>
         </div>
       </header>
-
       {/* Hero Section */}
       {appState === "input" && (
         <div className="border-b border-border bg-gradient-to-b from-card to-background">
@@ -84,13 +83,10 @@ export default function Home() {
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">
               Workflow Translator
             </h1>
-            <p className="text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-              Turn messy business processes into structured systems with gaps, tracking logic, and next-step recommendations.
-            </p>
+            <p className="text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">Describe how your process actually runs. Get a structured workflow, clear gaps, and recommendations to improve it.</p>
           </div>
         </div>
       )}
-
       {/* Main Content */}
       <main className="max-w-5xl mx-auto px-6 py-8 sm:py-10">
 
