@@ -291,7 +291,12 @@ export default function Home() {
         {appState === "result" && output && (
           <>
             <ResultOutput output={output} onReset={handleReset} />
-            <div className="mt-1 flex justify-center print:hidden">
+            {hasReachedLimit && (
+              <div className="mt-10 print:hidden" id="post-result-cta">
+                <PostResultCTA />
+              </div>
+            )}
+            <div className="mt-6 mb-8 flex justify-center print:hidden" id="print-btn">
               <button
                 onClick={() => window.print()}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-card text-sm font-medium text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
@@ -301,15 +306,9 @@ export default function Home() {
                   <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
                   <rect x="6" y="14" width="12" height="8" />
                 </svg>
-                Download your report as a PDF
+                Save to PDF / Print
               </button>
             </div>
-            {hasReachedLimit && (
-              <div className="mt-10 print:hidden">
-                <PostResultCTA />
-              </div>
-            )}
-            <div className="pb-8"></div>
           </>
         )}
       </main>
