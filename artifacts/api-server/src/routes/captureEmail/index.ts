@@ -1,25 +1,24 @@
 import { Router } from "express";
 import { db, capturedEmails } from "@workspace/db";
-import { z } from "zod/v4";
 
 const router = Router();
 
-const CaptureEmailBody = z.object({
-  email: z.email(),
-  source: z.string().optional().default("unknown"),
-});
+function isValidEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
 
 router.post("/", async (req, res) => {
-  const parseResult = CaptureEmailBody.safeParse(req.body);
-  if (!parseResult.success) {
+  const { email, source } = req.body ?? {};
+
+  if (!email || typeof email !== "string" || !isValidEmail(email)) {
     res.status(400).json({ error: "A valid email address is required" });
     return;
   }
 
-  const { email, source } = parseResult.data;
+  const safeSource = typeof source === "string" ? source.slice(0, 64) : "unknown";
 
   try {
-    await db.insert(capturedEmails).values({ email, source });
+    await db.insert(capturedEmails).values({ email: email.trim(), source: safeSource });
     res.json({ success: true });
   } catch (err) {
     req.log.error({ err }, "Error saving captured email");
