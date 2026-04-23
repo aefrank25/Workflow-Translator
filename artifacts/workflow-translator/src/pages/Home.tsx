@@ -102,6 +102,9 @@ export default function Home() {
               Describe how your process actually runs.<br />
               Get a structured workflow, clear gaps, and recommendations to improve it.
             </p>
+            <p className="mt-4 text-sm text-muted-foreground/70 max-w-xl mx-auto">
+              Example: A project manager identified multiple workflow gaps in an onboarding process.
+            </p>
           </div>
         </div>
       )}
@@ -126,11 +129,14 @@ export default function Home() {
                   Try a sample workflow →
                 </button>
               </div>
+              <p className="text-xs text-muted-foreground mb-2">
+                Describe how your process actually runs. Messy is fine.
+              </p>
               <textarea
                 id="process-input"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Paste or type a description of your current business process, however messy or informal. For example: 'Leads come in through Instagram and email, I reply when I remember, and I sort of track things in notes but not consistently...'"
+                placeholder="Example: We track leads in a spreadsheet, follow up manually, and hand off to sales via Slack..."
                 className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
               />
               <div className="flex items-center justify-between mt-1.5 mb-4">
@@ -144,7 +150,7 @@ export default function Home() {
 
               {/* What you'll get */}
               <div className="mb-5 pb-5 border-b border-border">
-                <p className="text-xs font-semibold text-foreground uppercase tracking-wide mb-3">What you'll get</p>
+                <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">What you'll get</p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
                   {[
                     "Clear workflow structure",
@@ -215,6 +221,20 @@ export default function Home() {
                   Analyze My Workflow
                 </button>
               )}
+            </div>
+
+            {/* Demo video */}
+            <div className="mt-8">
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4 text-center">See how it works</p>
+              <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+                <iframe
+                  src="https://www.youtube.com/embed/7oXmjvrB3aY"
+                  title="See how it works"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full rounded-lg border border-border"
+                />
+              </div>
             </div>
 
             {/* How it works */}
