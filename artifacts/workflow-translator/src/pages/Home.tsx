@@ -24,7 +24,7 @@ export default function Home() {
   });
   const { hasReachedLimit, incrementUsage } = useUsageLimit();
 
-  const handleLimitEmailSubmit = (e: React.FormEvent) => {
+  const handleLimitEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!limitEmail.trim()) return;
     try {
@@ -33,6 +33,13 @@ export default function Home() {
         "workflowCapturedEmails",
         JSON.stringify([...existing, { email: limitEmail.trim(), capturedAt: new Date().toISOString() }])
       );
+    } catch {}
+    try {
+      await fetch(`${import.meta.env.BASE_URL}api/capture-email`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: limitEmail.trim(), source: "limit-form" }),
+      });
     } catch {}
     setLimitEmailSubmitted(true);
   };
@@ -109,7 +116,7 @@ export default function Home() {
               Describe how your process actually runs.<br />
               Get a structured workflow, clear gaps, and recommendations to improve it.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground/70 max-w-xl mx-auto mr-[200px]">Example: An onboarding workflow surfaced gaps in handoffs, ownership, & follow-ups.</p>
+            <p className="mt-4 text-sm text-muted-foreground/70 max-w-xl mx-auto mr-[200px]">Example: An onboarding workflow surfaced gaps in handoffs, ownership, and follow-ups that weren’t obvious before.</p>
           </div>
         </div>
       )}
