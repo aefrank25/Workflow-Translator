@@ -13,15 +13,9 @@ export default function Home() {
   const [description, setDescription] = useState("");
   const [output, setOutput] = useState<WorkflowOutput | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [showLimitCapture, setShowLimitCapture] = useState(false);
   const [limitEmail, setLimitEmail] = useState("");
-  const [limitEmailSubmitted, setLimitEmailSubmitted] = useState(() => {
-    try {
-      const captured = JSON.parse(localStorage.getItem("workflowCapturedEmails") || "[]");
-      return captured.length > 0;
-    } catch {
-      return false;
-    }
-  });
+  const [limitEmailSubmitted, setLimitEmailSubmitted] = useState(false);
   const { hasReachedLimit, incrementUsage } = useUsageLimit();
 
   const handleLimitEmailSubmit = async (e: React.FormEvent) => {
@@ -50,6 +44,12 @@ export default function Home() {
 
   const handleTranslate = async () => {
     if (!description.trim()) return;
+
+    if (hasReachedLimit) {
+      setShowLimitCapture(true);
+      return;
+    }
+
     setAppState("loading");
     setErrorMessage("");
 
@@ -80,6 +80,7 @@ export default function Home() {
     setOutput(null);
     setDescription("");
     setErrorMessage("");
+    setShowLimitCapture(false);
   };
 
   return (
@@ -116,7 +117,9 @@ export default function Home() {
               Describe how your process actually runs.<br />
               Get a structured workflow, clear gaps, and recommendations to improve it.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground/70 max-w-xl mx-auto mr-[200px]">Example: An onboarding workflow surfaced gaps in handoffs, ownership, and follow-ups that weren’t obvious before.</p>
+            <p className="mt-4 text-sm text-muted-foreground/70 max-w-xl mx-auto">
+              Example: A project manager identified multiple workflow gaps in an onboarding process.
+            </p>
           </div>
         </div>
       )}
@@ -147,7 +150,10 @@ export default function Home() {
               <textarea
                 id="process-input"
                 value={description}
-                onChange={(e) => setDescription(e.target.value)}
+                onChange={(e) => {
+                  setDescription(e.target.value);
+                  setShowLimitCapture(false);
+                }}
                 placeholder="Example: We track leads in a spreadsheet, follow up manually, and hand off to sales via Slack..."
                 className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
               />
@@ -186,52 +192,53 @@ export default function Home() {
                 </div>
               )}
 
-              {hasReachedLimit ? (
-                limitEmailSubmitted ? (
-                  <div className="flex items-start gap-3 px-4 py-4 rounded-lg bg-emerald-50 border border-emerald-200">
-                    <div className="w-7 h-7 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-600">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
+              <button
+                onClick={handleTranslate}
+                disabled={!description.trim() || description.trim().length < 20}
+                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99]"
+              >
+                Analyze My Workflow →
+              </button>
+
+              {/* Limit capture — shown only after user clicks Analyze at the limit */}
+              {showLimitCapture && (
+                <div className="mt-4 rounded-lg border border-border bg-muted/30 px-4 py-4">
+                  {limitEmailSubmitted ? (
+                    <div className="flex items-start gap-3">
+                      <div className="w-7 h-7 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-600">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-foreground">You're on the list.</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">We'll reach out when additional analyses and saved results become available.</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">You're on the list.</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">We'll reach out when additional analyses and saved results become available.</p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="rounded-lg border border-border bg-muted/30 px-4 py-4">
-                    <p className="text-sm font-semibold text-foreground mb-0.5">You've used your free analyses.</p>
-                    <p className="text-xs text-muted-foreground mb-3">Get updates when saved results and additional analyses become available.</p>
-                    <form onSubmit={handleLimitEmailSubmit} className="flex gap-2">
-                      <input
-                        type="email"
-                        value={limitEmail}
-                        onChange={(e) => setLimitEmail(e.target.value)}
-                        placeholder="your@email.com"
-                        required
-                        className="flex-1 px-3 py-2 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
-                      />
-                      <button
-                        type="submit"
-                        className="shrink-0 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
-                      >
-                        Continue
-                      </button>
-                    </form>
-                  </div>
-                )
-              ) : (
-                <button
-                  onClick={handleTranslate}
-                  disabled={!description.trim() || description.trim().length < 20}
-                  className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99]"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                  </svg>
-                  Analyze My Workflow
-                </button>
+                  ) : (
+                    <>
+                      <p className="text-sm font-semibold text-foreground mb-0.5">You've reached the free limit.</p>
+                      <p className="text-xs text-muted-foreground mb-3">Enter your email to continue.</p>
+                      <form onSubmit={handleLimitEmailSubmit} className="flex gap-2">
+                        <input
+                          type="email"
+                          value={limitEmail}
+                          onChange={(e) => setLimitEmail(e.target.value)}
+                          placeholder="your@email.com"
+                          required
+                          autoFocus
+                          className="flex-1 px-3 py-2 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
+                        />
+                        <button
+                          type="submit"
+                          className="shrink-0 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
+                        >
+                          Continue
+                        </button>
+                      </form>
+                    </>
+                  )}
+                </div>
               )}
             </div>
 
