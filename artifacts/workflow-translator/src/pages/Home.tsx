@@ -14,7 +14,14 @@ export default function Home() {
   const [output, setOutput] = useState<WorkflowOutput | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [limitEmail, setLimitEmail] = useState("");
-  const [limitEmailSubmitted, setLimitEmailSubmitted] = useState(false);
+  const [limitEmailSubmitted, setLimitEmailSubmitted] = useState(() => {
+    try {
+      const captured = JSON.parse(localStorage.getItem("workflowCapturedEmails") || "[]");
+      return captured.length > 0;
+    } catch {
+      return false;
+    }
+  });
   const { hasReachedLimit, incrementUsage } = useUsageLimit();
 
   const handleLimitEmailSubmit = (e: React.FormEvent) => {
