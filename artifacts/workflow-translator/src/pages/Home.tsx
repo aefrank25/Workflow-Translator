@@ -217,8 +217,7 @@ export default function Home() {
                     </div>
                   ) : (
                     <>
-                      <p className="text-sm font-semibold text-foreground mb-0.5">You've reached the free limit.</p>
-                      <p className="text-xs text-muted-foreground mb-3">Enter your email to continue.</p>
+                      <p className="text-sm font-semibold text-foreground mb-3">You've reached the free limit. Enter your email to continue.</p>
                       <form onSubmit={handleLimitEmailSubmit} className="flex gap-2">
                         <input
                           type="email"
