@@ -170,15 +170,15 @@ export default function Home() {
 
               <button
                 onClick={handleTranslate}
-                disabled={!description.trim() || description.trim().length < 200}
+                disabled={!description.trim()}
                 className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99]"
               >
                 Analyze My Workflow →
               </button>
 
-              {description.trim().length < 200 && (
+              {description.trim().length > 0 && description.trim().length < 200 && (
                 <p className="text-center text-xs text-muted-foreground mt-2">
-                  Minimum 200 characters ({Math.max(0, 200 - description.trim().length)} more to go)
+                  More detail will produce a more accurate analysis.
                 </p>
               )}
 
