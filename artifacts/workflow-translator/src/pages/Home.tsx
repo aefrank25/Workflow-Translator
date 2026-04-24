@@ -250,7 +250,7 @@ export default function Home() {
 
             {/* Demo video */}
             <div className="mt-8 max-w-2xl mx-auto">
-              <p className="text-sm font-semibold text-foreground/80 text-center mb-4">See what the output looks like</p>
+              <p className="text-sm font-semibold text-foreground/80 text-center mb-4">See exactly what you'll get</p>
               <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
                 <iframe
                   src="https://www.youtube.com/embed/7oXmjvrB3aY"
