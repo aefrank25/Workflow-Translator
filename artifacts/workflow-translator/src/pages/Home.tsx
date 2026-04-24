@@ -221,7 +221,7 @@ export default function Home() {
               )}
 
               {/* What you'll get */}
-              <div className="mt-5 pt-5 border-t border-border">
+              <div className="mt-5">
                 <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">What you'll get</p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
                   {[
