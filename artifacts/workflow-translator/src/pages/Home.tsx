@@ -117,9 +117,7 @@ export default function Home() {
               Describe how your process actually runs.<br />
               Get a structured workflow, clear gaps, and recommendations to improve it.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground/70 max-w-xl mx-auto">
-              Example: A project manager identified multiple workflow gaps in an onboarding process.
-            </p>
+            <p className="mt-4 text-sm text-muted-foreground/70 max-w-xl mx-auto">Example: An onboarding workflow surfaced unclear ownership, broken handoffs, and missed follow-ups.</p>
           </div>
         </div>
       )}
