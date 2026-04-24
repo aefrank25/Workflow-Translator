@@ -144,9 +144,6 @@ export default function Home() {
                   Try a sample workflow →
                 </button>
               </div>
-              <p className="text-xs text-muted-foreground mb-2">
-                Describe how your process actually runs. Messy is fine.
-              </p>
               <textarea
                 id="process-input"
                 value={description}
