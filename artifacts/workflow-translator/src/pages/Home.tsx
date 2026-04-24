@@ -114,9 +114,7 @@ export default function Home() {
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-5">
               Workflow Translator
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">
-              Turn messy workflows into something you can actually fix
-            </h1>
+            <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">Turn messy workflows into clear systems</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Get a clear workflow, surface gaps, and know what to fix next.
             </p>
