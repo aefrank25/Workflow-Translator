@@ -301,7 +301,7 @@ export default function Home() {
                     </svg>
                   ),
                   title: "Improvement plan",
-                  desc: "System design, metrics, and the first improvements to make",
+                  desc: "Get a clear structure and next steps to fix it.",
                 },
               ].map((item, i) => (
                 <div key={i} className="flex flex-col items-center text-center px-5 py-6 rounded-lg bg-muted/60 shadow-sm">
