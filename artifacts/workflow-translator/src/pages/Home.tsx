@@ -175,22 +175,8 @@ export default function Home() {
                 <p className="text-xs text-amber-600 mt-1">{shortInputMessage}</p>
               )}
 
-              <button
-                onClick={handleTranslate}
-                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all active:scale-[0.99]"
-              >
-                Analyze My Workflow →
-              </button>
-
-              {description.trim().length > 0 && description.trim().length < 200 && (
-                <p className="text-center text-xs text-muted-foreground mt-2">
-                  More detail will produce a more accurate analysis.
-                </p>
-              )}
-
-              {/* Limit capture — shown only after user clicks Analyze at the limit */}
-              {showLimitCapture && (
-                <div className="mt-4 rounded-lg border border-border bg-muted/30 px-4 py-4">
+              {showLimitCapture ? (
+                <div className="rounded-lg border border-border bg-muted/30 px-4 py-4">
                   {limitEmailSubmitted ? (
                     <div className="flex items-start gap-3">
                       <div className="w-7 h-7 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
@@ -205,7 +191,8 @@ export default function Home() {
                     </div>
                   ) : (
                     <>
-                      <p className="text-sm font-semibold text-foreground mb-3">You've reached the free limit. Enter your email to continue.</p>
+                      <p className="text-sm font-semibold text-foreground mb-1">Keep going</p>
+                      <p className="text-xs text-muted-foreground mb-3">Enter your email to run another workflow and continue refining your process.</p>
                       <form onSubmit={handleLimitEmailSubmit} className="flex gap-2">
                         <input
                           type="email"
@@ -220,12 +207,26 @@ export default function Home() {
                           type="submit"
                           className="shrink-0 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
                         >
-                          Continue
+                          Continue →
                         </button>
                       </form>
                     </>
                   )}
                 </div>
+              ) : (
+                <>
+                  <button
+                    onClick={handleTranslate}
+                    className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all active:scale-[0.99]"
+                  >
+                    Analyze My Workflow →
+                  </button>
+                  {description.trim().length > 0 && description.trim().length < 200 && (
+                    <p className="text-center text-xs text-muted-foreground mt-2">
+                      More detail will produce a more accurate analysis.
+                    </p>
+                  )}
+                </>
               )}
 
               {/* What you'll get */}
