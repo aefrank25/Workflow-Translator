@@ -155,7 +155,7 @@ export default function Home() {
                   setShowLimitCapture(false);
                   setShortInputMessage("");
                 }}
-                placeholder="Example: We track leads in a spreadsheet, follow up manually, and hand off to sales via Slack..."
+                placeholder="Paste your workflow here..."
                 className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
               />
               <div className="flex items-center justify-between mt-1.5 mb-3">
@@ -165,15 +165,6 @@ export default function Home() {
                 {description.length > 0 && description.length < 200 && (
                   <p className="text-xs text-amber-600">Add more detail for better results</p>
                 )}
-              </div>
-
-              <div className="mb-4">
-                <p className="text-xs text-muted-foreground/60 mb-1">Examples:</p>
-                <ul className="space-y-0.5">
-                  <li className="text-xs text-muted-foreground/50">• "Leads come in through Instagram and email..."</li>
-                  <li className="text-xs text-muted-foreground/50">• "We track tasks in Notion but updates get missed..."</li>
-                  <li className="text-xs text-muted-foreground/50">• "Client onboarding happens over Slack and docs..."</li>
-                </ul>
               </div>
 
               {appState === "error" && (
