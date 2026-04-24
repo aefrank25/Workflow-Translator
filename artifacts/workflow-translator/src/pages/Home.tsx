@@ -166,26 +166,6 @@ export default function Home() {
                 )}
               </div>
 
-              {/* What you'll get */}
-              <div className="mb-5 pb-5 border-b border-border">
-                <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">What you'll get</p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
-                  {[
-                    "Clear workflow structure",
-                    "Step-by-step process flow",
-                    "Identified gaps and risks",
-                    "Recommended improvements",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-primary mt-0.5 shrink-0">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
               {appState === "error" && (
                 <div className="mb-4 px-4 py-3 rounded-lg bg-destructive/10 border border-destructive/20 text-sm text-destructive">
                   {errorMessage}
@@ -239,6 +219,26 @@ export default function Home() {
                   )}
                 </div>
               )}
+
+              {/* What you'll get */}
+              <div className="mt-5 pt-5 border-t border-border">
+                <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">What you'll get</p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
+                  {[
+                    "Clear workflow structure",
+                    "Step-by-step process flow",
+                    "Identified gaps and risks",
+                    "Recommended improvements",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-primary mt-0.5 shrink-0">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             {/* Demo video */}
