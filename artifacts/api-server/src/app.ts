@@ -7,9 +7,15 @@ import { logger } from "./lib/logger";
 
 const app: Express = express();
 
-const cookieSecret = process.env["SESSION_SECRET"] ?? "";
+const cookieSecrets: string[] = [];
 
-app.use(cookieParser(cookieSecret || undefined));
+const sessionSecret = process.env["SESSION_SECRET"] ?? "";
+if (sessionSecret) cookieSecrets.push(sessionSecret);
+
+const sessionSecretOld = process.env["SESSION_SECRET_OLD"] ?? "";
+if (sessionSecretOld) cookieSecrets.push(sessionSecretOld);
+
+app.use(cookieParser(cookieSecrets.length > 0 ? cookieSecrets : undefined));
 
 app.use(
   pinoHttp({

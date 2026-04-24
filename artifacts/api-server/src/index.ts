@@ -26,6 +26,17 @@ if (!process.env["SESSION_SECRET"]) {
   );
 }
 
+if (process.env["SESSION_SECRET_OLD"]) {
+  logger.info(
+    "SESSION_SECRET_OLD is set — existing sessions signed with the old secret will remain valid during rotation"
+  );
+} else {
+  logger.info(
+    "SESSION_SECRET_OLD is not set — to rotate the session secret without logging everyone out, " +
+    "set SESSION_SECRET_OLD to the previous SESSION_SECRET value before updating SESSION_SECRET"
+  );
+}
+
 app.listen(port, (err) => {
   if (err) {
     logger.error({ err }, "Error listening on port");
