@@ -292,7 +292,7 @@ export default function Home() {
                     </svg>
                   ),
                   title: "Identify gaps and issues",
-                  desc: "Structured analysis across 7 dimensions of your process",
+                  desc: "Surface breakdowns across ownership, flow, and handoffs.",
                 },
                 {
                   icon: (
