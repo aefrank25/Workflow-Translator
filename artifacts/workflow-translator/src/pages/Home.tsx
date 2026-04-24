@@ -161,7 +161,7 @@ export default function Home() {
                 <p className="text-xs text-muted-foreground">
                   {description.length} characters
                 </p>
-                {description.length > 0 && description.length < 50 && (
+                {description.length > 0 && description.length < 200 && (
                   <p className="text-xs text-amber-600">Add more detail for better results</p>
                 )}
               </div>
@@ -174,7 +174,7 @@ export default function Home() {
 
               <button
                 onClick={handleTranslate}
-                disabled={!description.trim() || description.trim().length < 20}
+                disabled={!description.trim() || description.trim().length < 200}
                 className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99]"
               >
                 Analyze My Workflow →
