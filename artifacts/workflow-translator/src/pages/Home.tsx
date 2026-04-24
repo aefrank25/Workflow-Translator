@@ -242,7 +242,7 @@ export default function Home() {
             </div>
 
             {/* Demo video */}
-            <div className="mt-8">
+            <div className="mt-8 max-w-2xl mx-auto">
               <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4 text-center">See how it works</p>
               <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
                 <iframe
@@ -250,7 +250,7 @@ export default function Home() {
                   title="See how it works"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
-                  className="absolute inset-0 w-full h-full rounded-lg border border-border"
+                  className="absolute inset-0 w-full h-full rounded-lg"
                 />
               </div>
             </div>
@@ -292,11 +292,11 @@ export default function Home() {
                   desc: "System design, metrics, and the first improvements to make",
                 },
               ].map((item, i) => (
-                <div key={i} className="flex flex-col items-center text-center p-4 rounded-lg bg-muted/40 border border-border">
+                <div key={i} className="flex flex-col items-center text-center px-5 py-6 rounded-lg bg-muted/60 shadow-sm">
                   <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-3">
                     {item.icon}
                   </div>
-                  <p className="text-[13px] font-semibold text-foreground mb-1 leading-snug">{item.title}</p>
+                  <p className="text-sm font-semibold text-foreground mb-1 leading-snug">{item.title}</p>
                   <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
                 </div>
               ))}
