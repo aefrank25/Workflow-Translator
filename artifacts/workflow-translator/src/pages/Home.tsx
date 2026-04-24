@@ -180,6 +180,12 @@ export default function Home() {
                 Analyze My Workflow →
               </button>
 
+              {description.trim().length < 20 && (
+                <p className="text-center text-xs text-muted-foreground mt-2">
+                  Minimum 20 characters ({Math.max(0, 20 - description.trim().length)} more to go)
+                </p>
+              )}
+
               {/* Limit capture — shown only after user clicks Analyze at the limit */}
               {showLimitCapture && (
                 <div className="mt-4 rounded-lg border border-border bg-muted/30 px-4 py-4">
