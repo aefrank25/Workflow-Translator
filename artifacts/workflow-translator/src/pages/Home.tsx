@@ -115,8 +115,10 @@ export default function Home() {
               Workflow Translator
             </div>
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">Turn messy workflows into clear systems</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">Paste how your process actually works. 
-            Get a structured workflow, gaps, and next steps.</p>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              Paste how your process actually works.<br />
+              Get a structured workflow, gaps, and next steps.
+            </p>
             <p className="mt-3 text-sm text-muted-foreground/70 mx-auto whitespace-nowrap">Example: An onboarding workflow surfaced unclear ownership, broken handoffs, and missed follow-ups.</p>
           </div>
         </div>
