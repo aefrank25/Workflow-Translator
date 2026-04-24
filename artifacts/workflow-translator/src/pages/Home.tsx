@@ -111,9 +111,7 @@ export default function Home() {
       {appState === "input" && (
         <div className="border-b border-border bg-gradient-to-b from-card to-background">
           <div className="max-w-5xl mx-auto px-6 py-12 sm:py-16 text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-5">
-              Workflow Translator
-            </div>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-5">No signup required</div>
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">Turn messy workflows into clear systems</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Paste how your process actually works.<br />
