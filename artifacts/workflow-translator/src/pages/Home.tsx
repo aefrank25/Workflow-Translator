@@ -281,7 +281,7 @@ export default function Home() {
                     </svg>
                   ),
                   title: "Paste your process",
-                  desc: "Describe it however it actually is — rough, informal, incomplete",
+                  desc: "Describe it however it actually runs. Messy is fine.",
                 },
                 {
                   icon: (
