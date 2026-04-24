@@ -176,7 +176,7 @@ export default function Home() {
               )}
 
               {shortInputMessage && (
-                <p className="text-xs text-amber-600 mt-1 mb-3">{shortInputMessage}</p>
+                <p className="text-xs text-amber-600 mt-1">{shortInputMessage}</p>
               )}
 
               <button
