@@ -178,9 +178,9 @@ export default function Home() {
                 Analyze My Workflow →
               </button>
 
-              {description.trim().length < 20 && (
+              {description.trim().length < 200 && (
                 <p className="text-center text-xs text-muted-foreground mt-2">
-                  Minimum 20 characters ({Math.max(0, 20 - description.trim().length)} more to go)
+                  Minimum 200 characters ({Math.max(0, 200 - description.trim().length)} more to go)
                 </p>
               )}
 
