@@ -1,0 +1,50 @@
+Refine the landing page copy and visual hierarchy to improve clarity, reduce redundancy, and make the page flow more naturally — without changing overall layout structure or core components.
+
+1. Headline improvement:
+- Replace the large main headline text "Workflow Translator" with:
+  "Turn messy workflows into something you can actually fix"
+- Keep "Workflow Translator" visible as a smaller label above (e.g. badge or small heading)
+
+2. Subtext tightening:
+- Replace the current subtext with:
+  "Get a clear workflow, surface gaps, and know what to fix next."
+
+3. Remove redundant line:
+- Delete the line:
+  "Built to turn real, messy workflows into something structured and usable."
+- Do not replace it
+
+4. Keep and position example:
+- Keep the example line as-is:
+  "Example: An onboarding workflow surfaced unclear ownership, broken handoffs, and missed follow-ups."
+- Ensure it appears directly below the subtext, styled as small muted text
+
+5. Video section cleanup:
+- Replace the two lines above the video:
+  "See what the output actually looks like"
+  "SEE HOW IT WORKS"
+- With a single heading:
+  "See what the output looks like"
+- Style it as a small section header (not bold headline)
+
+6. Improve "What you'll get" copy:
+- Replace the list items with:
+  • Clear workflow structure  
+  • Where things break or get missed  
+  • Step-by-step process flow  
+  • What to improve next
+
+7. Slightly increase prominence of feature cards (below video):
+- Increase padding slightly (e.g. py-6 → py-8)
+- Increase title font size slightly
+- Darken text color slightly (less muted)
+- Do not change layout, spacing system, or card structure
+
+8. Maintain structure and spacing:
+- Keep the order:
+  Hero → Input → Button → What you'll get → Video → Feature cards
+- Do not move sections around
+- Do not add new components
+
+Goal:
+Make the page feel clearer, more grounded, and easier to understand at a glance, without adding marketing-heavy language or complexity.
