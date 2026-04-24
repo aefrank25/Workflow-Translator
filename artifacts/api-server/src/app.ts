@@ -7,7 +7,7 @@ import { logger } from "./lib/logger";
 
 const app: Express = express();
 
-const cookieSecret = process.env["SESSION_SECRET"] || process.env["ADMIN_API_KEY"] || "";
+const cookieSecret = process.env["SESSION_SECRET"] ?? "";
 
 app.use(cookieParser(cookieSecret || undefined));
 

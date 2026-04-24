@@ -19,10 +19,10 @@ if (!process.env["ADMIN_API_KEY"]) {
   logger.warn("ADMIN_API_KEY is not set — all /api/admin/emails requests will be rejected");
 }
 
-if (!process.env["SESSION_SECRET"] && !process.env["ADMIN_API_KEY"]) {
+if (!process.env["SESSION_SECRET"]) {
   throw new Error(
-    "Either SESSION_SECRET or ADMIN_API_KEY must be set to sign admin session cookies. " +
-    "Set SESSION_SECRET (preferred) or ADMIN_API_KEY before starting the server."
+    "SESSION_SECRET must be set to sign admin session cookies. " +
+    "Set SESSION_SECRET before starting the server."
   );
 }
 
