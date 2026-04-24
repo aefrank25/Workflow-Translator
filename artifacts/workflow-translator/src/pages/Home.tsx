@@ -14,6 +14,7 @@ export default function Home() {
   const [output, setOutput] = useState<WorkflowOutput | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [showLimitCapture, setShowLimitCapture] = useState(false);
+  const [limitAnalyzing, setLimitAnalyzing] = useState(false);
   const [limitEmail, setLimitEmail] = useState("");
   const [limitEmailSubmitted, setLimitEmailSubmitted] = useState(false);
   const [shortInputMessage, setShortInputMessage] = useState("");
@@ -49,7 +50,11 @@ export default function Home() {
     setShortInputMessage("");
 
     if (hasReachedLimit) {
-      setShowLimitCapture(true);
+      setLimitAnalyzing(true);
+      setTimeout(() => {
+        setLimitAnalyzing(false);
+        setShowLimitCapture(true);
+      }, 400);
       return;
     }
 
@@ -191,8 +196,9 @@ export default function Home() {
                     </div>
                   ) : (
                     <>
+                      <p className="text-xs text-muted-foreground mb-2">You've already run your first workflow — keep going.</p>
                       <p className="text-sm font-semibold text-foreground mb-1">Keep going</p>
-                      <p className="text-xs text-muted-foreground mb-3">Enter your email to run another workflow and continue refining your process.</p>
+                      <p className="text-xs text-muted-foreground mb-3">Enter your email to run another workflow.</p>
                       <form onSubmit={handleLimitEmailSubmit} className="flex gap-2">
                         <input
                           type="email"
@@ -217,9 +223,10 @@ export default function Home() {
                 <>
                   <button
                     onClick={handleTranslate}
+                    disabled={limitAnalyzing}
                     className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all active:scale-[0.99]"
                   >
-                    Analyze My Workflow →
+                    {limitAnalyzing ? "Analyzing…" : "Analyze My Workflow →"}
                   </button>
                   {description.trim().length > 0 && description.trim().length < 200 && (
                     <p className="text-center text-xs text-muted-foreground mt-2">
