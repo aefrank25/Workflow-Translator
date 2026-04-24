@@ -112,16 +112,14 @@ export default function Home() {
         <div className="border-b border-border bg-gradient-to-b from-card to-background">
           <div className="max-w-5xl mx-auto px-6 py-12 sm:py-16 text-center">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-5">
-              Process Analysis Tool
+              Workflow Translator
             </div>
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">
-              Workflow Translator
+              Turn messy workflows into something you can actually fix
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Describe how your process actually runs.<br />
-              Get a structured workflow, clear gaps, and recommendations to improve it.
+              Get a clear workflow, surface gaps, and know what to fix next.
             </p>
-            <p className="mt-3 text-sm text-muted-foreground/60 max-w-2xl mx-auto">Built to turn real, messy workflows into something structured and usable.</p>
             <p className="mt-3 text-sm text-muted-foreground/70 mx-auto whitespace-nowrap">Example: An onboarding workflow surfaced unclear ownership, broken handoffs, and missed follow-ups.</p>
           </div>
         </div>
@@ -248,9 +246,9 @@ export default function Home() {
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
                   {[
                     "Clear workflow structure",
+                    "Where things break or get missed",
                     "Step-by-step process flow",
-                    "Identified gaps and risks",
-                    "Recommended improvements",
+                    "What to improve next",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
                       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-primary mt-0.5 shrink-0">
@@ -265,8 +263,7 @@ export default function Home() {
 
             {/* Demo video */}
             <div className="mt-8 max-w-2xl mx-auto">
-              <p className="text-sm font-medium text-foreground/70 text-center mb-1">See what the output actually looks like</p>
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4 text-center">See how it works</p>
+              <p className="text-sm font-semibold text-foreground/80 text-center mb-4">See what the output looks like</p>
               <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
                 <iframe
                   src="https://www.youtube.com/embed/7oXmjvrB3aY"
@@ -315,12 +312,12 @@ export default function Home() {
                   desc: "Get a clear structure and next steps to fix it.",
                 },
               ].map((item, i) => (
-                <div key={i} className="flex flex-col items-center text-center px-5 py-6 rounded-lg bg-muted/60 shadow-sm">
+                <div key={i} className="flex flex-col items-center text-center px-5 py-8 rounded-lg bg-muted/60 shadow-sm">
                   <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-3">
                     {item.icon}
                   </div>
-                  <p className="text-sm font-semibold text-foreground mb-1 leading-snug">{item.title}</p>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                  <p className="text-base font-semibold text-foreground mb-1 leading-snug">{item.title}</p>
+                  <p className="text-xs text-foreground/70 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
