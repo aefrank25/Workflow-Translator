@@ -18,7 +18,10 @@ router.post("/", async (req, res) => {
   const safeSource = typeof source === "string" ? source.slice(0, 64) : "unknown";
 
   try {
-    await db.insert(capturedEmails).values({ email: email.trim(), source: safeSource });
+    await db
+      .insert(capturedEmails)
+      .values({ email: email.trim(), source: safeSource })
+      .onConflictDoNothing();
     res.json({ success: true });
   } catch (err) {
     req.log.error({ err }, "Error saving captured email");
