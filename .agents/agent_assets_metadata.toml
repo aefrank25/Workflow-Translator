@@ -59,3 +59,9 @@ id = "71h2fsM3N5WIgfwLMf_PF"
 uri = "file://attached_assets/icon-v2.svg"
 type = "image"
 title = "Icon — SVG (scalable)"
+
+[[outputs]]
+id = "bC7uQwxJH3SFBeS8lpL_W"
+uri = "file://artifacts/workflow-translator/public/favicon.svg"
+type = "image"
+title = "Workflow Translator Logo (SVG)"

@@ -53,3 +53,8 @@ pnpm workspace monorepo using TypeScript. Contains the **Workflow Translator** a
 7. First 3 Improvements (recommendation/why first/expected impact)
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Deferred Work
+
+### Confirmation email on signup (Task #28)
+When a user submits their email via the usage-limit capture flow (`artifacts/api-server/src/routes/captureEmail/index.ts`), a confirmation email should be sent. The Resend integration was proposed but the user chose to defer it. To resume: connect Resend via Replit Integrations, then add the send call after the successful `db.insert` in that route.
