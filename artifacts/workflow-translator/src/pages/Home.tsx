@@ -16,6 +16,7 @@ export default function Home() {
   const [showLimitCapture, setShowLimitCapture] = useState(false);
   const [limitEmail, setLimitEmail] = useState("");
   const [limitEmailSubmitted, setLimitEmailSubmitted] = useState(false);
+  const [shortInputMessage, setShortInputMessage] = useState("");
   const { hasReachedLimit, incrementUsage } = useUsageLimit();
 
   const handleLimitEmailSubmit = async (e: React.FormEvent) => {
@@ -41,7 +42,11 @@ export default function Home() {
   };
 
   const handleTranslate = async () => {
-    if (!description.trim()) return;
+    if (!description.trim()) {
+      setShortInputMessage("Please enter a bit more detail before analyzing.");
+      return;
+    }
+    setShortInputMessage("");
 
     if (hasReachedLimit) {
       setShowLimitCapture(true);
@@ -79,6 +84,7 @@ export default function Home() {
     setDescription("");
     setErrorMessage("");
     setShowLimitCapture(false);
+    setShortInputMessage("");
   };
 
   return (
@@ -149,6 +155,7 @@ export default function Home() {
                 onChange={(e) => {
                   setDescription(e.target.value);
                   setShowLimitCapture(false);
+                  setShortInputMessage("");
                 }}
                 placeholder="Example: We track leads in a spreadsheet, follow up manually, and hand off to sales via Slack..."
                 className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
@@ -168,10 +175,13 @@ export default function Home() {
                 </div>
               )}
 
+              {shortInputMessage && (
+                <p className="text-xs text-amber-600 mt-1 mb-3">{shortInputMessage}</p>
+              )}
+
               <button
                 onClick={handleTranslate}
-                disabled={!description.trim()}
-                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99]"
+                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all active:scale-[0.99]"
               >
                 Analyze My Workflow →
               </button>
