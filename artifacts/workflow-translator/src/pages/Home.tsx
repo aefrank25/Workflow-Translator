@@ -121,7 +121,8 @@ export default function Home() {
               Describe how your process actually runs.<br />
               Get a structured workflow, clear gaps, and recommendations to improve it.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground/70 mx-auto whitespace-nowrap">Example: An onboarding workflow surfaced unclear ownership, broken handoffs, and missed follow-ups.</p>
+            <p className="mt-3 text-sm text-muted-foreground/60 max-w-2xl mx-auto">Built to turn real, messy workflows into something structured and usable.</p>
+            <p className="mt-3 text-sm text-muted-foreground/70 mx-auto whitespace-nowrap">Example: An onboarding workflow surfaced unclear ownership, broken handoffs, and missed follow-ups.</p>
           </div>
         </div>
       )}
@@ -160,13 +161,22 @@ export default function Home() {
                 placeholder="Example: We track leads in a spreadsheet, follow up manually, and hand off to sales via Slack..."
                 className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
               />
-              <div className="flex items-center justify-between mt-1.5 mb-4">
+              <div className="flex items-center justify-between mt-1.5 mb-3">
                 <p className="text-xs text-muted-foreground">
                   {description.length} characters
                 </p>
                 {description.length > 0 && description.length < 200 && (
                   <p className="text-xs text-amber-600">Add more detail for better results</p>
                 )}
+              </div>
+
+              <div className="mb-4">
+                <p className="text-xs text-muted-foreground/60 mb-1">Examples:</p>
+                <ul className="space-y-0.5">
+                  <li className="text-xs text-muted-foreground/50">• "Leads come in through Instagram and email..."</li>
+                  <li className="text-xs text-muted-foreground/50">• "We track tasks in Notion but updates get missed..."</li>
+                  <li className="text-xs text-muted-foreground/50">• "Client onboarding happens over Slack and docs..."</li>
+                </ul>
               </div>
 
               {appState === "error" && (
@@ -255,6 +265,7 @@ export default function Home() {
 
             {/* Demo video */}
             <div className="mt-8 max-w-2xl mx-auto">
+              <p className="text-sm font-medium text-foreground/70 text-center mb-1">See what the output actually looks like</p>
               <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4 text-center">See how it works</p>
               <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
                 <iframe
