@@ -1,16 +1,28 @@
 import { Router, Request, Response } from "express";
-import { db, capturedEmails } from "@workspace/db";
-import { desc } from "drizzle-orm";
+import { db, capturedEmails, adminSessions } from "@workspace/db";
+import { desc, eq } from "drizzle-orm";
+import { randomUUID } from "crypto";
 
 const router = Router();
 
 const COOKIE_NAME = "admin_session";
-const COOKIE_VALUE = "authenticated";
+const SESSION_DURATION_MS = 8 * 60 * 60 * 1000;
 
-function isSessionValid(req: Request): boolean {
+async function isSessionValid(req: Request): Promise<boolean> {
   if (!process.env["ADMIN_API_KEY"]) return false;
   const signed = req.signedCookies as Record<string, string | false>;
-  return signed[COOKIE_NAME] === COOKIE_VALUE;
+  const token = signed[COOKIE_NAME];
+  if (!token || typeof token !== "string") return false;
+
+  const now = new Date();
+  const rows = await db
+    .select()
+    .from(adminSessions)
+    .where(eq(adminSessions.token, token))
+    .limit(1);
+
+  if (rows.length === 0) return false;
+  return rows[0].expiresAt > now;
 }
 
 function checkAuth(req: Request, res: Response): boolean {
@@ -24,8 +36,8 @@ function checkAuth(req: Request, res: Response): boolean {
   return true;
 }
 
-function checkAuthOrSession(req: Request, res: Response): boolean {
-  if (isSessionValid(req)) return true;
+async function checkAuthOrSession(req: Request, res: Response): Promise<boolean> {
+  if (await isSessionValid(req)) return true;
   return checkAuth(req, res);
 }
 
@@ -45,7 +57,7 @@ router.get("/", async (req: Request, res: Response) => {
 });
 
 router.get("/export", async (req: Request, res: Response) => {
-  if (!checkAuthOrSession(req, res)) return;
+  if (!(await checkAuthOrSession(req, res))) return;
 
   try {
     const emails = await db
@@ -91,19 +103,25 @@ router.post("/view", async (req: Request, res: Response) => {
     return;
   }
 
-  res.cookie(COOKIE_NAME, COOKIE_VALUE, {
+  const token = randomUUID();
+  const expiresAt = new Date(Date.now() + SESSION_DURATION_MS);
+  const adminIdentifier = "admin";
+
+  await db.insert(adminSessions).values({ token, adminIdentifier, expiresAt });
+
+  res.cookie(COOKIE_NAME, token, {
     signed: true,
     httpOnly: true,
     sameSite: "strict",
     secure: process.env["NODE_ENV"] === "production",
-    maxAge: 8 * 60 * 60 * 1000,
+    maxAge: SESSION_DURATION_MS,
   });
 
   res.redirect(303, "/api/admin/emails/view");
 });
 
 router.get("/view", async (req: Request, res: Response) => {
-  if (!isSessionValid(req)) {
+  if (!(await isSessionValid(req))) {
     res.setHeader("Content-Type", "text/html");
     res.send(renderLoginPage());
     return;
@@ -124,7 +142,12 @@ router.get("/view", async (req: Request, res: Response) => {
   }
 });
 
-router.post("/logout", (_req: Request, res: Response) => {
+router.post("/logout", async (req: Request, res: Response) => {
+  const signed = req.signedCookies as Record<string, string | false>;
+  const token = signed[COOKIE_NAME];
+  if (token && typeof token === "string") {
+    await db.delete(adminSessions).where(eq(adminSessions.token, token));
+  }
   res.clearCookie(COOKIE_NAME);
   res.redirect(303, "/api/admin/emails/view");
 });
