@@ -16,7 +16,14 @@ if (Number.isNaN(port) || port <= 0) {
 }
 
 if (!process.env["ADMIN_API_KEY"]) {
-  logger.warn("ADMIN_API_KEY is not set — GET /api/admin/emails will reject all requests");
+  logger.warn("ADMIN_API_KEY is not set — all /api/admin/emails requests will be rejected");
+}
+
+if (!process.env["SESSION_SECRET"] && !process.env["ADMIN_API_KEY"]) {
+  throw new Error(
+    "Either SESSION_SECRET or ADMIN_API_KEY must be set to sign admin session cookies. " +
+    "Set SESSION_SECRET (preferred) or ADMIN_API_KEY before starting the server."
+  );
 }
 
 app.listen(port, (err) => {

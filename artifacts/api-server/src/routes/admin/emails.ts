@@ -4,6 +4,15 @@ import { desc } from "drizzle-orm";
 
 const router = Router();
 
+const COOKIE_NAME = "admin_session";
+const COOKIE_VALUE = "authenticated";
+
+function isSessionValid(req: Request): boolean {
+  if (!process.env["ADMIN_API_KEY"]) return false;
+  const signed = req.signedCookies as Record<string, string | false>;
+  return signed[COOKIE_NAME] === COOKIE_VALUE;
+}
+
 function checkAuth(req: Request, res: Response): boolean {
   const adminKey = process.env["ADMIN_API_KEY"];
   const provided = req.headers["x-admin-key"];
@@ -13,6 +22,11 @@ function checkAuth(req: Request, res: Response): boolean {
     return false;
   }
   return true;
+}
+
+function checkAuthOrSession(req: Request, res: Response): boolean {
+  if (isSessionValid(req)) return true;
+  return checkAuth(req, res);
 }
 
 router.get("/", async (req: Request, res: Response) => {
@@ -31,7 +45,7 @@ router.get("/", async (req: Request, res: Response) => {
 });
 
 router.get("/export", async (req: Request, res: Response) => {
-  if (!checkAuth(req, res)) return;
+  if (!checkAuthOrSession(req, res)) return;
 
   try {
     const emails = await db
@@ -67,8 +81,138 @@ router.get("/export", async (req: Request, res: Response) => {
   }
 });
 
-router.get("/view", (_req: Request, res: Response) => {
-  const html = `<!DOCTYPE html>
+router.post("/view", async (req: Request, res: Response) => {
+  const adminKey = process.env["ADMIN_API_KEY"];
+  const provided: string = (req.body as { key?: string }).key ?? "";
+
+  if (!adminKey || provided !== adminKey) {
+    res.setHeader("Content-Type", "text/html");
+    res.status(200).send(renderLoginPage("Invalid API key. Please try again."));
+    return;
+  }
+
+  res.cookie(COOKIE_NAME, COOKIE_VALUE, {
+    signed: true,
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env["NODE_ENV"] === "production",
+    maxAge: 8 * 60 * 60 * 1000,
+  });
+
+  res.redirect(303, "/api/admin/emails/view");
+});
+
+router.get("/view", async (req: Request, res: Response) => {
+  if (!isSessionValid(req)) {
+    res.setHeader("Content-Type", "text/html");
+    res.send(renderLoginPage());
+    return;
+  }
+
+  try {
+    const emails = await db
+      .select()
+      .from(capturedEmails)
+      .orderBy(desc(capturedEmails.capturedAt));
+
+    res.setHeader("Content-Type", "text/html");
+    res.send(renderDashboard(emails));
+  } catch (err) {
+    req.log.error({ err }, "Error fetching captured emails for view");
+    res.setHeader("Content-Type", "text/html");
+    res.status(500).send(renderLoginPage("Server error loading data. Please try again."));
+  }
+});
+
+router.post("/logout", (_req: Request, res: Response) => {
+  res.clearCookie(COOKIE_NAME);
+  res.redirect(303, "/api/admin/emails/view");
+});
+
+function esc(s: string): string {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderLoginPage(errorMsg = ""): string {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Sign In</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f5f5;
+      color: #111;
+      padding: 2rem;
+    }
+    .card {
+      max-width: 380px;
+      margin: 6rem auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      padding: 2rem;
+    }
+    h1 { font-size: 1.3rem; margin-bottom: 1rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #374151; }
+    input {
+      width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #d1d5db;
+      border-radius: 6px; font-size: 0.95rem; outline: none;
+    }
+    input:focus { border-color: #6366f1; box-shadow: 0 0 0 2px #e0e7ff; }
+    button {
+      margin-top: 1rem; width: 100%; background: #4f46e5; color: #fff;
+      border: none; border-radius: 6px; padding: 0.65rem; font-size: 0.95rem;
+      font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #4338ca; }
+    .error { color: #dc2626; font-size: 0.85rem; margin-top: 0.6rem; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Admin — Captured Emails</h1>
+    <form method="POST" action="/api/admin/emails/view">
+      <label for="key">API Key</label>
+      <input id="key" name="key" type="password" placeholder="Enter your admin API key" autofocus />
+      <button type="submit">Sign in</button>
+      ${errorMsg ? `<p class="error">${esc(errorMsg)}</p>` : ""}
+    </form>
+  </div>
+</body>
+</html>`;
+}
+
+interface CapturedEmail {
+  email: string;
+  source: string;
+  capturedAt: Date;
+}
+
+function renderDashboard(emails: CapturedEmail[]): string {
+  const rows = emails
+    .map(
+      (e) =>
+        `<tr><td>${esc(e.email)}</td><td>${esc(e.source)}</td><td>${e.capturedAt
+          .toISOString()
+          .replace("T", " ")
+          .slice(0, 19)} UTC</td></tr>`
+    )
+    .join("");
+
+  const tableBody =
+    emails.length === 0
+      ? '<p class="empty">No emails captured yet.</p>'
+      : `<table><thead><tr><th>Email</th><th>Source</th><th>Captured At</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -82,30 +226,6 @@ router.get("/view", (_req: Request, res: Response) => {
       color: #111;
       padding: 2rem;
     }
-    #login {
-      max-width: 380px;
-      margin: 6rem auto;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
-      padding: 2rem;
-    }
-    #login h1 { font-size: 1.3rem; margin-bottom: 1rem; }
-    #login label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #374151; }
-    #login input {
-      width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #d1d5db;
-      border-radius: 6px; font-size: 0.95rem; outline: none;
-    }
-    #login input:focus { border-color: #6366f1; box-shadow: 0 0 0 2px #e0e7ff; }
-    #login button {
-      margin-top: 1rem; width: 100%; background: #4f46e5; color: #fff;
-      border: none; border-radius: 6px; padding: 0.65rem; font-size: 0.95rem;
-      font-weight: 600; cursor: pointer;
-    }
-    #login button:hover { background: #4338ca; }
-    #error-msg { color: #dc2626; font-size: 0.85rem; margin-top: 0.6rem; min-height: 1.2em; }
-
-    #main { display: none; }
     .header {
       display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
@@ -115,11 +235,19 @@ router.get("/view", (_req: Request, res: Response) => {
       background: #e0e7ff; color: #3730a3; border-radius: 9999px;
       padding: 0.25rem 0.75rem; font-size: 0.85rem; font-weight: 600;
     }
+    .actions { display: flex; gap: 0.5rem; align-items: center; }
     .export-btn {
-      background: #4f46e5; color: #fff; border: none; border-radius: 6px;
+      background: #4f46e5; color: #fff; text-decoration: none;
+      border: none; border-radius: 6px;
       padding: 0.5rem 1.1rem; font-size: 0.9rem; font-weight: 600; cursor: pointer;
     }
     .export-btn:hover { background: #4338ca; }
+    .logout-btn {
+      background: transparent; color: #6b7280; border: 1px solid #d1d5db;
+      border-radius: 6px; padding: 0.5rem 1rem; font-size: 0.9rem;
+      font-weight: 500; cursor: pointer;
+    }
+    .logout-btn:hover { background: #f3f4f6; color: #111; }
     .card { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); overflow: hidden; }
     table { width: 100%; border-collapse: collapse; }
     thead { background: #f0f0f0; }
@@ -131,97 +259,21 @@ router.get("/view", (_req: Request, res: Response) => {
   </style>
 </head>
 <body>
-  <div id="login">
-    <h1>Admin — Captured Emails</h1>
-    <label for="keyInput">API Key</label>
-    <input id="keyInput" type="password" placeholder="Enter your admin API key" />
-    <button onclick="load()">Sign in</button>
-    <p id="error-msg"></p>
-  </div>
-
-  <div id="main">
-    <div class="header">
-      <div style="display:flex;align-items:center;gap:0.75rem;">
-        <h1>Captured Emails</h1>
-        <span class="badge" id="count-badge"></span>
-      </div>
-      <button class="export-btn" onclick="exportCsv()">Download CSV</button>
+  <div class="header">
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <h1>Captured Emails</h1>
+      <span class="badge">${emails.length} total</span>
     </div>
-    <div class="card" id="table-container"></div>
+    <div class="actions">
+      <a class="export-btn" href="/api/admin/emails/export">Download CSV</a>
+      <form method="POST" action="/api/admin/emails/logout" style="margin:0;">
+        <button type="submit" class="logout-btn">Sign out</button>
+      </form>
+    </div>
   </div>
-
-  <script>
-    let currentKey = "";
-
-    async function load() {
-      const key = document.getElementById("keyInput").value.trim();
-      if (!key) { showError("Please enter your API key."); return; }
-
-      const res = await fetch("/api/admin/emails", {
-        headers: { "x-admin-key": key }
-      });
-
-      if (res.status === 401) { showError("Invalid API key. Please try again."); return; }
-      if (!res.ok) { showError("Server error. Please try again."); return; }
-
-      const data = await res.json();
-      currentKey = key;
-      renderTable(data.emails);
-      document.getElementById("login").style.display = "none";
-      document.getElementById("main").style.display = "block";
-    }
-
-    function showError(msg) {
-      document.getElementById("error-msg").textContent = msg;
-    }
-
-    function renderTable(emails) {
-      document.getElementById("count-badge").textContent = emails.length + " total";
-      const container = document.getElementById("table-container");
-      if (emails.length === 0) {
-        container.innerHTML = '<p class="empty">No emails captured yet.</p>';
-        return;
-      }
-      const rows = emails.map(e =>
-        "<tr><td>" + esc(e.email) + "</td><td>" + esc(e.source) + "</td><td>" +
-        e.capturedAt.replace("T", " ").slice(0, 19) + " UTC</td></tr>"
-      ).join("");
-      container.innerHTML =
-        "<table><thead><tr><th>Email</th><th>Source</th><th>Captured At</th></tr></thead><tbody>" +
-        rows + "</tbody></table>";
-    }
-
-    async function exportCsv() {
-      const res = await fetch("/api/admin/emails/export", {
-        headers: { "x-admin-key": currentKey }
-      });
-      if (!res.ok) { alert("Export failed."); return; }
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "emails.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function esc(s) {
-      return String(s)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    document.getElementById("keyInput").addEventListener("keydown", function(e) {
-      if (e.key === "Enter") load();
-    });
-  </script>
+  <div class="card">${tableBody}</div>
 </body>
 </html>`;
-
-  res.setHeader("Content-Type", "text/html");
-  res.send(html);
-});
+}
 
 export default router;
