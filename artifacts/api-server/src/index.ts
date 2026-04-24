@@ -15,6 +15,10 @@ if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
+if (!process.env["ADMIN_API_KEY"]) {
+  logger.warn("ADMIN_API_KEY is not set — GET /api/admin/emails will reject all requests");
+}
+
 app.listen(port, (err) => {
   if (err) {
     logger.error({ err }, "Error listening on port");

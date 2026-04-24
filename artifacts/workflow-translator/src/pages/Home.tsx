@@ -22,19 +22,17 @@ export default function Home() {
     e.preventDefault();
     if (!limitEmail.trim()) return;
     try {
-      const existing = JSON.parse(localStorage.getItem("workflowCapturedEmails") || "[]");
-      localStorage.setItem(
-        "workflowCapturedEmails",
-        JSON.stringify([...existing, { email: limitEmail.trim(), capturedAt: new Date().toISOString() }])
-      );
-    } catch {}
-    try {
-      await fetch(`${import.meta.env.BASE_URL}api/capture-email`, {
+      const res = await fetch(`${import.meta.env.BASE_URL}api/capture-email`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: limitEmail.trim(), source: "limit-form" }),
       });
-    } catch {}
+      if (!res.ok) {
+        console.error("Failed to save email, server returned", res.status);
+      }
+    } catch (err) {
+      console.error("Failed to save email:", err);
+    }
     setLimitEmailSubmitted(true);
   };
 
