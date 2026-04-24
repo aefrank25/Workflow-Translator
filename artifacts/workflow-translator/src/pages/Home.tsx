@@ -144,6 +144,9 @@ export default function Home() {
                   Try a sample workflow →
                 </button>
               </div>
+              <p className="text-xs text-muted-foreground mb-2">
+                Try something like: Leads come in from Instagram, we track them in a spreadsheet, then follow up manually...
+              </p>
               <textarea
                 id="process-input"
                 value={description}
