@@ -147,7 +147,7 @@ export default function Home() {
                   Try a sample workflow →
                 </button>
               </div>
-              <p className="text-xs text-muted-foreground mb-1 pt-[5px] pb-[5px]">Write it exactly how it actually happens, step by step. Messy is fine.</p>
+              <p className="text-xs mb-1 pt-[5px] pb-[5px] text-[#252627]">Write it exactly how it actually happens, step by step. Messy is fine.</p>
               <p className="text-xs text-muted-foreground mb-2">Example: Leads come in from Instagram → we add them to a spreadsheet → we check availability → follow up manually by text → sometimes forget to follow up</p>
               <textarea
                 id="process-input"
