@@ -36,7 +36,7 @@ Return a JSON object with exactly this structure:
   "gapsAndFrictionPoints": [
     {
       "gap": "A precise, active-voice statement of what is missing or inconsistent — tied directly to something the client described. E.g. 'No confirmation is sent to clients after booking is received'. Avoid vague statements like 'follow-up may be inconsistent'.",
-      "whyItMatters": "2–3 sentences on the operational consequence. Connect the gap to a real outcome (missed revenue, client frustration, staff confusion, no audit trail). Avoid generic filler like 'this may cause inefficiency'.",
+      "whyItMatters": "2–3 sentences on the operational consequence. State the consequence directly and confidently. Connect the gap to a real outcome (missed revenue, client frustration, staff confusion, no audit trail). Avoid generic filler like 'this may cause inefficiency'.",
       "riskLevel": "High|Medium|Low"
     }
   ],
