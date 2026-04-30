@@ -271,8 +271,8 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
           <div className="px-6 py-5">
             <p className="text-sm text-foreground leading-relaxed">{output.workflowSummary}</p>
 
-            {/* Meta block: Process Type, Primary Failure Mode, Assumptions */}
-            {(output.processType || output.primaryFailureMode || (output.assumptions && output.assumptions.length > 0)) && (
+            {/* Meta block: Process Type, Assumptions */}
+            {(output.processType || (output.assumptions && output.assumptions.length > 0)) && (
               <div className="mt-5 pt-4 border-t border-border/60 space-y-3">
                 <div className="flex flex-wrap gap-4">
                   {output.processType && (
@@ -281,12 +281,6 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
                       <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
                         {output.processType}
                       </span>
-                    </div>
-                  )}
-                  {output.primaryFailureMode && (
-                    <div className="flex items-start gap-2 min-w-0">
-                      <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground shrink-0 mt-0.5">Primary Failure</span>
-                      <span className="text-xs text-foreground leading-relaxed">{output.primaryFailureMode}</span>
                     </div>
                   )}
                 </div>
