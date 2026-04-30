@@ -143,9 +143,7 @@ export default function Home() {
                 <button
                   onClick={handleLoadSample}
                   className="text-sm text-primary hover:text-primary/80 font-medium transition-colors border border-primary/30 hover:border-primary/60 px-3 py-1 rounded-lg"
-                >
-                  Try a sample workflow →
-                </button>
+                >Try a sample workflow (see output)→</button>
               </div>
               <p className="text-xs mb-1 pt-[5px] pb-[5px] text-[#252627]">Write it exactly how it actually happens, step by step. Messy is fine.</p>
               <p className="text-xs text-muted-foreground mb-2">Example: Leads come in from Instagram → we add them to a spreadsheet → we check availability → follow up manually by text → sometimes forget to follow up</p>
