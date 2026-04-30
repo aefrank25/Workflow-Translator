@@ -224,6 +224,43 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
       )}
 
       <div className="space-y-4">
+        {/* 🚨 Main Issue */}
+        {output.primaryFailureMode && (
+          <SectionCard accentColor="border-l-red-600">
+            <SectionHeader
+              icon={icons.gaps}
+              label="Diagnosis"
+              title="🚨 Main Issue"
+            />
+            <div className="px-6 py-5">
+              <p className="text-sm text-foreground leading-relaxed">{output.primaryFailureMode}</p>
+            </div>
+          </SectionCard>
+        )}
+
+        {/* 🔥 Top 3 Fixes */}
+        {output.firstThreeImprovements && output.firstThreeImprovements.length > 0 && (
+          <SectionCard accentColor="border-l-orange-500">
+            <SectionHeader
+              icon={icons.improvements}
+              label="Start Here"
+              title="🔥 Top 3 Fixes (Start Here)"
+            />
+            <div className="px-6 py-5">
+              <ol className="space-y-2">
+                {output.firstThreeImprovements.map((imp, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="flex items-center justify-center w-5 h-5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-[10px] font-bold shrink-0 mt-0.5">
+                      {i + 1}
+                    </span>
+                    <p className="text-sm font-medium text-foreground leading-snug">{imp.recommendation}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </SectionCard>
+        )}
+
         {/* 1. Workflow Summary */}
         <SectionCard accentColor="border-l-slate-400">
           <SectionHeader
@@ -386,6 +423,16 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
             title="Gaps & Friction Points"
           />
           <div className="px-6 py-5">
+            {/* Scannable summary — max 4 items */}
+            {output.gapsAndFrictionPoints.length > 0 && (
+              <ul className="space-y-1 mb-4">
+                {output.gapsAndFrictionPoints.slice(0, 4).map((gap, i) => (
+                  <li key={i} className="text-sm text-foreground font-medium truncate">
+                    ❌ {gap.gap}
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="space-y-3">
               {output.gapsAndFrictionPoints.map((gap, i) => (
                 <div
@@ -521,12 +568,12 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
           </div>
         </SectionCard>
 
-        {/* 7. First 3 Improvements */}
+        {/* 7. Detailed Improvement Plan */}
         <SectionCard accentColor="border-l-amber-500">
           <SectionHeader
             icon={icons.improvements}
             label="Section 07"
-            title="First 3 Improvements"
+            title="Detailed Improvement Plan"
           />
           <div className="px-6 py-5">
             <div className="space-y-4">

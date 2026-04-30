@@ -15,7 +15,7 @@ Return a JSON object with exactly this structure:
   "primaryFailureMode": "One sentence only. Name the single biggest structural problem in the current process — not a list, not 'multiple issues'. Pick the dominant failure and state it precisely. Example: 'Jobs are tracked in a shared spreadsheet with no access controls, causing data conflicts and missed assignments.'",
   "assumptions": ["Optional. 2–4 short declarative sentences describing reasonable inferences about the business context that were not explicitly stated but appear evident from the description. Example: 'Process appears to be managed primarily by the owner', 'No dedicated scheduling or job management software is currently in use'. Omit this field entirely if confidence is low — do not guess."],
   "outcomes": ["3–4 concrete outcome statements. Each MUST directly correspond to one or more of the firstThreeImprovements or recommendedSystemStructure changes in this same output. Each outcome should name a real operational change that becomes possible once the recommendation is implemented. Avoid generic statements like 'improve efficiency' or 'better visibility'. Instead: 'All booking requests routed through one scheduling tool, eliminating conflicting spreadsheet edits' or 'Written invoices issued for every job, creating an audit trail that resolves price disputes'."],
-  "workflowSummary": "3–4 sentences max. Name the workflow archetype (e.g. 'a manual client acquisition process', 'a residential field service workflow'). Describe the current state and the primary failure mode based on the description. Use grounded language — phrases like 'based on the description', 'likely indicates', or 'suggests' are appropriate. Avoid dramatic claims.",
+  "workflowSummary": "3–4 sentences max. Name the workflow archetype (e.g. 'a manual client acquisition process', 'a residential field service workflow'). Describe the current state and the primary failure mode. Use direct, confident language — avoid hedging phrases like 'based on the description', 'appears to', 'likely indicates', or 'suggests'. Do not make unverifiable absolute claims.",
   "workflowStages": [
     {
       "name": "Stage name (1-3 words, noun phrase)",
@@ -36,7 +36,7 @@ Return a JSON object with exactly this structure:
   "gapsAndFrictionPoints": [
     {
       "gap": "A precise, active-voice statement of what is missing or inconsistent — tied directly to something the client described. E.g. 'No confirmation is sent to clients after booking is received'. Avoid vague statements like 'follow-up may be inconsistent'.",
-      "whyItMatters": "2–3 sentences on the operational consequence. Use grounded language — 'this likely means', 'based on the description'. Connect the gap to a real outcome (missed revenue, client frustration, staff confusion, no audit trail). Avoid generic filler like 'this may cause inefficiency'.",
+      "whyItMatters": "2–3 sentences on the operational consequence. Connect the gap to a real outcome (missed revenue, client frustration, staff confusion, no audit trail). Avoid generic filler like 'this may cause inefficiency'.",
       "riskLevel": "High|Medium|Low"
     }
   ],
@@ -72,7 +72,7 @@ Constraints:
 - gapsAndFrictionPoints: 3–5 gaps, sorted High to Low risk
 - measurementSuggestions: 4–6 metrics
 - firstThreeImprovements: exactly 3, sorted by implementation priority
-- Tone throughout: grounded, practical, slightly cautious — like a junior consultant reviewing a real process, not an AI generating a template
+- Tone throughout: direct and confident — avoid phrases like 'based on the description', 'appears to', 'likely indicates', 'suggests'; do not make unverifiable absolute claims
 - Tool references: default to category + examples ("scheduling tool (e.g. X or similar)") — only use a single specific brand if the input explicitly mentioned it
 - Return ONLY valid JSON, no markdown, no code blocks`;
 
