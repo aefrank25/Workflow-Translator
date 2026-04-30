@@ -147,9 +147,8 @@ export default function Home() {
                   Try a sample workflow →
                 </button>
               </div>
-              <p className="text-xs text-muted-foreground mb-2">
-                Try something like: Leads come in from Instagram, we track them in a spreadsheet, then follow up manually...
-              </p>
+              <p className="text-xs text-muted-foreground mb-2">Write it exactly how it actually happens, step by step. Messy is fine.
+              Example: Leads come in from Instagram → we add them to a spreadsheet → we check availability → follow up manually by text → sometimes forget to follow up</p>
               <textarea
                 id="process-input"
                 value={description}
