@@ -27,7 +27,10 @@ export default function Home() {
       const res = await fetch(`${import.meta.env.BASE_URL}api/capture-email`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: limitEmail.trim(), source: "limit-form" }),
+        body: JSON.stringify({
+          email: limitEmail.trim(),
+          source: "limit-form",
+        }),
       });
       if (!res.ok) {
         console.error("Failed to save email, server returned", res.status);
@@ -69,7 +72,9 @@ export default function Home() {
       });
 
       if (!response.ok) {
-        const err = await response.json().catch(() => ({ error: "Unknown error" }));
+        const err = await response
+          .json()
+          .catch(() => ({ error: "Unknown error" }));
         throw new Error(err.error || `Server error: ${response.status}`);
       }
 
@@ -78,7 +83,11 @@ export default function Home() {
       incrementUsage();
       setAppState("result");
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : "Failed to translate workflow. Please try again.");
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Failed to translate workflow. Please try again.",
+      );
       setAppState("error");
     }
   };
@@ -99,12 +108,25 @@ export default function Home() {
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-primary-foreground">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="text-primary-foreground"
+              >
                 <rect x="3" y="3" width="18" height="18" rx="2" />
                 <path d="M3 9h18M9 21V9" />
               </svg>
             </div>
-            <span className="font-semibold text-foreground">Workflow Translator</span>
+            <span className="font-semibold text-foreground">
+              Workflow Translator
+            </span>
           </div>
           <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground bg-muted px-2.5 py-1 rounded-full">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -116,19 +138,23 @@ export default function Home() {
       {appState === "input" && (
         <div className="border-b border-border bg-gradient-to-b from-card to-background">
           <div className="max-w-5xl mx-auto px-6 py-12 sm:py-16 text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-5">No signup required</div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">Turn messy workflows into clear systems</h1>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-5">
+              No signup required
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">
+              Turn messy workflows into clear systems
+            </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Paste how your process actually works.<br />
+              Paste how your process actually works.
+              <br />
               Get a structured workflow, gaps, and next steps.
             </p>
-            <p className="mt-3 text-sm text-muted-foreground/70 mx-auto whitespace-nowrap">Example: An onboarding workflow surfaced unclear ownership, broken handoffs, and missed follow-ups.</p>
+            <p className="mt-3 text-sm text-muted-foreground/70 mx-auto whitespace-nowrap">Example: A client booking process revealed double bookings, missed follow-ups, and no clear owner for confirmations.</p>
           </div>
         </div>
       )}
       {/* Main Content */}
       <main className="max-w-5xl mx-auto px-6 py-8 sm:py-10">
-
         {/* Input State */}
         {(appState === "input" || appState === "error") && (
           <div className="max-w-2xl mx-auto">
@@ -143,10 +169,19 @@ export default function Home() {
                 <button
                   onClick={handleLoadSample}
                   className="text-sm text-primary hover:text-primary/80 font-medium transition-colors border border-primary/30 hover:border-primary/60 px-3 py-1 rounded-lg"
-                >Try a sample workflow (see output)→</button>
+                >
+                  Try a sample workflow (see output)→
+                </button>
               </div>
-              <p className="text-xs mb-1 pt-[5px] pb-[5px] text-[#252627]">Write it exactly how it actually happens. Messy is fine. You can write in sentences or steps.</p>
-              <p className="text-xs text-muted-foreground mb-2">Example: Leads come in from Instagram → we add them to a spreadsheet → we check availability → follow up manually by text → sometimes forget to follow up</p>
+              <p className="text-xs mb-1 pt-[5px] pb-[5px] text-[#252627]">
+                Write it exactly how it actually happens. Messy is fine. You can
+                write in sentences or steps.
+              </p>
+              <p className="text-xs text-muted-foreground mb-2">
+                Example: Leads come in from Instagram → we add them to a
+                spreadsheet → we check availability → follow up manually by text
+                → sometimes forget to follow up
+              </p>
               <textarea
                 id="process-input"
                 value={description}
@@ -160,10 +195,14 @@ export default function Home() {
               />
               <div className="flex items-center justify-between mt-1.5 mb-3">
                 <p className="text-xs text-muted-foreground">
-                  {description.length === 0 ? "A few sentences works best (about 2–4 sentences)" : `${description.length} characters`}
+                  {description.length === 0
+                    ? "A few sentences works best (about 2–4 sentences)"
+                    : `${description.length} characters`}
                 </p>
                 {description.length > 0 && description.length < 200 && (
-                  <p className="text-xs text-amber-600">Add more detail for better results</p>
+                  <p className="text-xs text-amber-600">
+                    Add more detail for better results
+                  </p>
                 )}
               </div>
 
@@ -174,7 +213,9 @@ export default function Home() {
               )}
 
               {shortInputMessage && (
-                <p className="text-xs text-amber-600 mt-1">{shortInputMessage}</p>
+                <p className="text-xs text-amber-600 mt-1">
+                  {shortInputMessage}
+                </p>
               )}
 
               {showLimitCapture ? (
@@ -182,21 +223,45 @@ export default function Home() {
                   {limitEmailSubmitted ? (
                     <div className="flex items-start gap-3">
                       <div className="w-7 h-7 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-600">
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="text-emerald-600"
+                        >
                           <polyline points="20 6 9 17 4 12" />
                         </svg>
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-foreground">You're on the list.</p>
-                        <p className="text-xs text-muted-foreground mt-0.5">We'll reach out when additional analyses and saved results become available.</p>
+                        <p className="text-sm font-semibold text-foreground">
+                          You're on the list.
+                        </p>
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          We'll reach out when additional analyses and saved
+                          results become available.
+                        </p>
                       </div>
                     </div>
                   ) : (
                     <>
-                      <p className="text-xs text-muted-foreground mb-2">You've already run your first workflow — keep going.</p>
-                      <p className="text-sm font-semibold text-foreground mb-1">Keep going</p>
-                      <p className="text-xs text-muted-foreground mb-3">Enter your email to run another workflow.</p>
-                      <form onSubmit={handleLimitEmailSubmit} className="flex gap-2">
+                      <p className="text-xs text-muted-foreground mb-2">
+                        You've already run your first workflow — keep going.
+                      </p>
+                      <p className="text-sm font-semibold text-foreground mb-1">
+                        Keep going
+                      </p>
+                      <p className="text-xs text-muted-foreground mb-3">
+                        Enter your email to run another workflow.
+                      </p>
+                      <form
+                        onSubmit={handleLimitEmailSubmit}
+                        className="flex gap-2"
+                      >
                         <input
                           type="email"
                           value={limitEmail}
@@ -225,17 +290,20 @@ export default function Home() {
                   >
                     {limitAnalyzing ? "Analyzing…" : "Analyze My Workflow →"}
                   </button>
-                  {description.trim().length > 0 && description.trim().length < 200 && (
-                    <p className="text-center text-xs text-muted-foreground mt-2">
-                      More detail will produce a more accurate analysis.
-                    </p>
-                  )}
+                  {description.trim().length > 0 &&
+                    description.trim().length < 200 && (
+                      <p className="text-center text-xs text-muted-foreground mt-2">
+                        More detail will produce a more accurate analysis.
+                      </p>
+                    )}
                 </>
               )}
 
               {/* What you'll get */}
               <div className="mt-5">
-                <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">What you'll get</p>
+                <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
+                  What you'll get
+                </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
                   {[
                     "Clear workflow structure",
@@ -243,8 +311,22 @@ export default function Home() {
                     "Step-by-step process flow",
                     "What to improve next",
                   ].map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-primary mt-0.5 shrink-0">
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-sm text-muted-foreground"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-primary mt-0.5 shrink-0"
+                      >
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                       {item}
@@ -256,8 +338,13 @@ export default function Home() {
 
             {/* Demo video */}
             <div className="mt-8 max-w-2xl mx-auto">
-              <p className="text-sm font-semibold text-foreground/80 text-center mb-4">See exactly what you'll get</p>
-              <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+              <p className="text-sm font-semibold text-foreground/80 text-center mb-4">
+                See exactly what you'll get
+              </p>
+              <div
+                className="relative w-full"
+                style={{ paddingBottom: "56.25%" }}
+              >
                 <iframe
                   src="https://www.youtube.com/embed/7oXmjvrB3aY"
                   title="See how it works"
@@ -273,7 +360,17 @@ export default function Home() {
               {[
                 {
                   icon: (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                       <polyline points="14 2 14 8 20 8" />
                       <line x1="16" y1="13" x2="8" y2="13" />
@@ -281,36 +378,63 @@ export default function Home() {
                       <polyline points="10 9 9 9 8 9" />
                     </svg>
                   ),
-                  title: "Paste your process",
-                  desc: "Describe it however it actually runs. Messy is fine.",
+                  title: "Describe your process",
+                  desc: "Write it how it actually runs. Messy is fine.",
                 },
                 {
                   icon: (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <circle cx="12" cy="12" r="10" />
                       <line x1="12" y1="8" x2="12" y2="12" />
                       <line x1="12" y1="16" x2="12.01" y2="16" />
                     </svg>
                   ),
-                  title: "Identify gaps and issues",
-                  desc: "Surface breakdowns across ownership, flow, and handoffs.",
+                  title: "We break it down",
+                  desc: "Turn your input into a clear, step-by-step workflow.",
                 },
                 {
                   icon: (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                     </svg>
                   ),
-                  title: "Improvement plan",
-                  desc: "Get a clear structure and next steps to fix it.",
+                  title: "See what to fix",
+                  desc: "Find gaps, bottlenecks, and what to improve next.",
                 },
               ].map((item, i) => (
-                <div key={i} className="flex flex-col items-center text-center px-5 py-8 rounded-lg bg-muted/60 shadow-sm">
+                <div
+                  key={i}
+                  className="flex flex-col items-center text-center px-5 py-8 rounded-lg bg-muted/60 shadow-sm"
+                >
                   <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-3">
                     {item.icon}
                   </div>
-                  <p className="text-base font-semibold text-foreground mb-1 leading-snug">{item.title}</p>
-                  <p className="text-xs text-foreground/70 leading-relaxed">{item.desc}</p>
+                  <p className="text-base font-semibold text-foreground mb-1 leading-snug">
+                    {item.title}
+                  </p>
+                  <p className="text-xs text-foreground/70 leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
@@ -329,12 +453,25 @@ export default function Home() {
                 <PostResultCTA />
               </div>
             )}
-            <div className="mt-6 mb-8 flex justify-center print:hidden" id="print-btn">
+            <div
+              className="mt-6 mb-8 flex justify-center print:hidden"
+              id="print-btn"
+            >
               <button
                 onClick={() => window.print()}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-card text-sm font-medium text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <polyline points="6 9 6 2 18 2 18 9" />
                   <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
                   <rect x="6" y="14" width="12" height="8" />
