@@ -142,14 +142,17 @@ export default function Home() {
               No signup required
             </div>
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">
-              Turn messy workflows into clear systems
+              Turn messy workflows into clear, step-by-step processes
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Paste how your process actually works.
+              Describe how your process actually works.
               <br />
-              Get a structured workflow, gaps, and next steps.
+              Get a clear workflow, where it breaks, and what to fix next.
             </p>
-            <p className="mt-3 text-sm text-muted-foreground/70 mx-auto whitespace-nowrap">Example: A client booking process revealed double bookings, missed follow-ups, and no clear owner for confirmations.</p>
+            <p className="mt-3 text-sm text-muted-foreground/70 mx-auto whitespace-nowrap">
+              Example: A client booking process revealed double bookings, missed
+              follow-ups, and no clear owner for confirmations.
+            </p>
           </div>
         </div>
       )}
@@ -177,11 +180,7 @@ export default function Home() {
                 Write it exactly how it actually happens. Messy is fine. You can
                 write in sentences or steps.
               </p>
-              <p className="text-xs text-muted-foreground mb-2">
-                Example: Leads come in from Instagram → we add them to a
-                spreadsheet → we check availability → follow up manually by text
-                → sometimes forget to follow up
-              </p>
+              <p className="text-xs text-muted-foreground mb-2 pt-[0.5px] pb-[0.5px]">Example: Clients message me on Instagram or text. I try to respond, check my calendar, sometimes double book, and follow up later if I remember.</p>
               <textarea
                 id="process-input"
                 value={description}
