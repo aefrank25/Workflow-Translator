@@ -160,7 +160,7 @@ export default function Home() {
               />
               <div className="flex items-center justify-between mt-1.5 mb-3">
                 <p className="text-xs text-muted-foreground">
-                  {description.length} characters
+                  {description.length === 0 ? "A few sentences works best (about 2–4 sentences)" : `${description.length} characters`}
                 </p>
                 {description.length > 0 && description.length < 200 && (
                   <p className="text-xs text-amber-600">Add more detail for better results</p>
