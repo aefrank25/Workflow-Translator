@@ -137,11 +137,11 @@ export default function Home() {
       {/* Hero Section */}
       {appState === "input" && (
         <div className="border-b border-border bg-gradient-to-b from-card to-background">
-          <div className="max-w-5xl mx-auto px-6 py-12 sm:py-16 text-center">
+          <div className="max-w-5xl mx-auto px-6 py-10 sm:py-12 text-center">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-5">
               No signup required
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4">
+            <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4 max-w-3xl mx-auto leading-tight">
               Turn messy workflows into clear, step-by-step processes
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -149,7 +149,7 @@ export default function Home() {
               <br />
               Get a clear workflow, where it breaks, and what to fix next.
             </p>
-            <p className="mt-3 text-sm text-muted-foreground/70 mx-auto whitespace-nowrap">
+            <p className="mt-2 text-sm text-muted-foreground/70 mx-auto max-w-xl leading-relaxed">
               Example: A client booking process revealed double bookings, missed
               follow-ups, and no clear owner for confirmations.
             </p>
@@ -160,7 +160,7 @@ export default function Home() {
       <main className="max-w-5xl mx-auto px-6 py-8 sm:py-10">
         {/* Input State */}
         {(appState === "input" || appState === "error") && (
-          <div className="max-w-2xl mx-auto">
+          <div className="max-w-2xl mx-auto -mt-4">
             <div className="bg-card border border-card-border rounded-xl p-6 sm:p-8 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <label
@@ -176,11 +176,17 @@ export default function Home() {
                   Try a sample workflow (see output)→
                 </button>
               </div>
-              <p className="text-xs mb-1 pt-[5px] pb-[5px] text-[#252627]">
+              <p className="text-xs text-foreground mb-1">
                 Write it exactly how it actually happens. Messy is fine. You can
                 write in sentences or steps.
               </p>
-              <p className="text-xs text-muted-foreground mb-2 pt-[0.5px] pb-[0.5px]">Example: Clients message me on Instagram or text. I try to respond, check my calendar, sometimes double book, and follow up later if I remember.</p>
+
+              <p className="text-xs text-muted-foreground mb-3 max-w-lg leading-relaxed">
+                <span className="font-medium text-foreground">Example:</span>{" "}
+                Clients message me on Instagram or text. I try to respond, check
+                my calendar, sometimes double book, and follow up later if I
+                remember.
+              </p>
               <textarea
                 id="process-input"
                 value={description}
