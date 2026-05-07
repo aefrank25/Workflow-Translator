@@ -169,7 +169,7 @@ export default function Home() {
                   Try a sample workflow (see output)→
                 </button>
               </div>
-              <p className="text-xs text-foreground mb-1">
+              <p className="text-xs text-foreground mb-3">
                 Write it exactly how it actually happens. Messy is fine. You can
                 write in sentences or steps.
               </p>
