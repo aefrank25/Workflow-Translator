@@ -171,12 +171,6 @@ export default function Home() {
               </div>
               <p className="text-xs text-foreground mb-3">Write or paste how the process currently works. Messy is fine.</p>
 
-              <p className="text-xs text-muted-foreground mb-3 max-w-lg leading-relaxed">
-                <span className="font-medium text-foreground">Example:</span>{" "}
-                Clients message me on Instagram or text. I try to respond, check
-                my calendar, sometimes double book, and follow up later if I
-                remember.
-              </p>
               <textarea
                 id="process-input"
                 value={description}
