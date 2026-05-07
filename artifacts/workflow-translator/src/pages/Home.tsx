@@ -184,14 +184,6 @@ export default function Home() {
                   Try a sample workflow (see output) →
                 </button>
               </div>
-              <div className="flex items-center justify-between mt-1.5 mb-3">
-                <p className="text-xs text-muted-foreground">
-                  {description.length === 0
-                    ? "A few sentences works best (about 2–4 sentences)"
-                    : `${description.length} characters`}
-                </p>
-              </div>
-
               {appState === "error" && (
                 <div className="mb-4 px-4 py-3 rounded-lg bg-destructive/10 border border-destructive/20 text-sm text-destructive">
                   {errorMessage}
