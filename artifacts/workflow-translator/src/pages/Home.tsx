@@ -145,7 +145,7 @@ export default function Home() {
               Uncover workflow failures.<br />Get prioritized fixes.
             </h1>
             <p className="text-lg mx-auto leading-relaxed text-center sm:whitespace-nowrap font-medium text-[#303742]">Workflow Translator analyzes how work actually happens, identifies failure points, and shows you what to fix first.</p>
-            <p className="mt-2 mx-auto text-[12px] text-center sm:whitespace-nowrap font-medium text-[#13151a]">Example: A booking workflow revealed double bookings, missed follow-ups, and unclear confirmation ownership.</p>
+            <p className="mt-2 mx-auto text-[12px] text-center sm:whitespace-nowrap font-medium text-[#2a2f3bd6]">Example: A booking workflow revealed double bookings, missed follow-ups, and unclear confirmation ownership.</p>
           </div>
         </div>
       )}
