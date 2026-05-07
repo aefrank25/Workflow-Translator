@@ -169,10 +169,7 @@ export default function Home() {
                   Try a sample workflow (see output)→
                 </button>
               </div>
-              <p className="text-xs text-foreground mb-3">
-                Write it exactly how it actually happens. Messy is fine. You can
-                write in sentences or steps.
-              </p>
+              <p className="text-xs text-foreground mb-3">Write or paste how your workflow actually runs. Messy is fine.</p>
 
               <p className="text-xs text-muted-foreground mb-3 max-w-lg leading-relaxed">
                 <span className="font-medium text-foreground">Example:</span>{" "}
