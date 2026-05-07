@@ -130,7 +130,7 @@ export default function Home() {
           </div>
           <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground bg-muted px-2.5 py-1 rounded-full">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            Powered by AI
+            Analyst-quality output
           </span>
         </div>
       </header>
