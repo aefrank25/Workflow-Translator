@@ -145,7 +145,7 @@ export default function Home() {
               Uncover workflow failures.<br />Get prioritized fixes.
             </h1>
             <p className="text-lg mx-auto leading-relaxed text-center max-w-2xl font-medium text-[#303742]">Turn a rough process description into a complete workflow analysis: stages mapped, gaps ranked by risk, top fixes prioritized, and a recommended system structure — in seconds.</p>
-            <p className="mt-2 mx-auto text-[12px] text-center max-w-lg font-medium text-[#2a2f3bd6]">Example: A booking workflow revealed double bookings, missed follow-ups, and unclear confirmation ownership.</p>
+
           </div>
         </div>
       )}
