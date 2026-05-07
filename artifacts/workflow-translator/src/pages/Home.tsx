@@ -144,7 +144,8 @@ export default function Home() {
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4 max-w-3xl mx-auto leading-tight">
               Uncover workflow failures.<br />Get prioritized fixes.
             </h1>
-            <p className="text-lg mx-auto leading-relaxed text-center max-w-2xl font-medium text-[#303742]">Turn a rough process description into a complete workflow analysis: stages mapped, gaps ranked by risk, top fixes prioritized, and a recommended system structure — in seconds.</p>
+            <p className="text-lg mx-auto leading-relaxed max-w-2xl font-medium text-[#303742] text-center">Describe how work actually happens.
+            Get a structured analysis of where things break, what to fix first, and how to improve the process.</p>
 
           </div>
         </div>
