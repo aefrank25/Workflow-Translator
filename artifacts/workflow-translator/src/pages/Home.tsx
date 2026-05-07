@@ -141,8 +141,9 @@ export default function Home() {
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-5">
               No signup required
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4 max-w-3xl mx-auto leading-tight">Uncover workflow failures. 
-            Get prioritized fixes.</h1>
+            <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4 max-w-3xl mx-auto leading-tight">
+              Uncover workflow failures.<br />Get prioritized fixes.
+            </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Describe your workflow in plain language. Workflow Translator analyzes how work actually happens, identifies failure points, and shows you what to fix first.
             </p>
