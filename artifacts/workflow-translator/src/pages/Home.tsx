@@ -421,7 +421,7 @@ export default function Home() {
             </div>
 
             {/* Demo video */}
-            <div className="mt-8 max-w-2xl mx-auto">
+            <div className="mt-14 max-w-2xl mx-auto">
               <div
                 className="relative w-full"
                 style={{ paddingBottom: "56.25%" }}
