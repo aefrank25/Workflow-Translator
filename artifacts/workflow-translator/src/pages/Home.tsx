@@ -138,9 +138,6 @@ export default function Home() {
       {appState === "input" && (
         <div className="border-b border-border bg-gradient-to-b from-card to-background">
           <div className="max-w-5xl mx-auto px-6 py-10 sm:py-12 text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-5">
-              No signup required
-            </div>
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4 max-w-3xl mx-auto leading-tight">
               Uncover workflow failures.<br />Get prioritized fixes.
             </h1>
