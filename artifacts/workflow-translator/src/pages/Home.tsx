@@ -165,9 +165,7 @@ export default function Home() {
                 <button
                   onClick={handleLoadSample}
                   className="text-xs text-muted-foreground hover:text-primary underline underline-offset-2 transition-colors"
-                >
-                  Try a sample workflow →
-                </button>
+                >See example analysis →</button>
               </div>
               <p className="text-xs text-foreground mb-3">Write or paste how the process currently works. Messy is fine.</p>
 
