@@ -47,7 +47,7 @@ export default function Home() {
 
   const handleTranslate = async () => {
     if (!description.trim()) {
-      setShortInputMessage("Please enter a bit more detail before analyzing.");
+      setShortInputMessage("Add a little more detail about how the process currently works so the analysis can identify workflow stages, gaps, and recommendations accurately.");
       return;
     }
     setShortInputMessage("");
@@ -155,19 +155,13 @@ export default function Home() {
         {(appState === "input" || appState === "error") && (
           <div className="max-w-2xl mx-auto -mt-4">
             <div className="bg-card border border-card-border rounded-xl p-6 sm:p-8 shadow-sm">
-              <div className="flex items-center justify-between mb-4">
+              <div className="mb-4">
                 <label
                   htmlFor="process-input"
                   className="text-sm font-semibold text-foreground"
                 >
                   Describe your current process
                 </label>
-                <button
-                  onClick={handleLoadSample}
-                  className="text-sm text-primary hover:text-primary/80 font-medium transition-colors border border-primary/30 hover:border-primary/60 px-3 py-1 rounded-lg"
-                >
-                  Try a sample workflow (see output)→
-                </button>
               </div>
               <p className="text-xs text-foreground mb-3">Write or paste how the process currently works. Messy is fine.</p>
 
@@ -182,17 +176,20 @@ export default function Home() {
                 placeholder="Clients message me on Instagram or text. I try to respond, check my calendar, sometimes double book, and follow up later if I remember."
                 className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
               />
+              <div className="mt-2 mb-0.5">
+                <button
+                  onClick={handleLoadSample}
+                  className="text-xs text-primary hover:underline underline-offset-2 transition-colors"
+                >
+                  Try a sample workflow (see output) →
+                </button>
+              </div>
               <div className="flex items-center justify-between mt-1.5 mb-3">
                 <p className="text-xs text-muted-foreground">
                   {description.length === 0
                     ? "A few sentences works best (about 2–4 sentences)"
                     : `${description.length} characters`}
                 </p>
-                {description.length > 0 && description.length < 200 && (
-                  <p className="text-xs text-amber-600">
-                    Add more detail for better results
-                  </p>
-                )}
               </div>
 
               {appState === "error" && (
@@ -279,12 +276,6 @@ export default function Home() {
                   >
                     {limitAnalyzing ? "Analyzing…" : "Analyze My Workflow →"}
                   </button>
-                  {description.trim().length > 0 &&
-                    description.trim().length < 200 && (
-                      <p className="text-center text-xs text-muted-foreground mt-2">
-                        More detail will produce a more accurate analysis.
-                      </p>
-                    )}
                 </>
               )}
 
