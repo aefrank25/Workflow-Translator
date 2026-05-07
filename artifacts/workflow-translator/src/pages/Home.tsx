@@ -155,13 +155,19 @@ export default function Home() {
         {(appState === "input" || appState === "error") && (
           <div className="max-w-2xl mx-auto -mt-4">
             <div className="bg-card border border-card-border rounded-xl p-6 sm:p-8 shadow-sm">
-              <div className="mb-4">
+              <div className="flex items-center justify-between mb-4">
                 <label
                   htmlFor="process-input"
                   className="text-sm font-semibold text-foreground"
                 >
                   Describe your current process
                 </label>
+                <button
+                  onClick={handleLoadSample}
+                  className="text-xs text-muted-foreground hover:text-primary underline underline-offset-2 transition-colors"
+                >
+                  Try a sample workflow →
+                </button>
               </div>
               <p className="text-xs text-foreground mb-3">Write or paste how the process currently works. Messy is fine.</p>
 
@@ -176,14 +182,6 @@ export default function Home() {
                 placeholder="Clients message me on Instagram or text. I try to respond, check my calendar, sometimes double book, and follow up later if I remember."
                 className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
               />
-              <div className="mt-2 mb-0.5">
-                <button
-                  onClick={handleLoadSample}
-                  className="text-xs text-primary hover:underline underline-offset-2 transition-colors"
-                >
-                  Try a sample workflow (see output) →
-                </button>
-              </div>
               {appState === "error" && (
                 <div className="mb-4 px-4 py-3 rounded-lg bg-destructive/10 border border-destructive/20 text-sm text-destructive">
                   {errorMessage}
