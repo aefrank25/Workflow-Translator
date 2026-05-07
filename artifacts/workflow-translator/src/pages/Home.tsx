@@ -304,10 +304,12 @@ export default function Home() {
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
                   {[
-                    "Clear workflow structure",
-                    "Where things break or get missed",
-                    "Step-by-step process flow",
-                    "What to improve next",
+                    "The single biggest failure point in your process",
+                    "The first 3 things to fix, in priority order",
+                    "Every stage of your workflow, mapped and named",
+                    "All gaps and friction points, rated by risk",
+                    "A recommended system structure with fields and statuses",
+                    "Metrics to know if improvements are working",
                   ].map((item) => (
                     <li
                       key={item}
@@ -331,25 +333,6 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-              </div>
-            </div>
-
-            {/* Demo video */}
-            <div className="mt-8 max-w-2xl mx-auto">
-              <p className="text-sm font-semibold text-foreground/80 text-center mb-4">
-                See exactly what you'll get
-              </p>
-              <div
-                className="relative w-full"
-                style={{ paddingBottom: "56.25%" }}
-              >
-                <iframe
-                  src="https://www.youtube.com/embed/7oXmjvrB3aY"
-                  title="See how it works"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="absolute inset-0 w-full h-full rounded-lg"
-                />
               </div>
             </div>
 
@@ -377,7 +360,7 @@ export default function Home() {
                     </svg>
                   ),
                   title: "Describe your process",
-                  desc: "Write it how it actually runs. Messy is fine.",
+                  desc: "Write how your workflow actually runs — no need to clean it up first.",
                 },
                 {
                   icon: (
@@ -397,8 +380,8 @@ export default function Home() {
                       <line x1="12" y1="16" x2="12.01" y2="16" />
                     </svg>
                   ),
-                  title: "We break it down",
-                  desc: "Turn your input into a clear, step-by-step workflow.",
+                  title: "Get a full analysis",
+                  desc: "Workflow Translator maps every stage, surfaces gaps, and rates them by risk level.",
                 },
                 {
                   icon: (
@@ -416,8 +399,8 @@ export default function Home() {
                       <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                     </svg>
                   ),
-                  title: "See what to fix",
-                  desc: "Find gaps, bottlenecks, and what to improve next.",
+                  title: "Know what to fix first",
+                  desc: "You get a prioritized fix plan, a recommended system structure, and metrics to track.",
                 },
               ].map((item, i) => (
                 <div
@@ -435,6 +418,22 @@ export default function Home() {
                   </p>
                 </div>
               ))}
+            </div>
+
+            {/* Demo video */}
+            <div className="mt-8 max-w-2xl mx-auto">
+              <div
+                className="relative w-full"
+                style={{ paddingBottom: "56.25%" }}
+              >
+                <iframe
+                  src="https://www.youtube.com/embed/7oXmjvrB3aY"
+                  title="See how it works"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full rounded-lg"
+                />
+              </div>
             </div>
           </div>
         )}
