@@ -147,7 +147,7 @@ export default function Home() {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Describe your workflow in plain language. Workflow Translator analyzes how work actually happens, identifies failure points, and shows you what to fix first.
             </p>
-            <p className="mt-2 mx-auto max-w-xl text-[12px] text-center text-[#2e3445b3]">Example: A booking workflow revealed double bookings, missed follow-ups, and unclear confirmation ownership.</p>
+            <p className="mt-2 mx-auto text-[12px] text-center text-[#2e3445b3] whitespace-nowrap">Example: A booking workflow revealed double bookings, missed follow-ups, and unclear confirmation ownership.</p>
           </div>
         </div>
       )}
