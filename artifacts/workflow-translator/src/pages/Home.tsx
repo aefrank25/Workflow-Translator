@@ -138,8 +138,8 @@ export default function Home() {
       {appState === "input" && (
         <div className="border-b border-border bg-gradient-to-b from-card to-background">
           <div className="max-w-5xl mx-auto px-6 py-10 sm:py-12 text-center">
-            <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4 max-w-4xl mx-auto leading-tight sm:whitespace-nowrap">
-              Map your workflow. Identify risks. Prioritize improvements.
+            <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4 max-w-4xl mx-auto leading-tight">
+              Map your workflow. Identify risks.<br />Prioritize improvements.
             </h1>
             <p className="text-lg mx-auto leading-relaxed max-w-2xl font-medium text-[#303742] text-center">Describe how work actually happens.
             Get a structured analysis of where things break, what to fix first, and how to improve the process.</p>
