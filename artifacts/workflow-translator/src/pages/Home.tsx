@@ -185,7 +185,7 @@ export default function Home() {
                   setShowLimitCapture(false);
                   setShortInputMessage("");
                 }}
-                placeholder="Paste your workflow here..."
+                placeholder="Clients message me on Instagram or text. I try to respond, check my calendar, sometimes double book, and follow up later if I remember."
                 className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
               />
               <div className="flex items-center justify-between mt-1.5 mb-3">
