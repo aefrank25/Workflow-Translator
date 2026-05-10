@@ -52,12 +52,12 @@ export default function EarlyAccessCTA() {
         ) : (
           <>
             <p className="text-base font-semibold text-foreground mb-1.5">
-              Want the full operations blueprint?
+              Get early access to full workflow reports
             </p>
             <p className="text-xs text-muted-foreground mb-4 leading-relaxed max-w-xl">
-              Join early access to be notified when the full operations blueprint is
-              available, including process flow, recommended system structure,
-              KPIs, and a polished PDF export.
+              Free analysis includes your biggest risks, workflow stages, and top fixes.
+              Full reports will include detailed process maps, system recommendations,
+              and operational measurement plans.
             </p>
             <form
               onSubmit={handleSubmit}

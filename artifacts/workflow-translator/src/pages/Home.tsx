@@ -138,13 +138,11 @@ export default function Home() {
       {/* Hero Section */}
       {appState === "input" && (
         <div className="border-b border-border bg-gradient-to-b from-card to-background">
-          <div className="max-w-5xl mx-auto px-6 py-10 sm:py-12 text-center">
+          <div className="max-w-5xl mx-auto px-6 py-7 sm:py-12 text-center">
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4 max-w-4xl mx-auto leading-tight">
-              Map your workflow. Identify risks.<br />Prioritize improvements.
+              Turn messy workflows into a clear operational plan.
             </h1>
-            <p className="text-lg mx-auto leading-relaxed max-w-2xl font-medium text-[#303742] text-center">Describe how work actually happens.
-            Get a structured analysis of where things break, what to fix first, and how to improve the process.</p>
-
+            <p className="text-lg mx-auto leading-relaxed max-w-2xl font-medium text-[#303742] text-center">Describe how work actually happens across texts, spreadsheets, calendars, DMs, and memory. Get a structured workflow analysis of risks, bottlenecks, and what to fix first.</p>
           </div>
         </div>
       )}
@@ -159,14 +157,14 @@ export default function Home() {
                   htmlFor="process-input"
                   className="text-sm font-semibold text-foreground"
                 >
-                  Describe your current process
+                  Describe how work currently happens
                 </label>
                 <button
                   onClick={handleLoadSample}
                   className="text-xs text-muted-foreground hover:text-primary underline underline-offset-2 transition-colors"
                 >See example analysis →</button>
               </div>
-              <p className="text-xs text-foreground mb-3">Write or paste how the process currently works. Messy is fine.</p>
+              <p className="text-xs text-foreground mb-3">Include the messy parts too: missed follow-ups, manual tracking, unclear ownership, duplicate work, scheduling issues, or scattered communication.</p>
 
               <textarea
                 id="process-input"
@@ -261,7 +259,7 @@ export default function Home() {
                     disabled={limitAnalyzing}
                     className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all active:scale-[0.99]"
                   >
-                    {limitAnalyzing ? "Analyzing…" : "Analyze My Workflow →"}
+                    {limitAnalyzing ? "Analyzing…" : "Generate My Analysis →"}
                   </button>
                 </>
               )}
@@ -273,12 +271,12 @@ export default function Home() {
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
                   {[
-                    "The single biggest failure point in your process",
-                    "The first 3 things to fix, in priority order",
-                    "Every stage of your workflow, mapped and named",
-                    "All gaps and friction points, rated by risk",
-                    "A recommended system structure with fields and statuses",
-                    "Metrics to know if improvements are working",
+                    "Your biggest operational risk",
+                    "The top 3 improvements to prioritize",
+                    "A mapped workflow with clear stages",
+                    "Gaps and friction points rated by severity",
+                    "A recommended system structure",
+                    "Metrics to track operational improvement",
                   ].map((item) => (
                     <li
                       key={item}
@@ -305,88 +303,40 @@ export default function Home() {
               </div>
             </div>
 
-            {/* How it works */}
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                {
-                  icon: (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                      <polyline points="14 2 14 8 20 8" />
-                      <line x1="16" y1="13" x2="8" y2="13" />
-                      <line x1="16" y1="17" x2="8" y2="17" />
-                      <polyline points="10 9 9 9 8 9" />
-                    </svg>
-                  ),
-                  title: "Describe your process",
-                  desc: "Write how your workflow actually runs — no need to clean it up first.",
-                },
-                {
-                  icon: (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <circle cx="12" cy="12" r="10" />
-                      <line x1="12" y1="8" x2="12" y2="12" />
-                      <line x1="12" y1="16" x2="12.01" y2="16" />
-                    </svg>
-                  ),
-                  title: "Get a full analysis",
-                  desc: "Workflow Translator maps every stage, surfaces gaps, and rates them by risk level.",
-                },
-                {
-                  icon: (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-                    </svg>
-                  ),
-                  title: "Know what to fix first",
-                  desc: "You get a prioritized fix plan, a recommended system structure, and metrics to track.",
-                },
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  className="flex flex-col items-center text-center px-5 py-8 rounded-lg bg-muted/60 shadow-sm"
-                >
-                  <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-3">
-                    {item.icon}
-                  </div>
-                  <p className="text-base font-semibold text-foreground mb-1 leading-snug">
-                    {item.title}
-                  </p>
-                  <p className="text-xs text-foreground/70 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
+            {/* Common workflows people analyze */}
+            <div className="mt-10">
+              <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-4">
+                Common workflows people analyze
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  "Client onboarding",
+                  "Scheduling and booking",
+                  "Intake and follow-up",
+                  "Order management",
+                  "Content approvals",
+                  "Inventory coordination",
+                  "Team handoffs",
+                  "Lead tracking",
+                ].map((label) => (
+                  <span
+                    key={label}
+                    className="inline-flex items-center px-3 py-1.5 rounded-full border border-border bg-card text-xs font-medium text-foreground/80"
+                  >
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Built for */}
+            <div className="mt-8">
+              <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
+                Built for
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Small business owners · Operators and office managers · Agencies and service businesses · Consultants and coordinators · Teams running processes manually
+              </p>
             </div>
 
             {/* Demo video */}
