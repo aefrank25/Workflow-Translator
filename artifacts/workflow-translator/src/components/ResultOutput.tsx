@@ -27,15 +27,17 @@ const RISK_DOT: Record<GapPoint["riskLevel"], string> = {
 function SectionCard({
   children,
   accentColor = "border-l-primary",
+  borderWidth = "border-l-[3px]",
   className = "",
 }: {
   children: React.ReactNode;
   accentColor?: string;
+  borderWidth?: string;
   className?: string;
 }) {
   return (
     <div
-      className={`bg-card border border-card-border border-l-[3px] ${accentColor} rounded-xl shadow-sm overflow-hidden ${className}`}
+      className={`bg-card border border-card-border ${borderWidth} ${accentColor} rounded-xl shadow-sm overflow-hidden ${className}`}
     >
       {children}
     </div>
@@ -46,20 +48,86 @@ function SectionHeader({
   icon,
   label,
   title,
+  emphasis = false,
+  tintClass = "",
 }: {
   icon: React.ReactNode;
   label: string;
   title: string;
+  emphasis?: boolean;
+  tintClass?: string;
 }) {
   return (
-    <div className="px-6 pt-5 pb-4 border-b border-border/60">
+    <div className={`px-6 ${emphasis ? "pt-6 pb-5" : "pt-5 pb-4"} border-b border-border/60 ${tintClass}`}>
       <div className="flex items-center gap-2 mb-1">
         <span className="text-muted-foreground">{icon}</span>
         <span className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground">
           {label}
         </span>
       </div>
-      <h2 className="text-base font-semibold text-foreground">{title}</h2>
+      <h2 className={`${emphasis ? "text-lg" : "text-base"} font-semibold text-foreground tracking-tight`}>
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+function CollapsibleSection({
+  icon,
+  label,
+  title,
+  subtitle,
+  accentColor = "border-l-slate-300",
+  open,
+  onToggle,
+  children,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  title: string;
+  subtitle: string;
+  accentColor?: string;
+  open: boolean;
+  onToggle: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={`bg-card border border-card-border border-l-[2px] ${accentColor} rounded-xl shadow-sm overflow-hidden`}
+    >
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className="w-full text-left px-6 py-4 hover:bg-muted/40 transition-colors flex items-start justify-between gap-4 print:cursor-default print:hover:bg-transparent"
+      >
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-muted-foreground">{icon}</span>
+            <span className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground">
+              {label}
+            </span>
+          </div>
+          <h2 className="text-base font-semibold text-foreground tracking-tight">{title}</h2>
+          <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{subtitle}</p>
+        </div>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={`text-muted-foreground shrink-0 mt-1 transition-transform duration-200 ${open ? "rotate-180" : ""} print:hidden`}
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+      <div className={`${open ? "block" : "hidden print:block"} border-t border-border/60`}>
+        {children}
+      </div>
     </div>
   );
 }
@@ -120,6 +188,13 @@ const icons = {
       <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
     </svg>
   ),
+  derivation: (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="8" x2="12" y2="12" />
+      <line x1="12" y1="16" x2="12.01" y2="16" />
+    </svg>
+  ),
 };
 
 const METRIC_ICONS = [
@@ -133,6 +208,9 @@ const METRIC_ICONS = [
 
 export default function ResultOutput({ output, onReset }: ResultOutputProps) {
   const [derivationOpen, setDerivationOpen] = useState(false);
+  const [processFlowOpen, setProcessFlowOpen] = useState(false);
+  const [systemOpen, setSystemOpen] = useState(false);
+  const [metricsOpen, setMetricsOpen] = useState(false);
 
   const generatedAt = new Date().toLocaleDateString("en-US", {
     month: "long",
@@ -151,11 +229,11 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
           <h1 className="text-2xl font-bold text-foreground tracking-tight">
             Workflow Analysis Report
           </h1>
-          <p className="text-xs text-muted-foreground mt-1">Generated {generatedAt} · 7 sections</p>
+          <p className="text-xs text-muted-foreground mt-1">{generatedAt}</p>
         </div>
         <button
           onClick={onReset}
-          className="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border border-border bg-card text-foreground hover:bg-muted transition-colors"
+          className="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border border-border bg-card text-foreground hover:bg-muted transition-colors print:hidden"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
@@ -165,52 +243,20 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
         </button>
       </div>
 
-      {/* Analysis Derivation Disclosure (not a numbered section) */}
+      {/* Analysis Derivation — collapsible preamble */}
       {output.analysisDerivation && output.analysisDerivation.length > 0 && (
-        <div className="mb-4 rounded-lg border border-border bg-card overflow-hidden">
-          <button
-            onClick={() => setDerivationOpen((v) => !v)}
-            className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-muted/40 transition-colors"
-            aria-expanded={derivationOpen}
+        <div className="mb-5">
+          <CollapsibleSection
+            icon={icons.derivation}
+            label="Method"
+            title="How this analysis was derived"
+            subtitle="Signals and operational assumptions inferred from the workflow description."
+            accentColor="border-l-slate-300"
+            open={derivationOpen}
+            onToggle={() => setDerivationOpen((v) => !v)}
           >
-            <div className="flex items-center gap-2.5">
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="text-muted-foreground shrink-0"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="8" x2="12" y2="12" />
-                <line x1="12" y1="16" x2="12.01" y2="16" />
-              </svg>
-              <span className="text-xs font-semibold text-muted-foreground">
-                How this analysis was derived
-              </span>
-            </div>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className={`text-muted-foreground shrink-0 transition-transform duration-200 ${derivationOpen ? "rotate-180" : ""}`}
-            >
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-
-          {derivationOpen && (
-            <div className="px-5 pb-4 pt-0 border-t border-border/60">
-              <ul className="mt-3 space-y-2">
+            <div className="px-6 py-5">
+              <ul className="space-y-2">
                 {output.analysisDerivation.map((point, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-xs text-muted-foreground leading-relaxed">
                     <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 shrink-0 mt-1.5" />
@@ -219,35 +265,39 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
                 ))}
               </ul>
             </div>
-          )}
+          </CollapsibleSection>
         </div>
       )}
 
-      <div className="space-y-4">
-        {/* 🚨 Main Issue */}
+      <div className="space-y-5">
+        {/* 🚨 Main Issue — emphasized */}
         {output.primaryFailureMode && (
-          <SectionCard accentColor="border-l-red-600">
+          <SectionCard accentColor="border-l-red-600" borderWidth="border-l-[5px]">
             <SectionHeader
               icon={icons.gaps}
               label="Diagnosis"
               title="🚨 Main Issue"
+              emphasis
+              tintClass="bg-red-50/40"
             />
             <div className="px-6 py-5">
-              <p className="text-sm text-foreground leading-relaxed">{output.primaryFailureMode}</p>
+              <p className="text-[15px] text-foreground leading-relaxed">{output.primaryFailureMode}</p>
             </div>
           </SectionCard>
         )}
 
-        {/* 🔥 Top 3 Fixes */}
+        {/* 🔥 Top 3 Fixes — emphasized */}
         {output.firstThreeImprovements && output.firstThreeImprovements.length > 0 && (
-          <SectionCard accentColor="border-l-orange-500">
+          <SectionCard accentColor="border-l-orange-500" borderWidth="border-l-[5px]">
             <SectionHeader
               icon={icons.improvements}
               label="Start Here"
-              title="🔥 Top 3 Fixes (Start Here)"
+              title="🔥 Top 3 Fixes"
+              emphasis
+              tintClass="bg-orange-50/40"
             />
             <div className="px-6 py-5">
-              <ol className="space-y-2">
+              <ol className="space-y-3">
                 {output.firstThreeImprovements.map((imp, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <span className="flex items-center justify-center w-5 h-5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-[10px] font-bold shrink-0 mt-0.5">
@@ -271,19 +321,16 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
           <div className="px-6 py-5">
             <p className="text-sm text-foreground leading-relaxed">{output.workflowSummary}</p>
 
-            {/* Meta block: Process Type, Assumptions */}
             {(output.processType || (output.assumptions && output.assumptions.length > 0)) && (
               <div className="mt-5 pt-4 border-t border-border/60 space-y-3">
-                <div className="flex flex-wrap gap-4">
-                  {output.processType && (
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Process Type</span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
-                        {output.processType}
-                      </span>
-                    </div>
-                  )}
-                </div>
+                {output.processType && (
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Process Type</span>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
+                      {output.processType}
+                    </span>
+                  </div>
+                )}
                 {output.assumptions && output.assumptions.length > 0 && (
                   <div className="flex items-start gap-2">
                     <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground shrink-0 mt-0.5">Assumptions</span>
@@ -309,7 +356,6 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
             title="Workflow Stages"
           />
           <div className="px-6 py-5">
-            {/* Stage flow strip */}
             <div className="flex items-center gap-1.5 flex-wrap mb-5">
               {output.workflowStages.map((stage, i) => (
                 <div key={i} className="flex items-center gap-1.5">
@@ -328,8 +374,7 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
               ))}
             </div>
 
-            {/* Stage detail rows */}
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {output.workflowStages.map((stage, i) => (
                 <div key={i} className="rounded-lg border border-border bg-background p-4">
                   <div className="flex items-center gap-2 mb-3">
@@ -358,13 +403,16 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
           </div>
         </SectionCard>
 
-        {/* 3. Process Flow */}
-        <SectionCard accentColor="border-l-violet-500">
-          <SectionHeader
-            icon={icons.flow}
-            label="Section 03"
-            title="Process Flow"
-          />
+        {/* 3. Process Flow — collapsible */}
+        <CollapsibleSection
+          icon={icons.flow}
+          label="Section 03"
+          title="Process Flow"
+          subtitle="Detailed operational flow from intake through follow-up."
+          accentColor="border-l-violet-300"
+          open={processFlowOpen}
+          onToggle={() => setProcessFlowOpen((v) => !v)}
+        >
           <div className="px-6 py-5">
             <div className="space-y-0">
               {output.processFlow.map((step, i) => (
@@ -374,10 +422,10 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
                       {step.stepNumber}
                     </div>
                     {i < output.processFlow.length - 1 && (
-                      <div className="w-px flex-1 bg-violet-100 mt-1 mb-1 min-h-[16px]" />
+                      <div className="w-px flex-1 bg-violet-100 mt-1 mb-1 min-h-[20px]" />
                     )}
                   </div>
-                  <div className="pb-4 flex-1 min-w-0">
+                  <div className="pb-5 flex-1 min-w-0">
                     <p className="text-sm font-medium text-foreground mb-2">{step.action}</p>
                     <div className="flex flex-wrap gap-1.5">
                       <Pill className="bg-slate-50 text-slate-600 border-slate-200">
@@ -407,7 +455,7 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
               ))}
             </div>
           </div>
-        </SectionCard>
+        </CollapsibleSection>
 
         {/* 4. Gaps and Friction Points */}
         <SectionCard accentColor="border-l-red-500">
@@ -417,17 +465,7 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
             title="Gaps & Friction Points"
           />
           <div className="px-6 py-5">
-            {/* Scannable summary — max 4 items */}
-            {output.gapsAndFrictionPoints.length > 0 && (
-              <ul className="space-y-1 mb-4">
-                {output.gapsAndFrictionPoints.slice(0, 4).map((gap, i) => (
-                  <li key={i} className="text-sm text-foreground font-medium truncate">
-                    ❌ {gap.gap}
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div className="space-y-3">
+            <div className="space-y-4">
               {output.gapsAndFrictionPoints.map((gap, i) => (
                 <div
                   key={i}
@@ -449,9 +487,8 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
               ))}
             </div>
 
-            {/* Risk legend */}
-            <div className="mt-4 pt-4 border-t border-border flex items-center gap-4">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">Risk level</span>
+            <div className="mt-5 pt-4 border-t border-border flex items-center gap-4">
+              <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">Risk</span>
               {(["High", "Medium", "Low"] as const).map((level) => (
                 <span key={level} className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                   <span className={`w-2 h-2 rounded-full ${RISK_DOT[level]}`} />
@@ -462,13 +499,16 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
           </div>
         </SectionCard>
 
-        {/* 5. Recommended System Structure */}
-        <SectionCard accentColor="border-l-cyan-500">
-          <SectionHeader
-            icon={icons.system}
-            label="Section 05"
-            title="Recommended System Structure"
-          />
+        {/* 5. Recommended System Structure — collapsible */}
+        <CollapsibleSection
+          icon={icons.system}
+          label="Section 05"
+          title="Recommended System Structure"
+          subtitle="Suggested records, fields, and statuses to support the workflow reliably."
+          accentColor="border-l-cyan-300"
+          open={systemOpen}
+          onToggle={() => setSystemOpen((v) => !v)}
+        >
           <div className="px-6 py-5">
             <div className="mb-4 flex items-center gap-3">
               <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">System Type</span>
@@ -534,15 +574,18 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
               </div>
             </div>
           </div>
-        </SectionCard>
+        </CollapsibleSection>
 
-        {/* 6. Measurement Suggestions */}
-        <SectionCard accentColor="border-l-emerald-500">
-          <SectionHeader
-            icon={icons.metrics}
-            label="Section 06"
-            title="Measurement Suggestions"
-          />
+        {/* 6. Measurement Suggestions — collapsible */}
+        <CollapsibleSection
+          icon={icons.metrics}
+          label="Section 06"
+          title="Measurement Suggestions"
+          subtitle="Metrics to track whether operational improvements are working."
+          accentColor="border-l-emerald-300"
+          open={metricsOpen}
+          onToggle={() => setMetricsOpen((v) => !v)}
+        >
           <div className="px-6 py-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {output.measurementSuggestions.map((m, i) => (
@@ -560,7 +603,7 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
               ))}
             </div>
           </div>
-        </SectionCard>
+        </CollapsibleSection>
 
         {/* 7. Detailed Improvement Plan */}
         <SectionCard accentColor="border-l-amber-500">
@@ -570,7 +613,7 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
             title="Detailed Improvement Plan"
           />
           <div className="px-6 py-5">
-            <div className="space-y-4">
+            <div className="space-y-5">
               {output.firstThreeImprovements.map((imp, i) => (
                 <div key={i} className="rounded-lg border border-border bg-background overflow-hidden">
                   <div className="flex items-start gap-4 p-5">
@@ -617,7 +660,7 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
 
       {/* What This Enables (unnumbered, after Section 07) */}
       {output.outcomes && output.outcomes.length > 0 && (
-        <div className="mt-4 rounded-xl border border-border bg-card overflow-hidden shadow-sm">
+        <div className="mt-5 rounded-xl border border-border bg-card overflow-hidden shadow-sm">
           <div className="px-6 pt-5 pb-4 border-b border-border/60">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-muted-foreground">
