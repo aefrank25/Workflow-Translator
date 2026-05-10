@@ -176,4 +176,33 @@
   #print-btn {
     display: none !important;
   }
+
+  /* Future full-PDF polish — only applies when the report is rendered in `full` print mode.
+     Has no visible effect today (default printMode is "free"). */
+  [data-print-mode="full"] .space-y-5 > * + * {
+    margin-top: 0.875rem !important;
+  }
+  [data-print-mode="full"] section,
+  [data-print-mode="full"] [class*="rounded-xl"] {
+    box-shadow: none !important;
+  }
+  /* Process Flow — tighter step rows */
+  [data-print-mode="full"] [class*="bg-violet-100"] {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+    font-size: 0.65rem !important;
+  }
+  /* Recommended System Structure — appendix-style padding */
+  [data-print-mode="full"] [class*="bg-muted/40"] {
+    padding: 0.625rem !important;
+  }
+  /* Measurement Suggestions — compact cards */
+  [data-print-mode="full"] .grid.sm\:grid-cols-2 > * {
+    padding: 0.625rem !important;
+  }
+  /* Reduce inner padding on the three implementation sections in full print */
+  [data-print-mode="full"] .px-6.py-5 {
+    padding-top: 0.875rem !important;
+    padding-bottom: 0.875rem !important;
+  }
 }

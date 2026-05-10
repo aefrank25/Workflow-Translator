@@ -4,6 +4,7 @@ import { SAMPLE_INPUT } from "@/lib/sampleWorkflow";
 import ResultOutput from "@/components/ResultOutput";
 import LoadingState from "@/components/LoadingState";
 import PostResultCTA from "@/components/PostResultCTA";
+import EarlyAccessCTA from "@/components/EarlyAccessCTA";
 import { useUsageLimit } from "@/hooks/useUsageLimit";
 
 type AppState = "input" | "loading" | "result" | "error";
@@ -211,24 +212,24 @@ export default function Home() {
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-foreground">
-                          You're on the list.
+                          You're on the early-access list.
                         </p>
                         <p className="text-xs text-muted-foreground mt-0.5">
-                          We'll reach out when additional analyses and saved
-                          results become available.
+                          We'll reach out as more analyses and the full operations
+                          blueprint become available.
                         </p>
                       </div>
                     </div>
                   ) : (
                     <>
                       <p className="text-xs text-muted-foreground mb-2">
-                        You've already run your first workflow — keep going.
+                        Nice — you've already run your first workflow.
                       </p>
                       <p className="text-sm font-semibold text-foreground mb-1">
-                        Keep going
+                        Keep going — join early access
                       </p>
                       <p className="text-xs text-muted-foreground mb-3">
-                        Enter your email to run another workflow.
+                        Enter your email to run another workflow and get updates as more analyses become available.
                       </p>
                       <form
                         onSubmit={handleLimitEmailSubmit}
@@ -413,8 +414,9 @@ export default function Home() {
         {appState === "result" && output && (
           <>
             <ResultOutput output={output} onReset={handleReset} />
+            <EarlyAccessCTA />
             {hasReachedLimit && (
-              <div className="mt-10 print:hidden" id="post-result-cta">
+              <div className="mt-6 print:hidden" id="post-result-cta">
                 <PostResultCTA />
               </div>
             )}

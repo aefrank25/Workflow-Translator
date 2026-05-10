@@ -1,9 +1,87 @@
 import { useState } from "react";
 import { WorkflowOutput, GapPoint } from "@/types/workflow";
 
+type PrintMode = "free" | "full";
+
 interface ResultOutputProps {
   output: WorkflowOutput;
   onReset: () => void;
+  printMode?: PrintMode;
+}
+
+const EARLY_ACCESS_SECTIONS = [
+  {
+    label: "Section 03",
+    title: "Process Flow",
+    accentColor: "border-l-violet-300",
+    description:
+      "Detailed operational flow with owners, tools, handoffs, and expected outputs.",
+    appendixDescription:
+      "Detailed operational process mapping is available in the full operations blueprint, including ownership, system/tool mapping, handoffs, and expected outputs.",
+  },
+  {
+    label: "Section 05",
+    title: "Recommended System Structure",
+    accentColor: "border-l-cyan-300",
+    description:
+      "Records, fields, statuses, and system structure to support the workflow reliably.",
+    appendixDescription:
+      "Suggested records, required fields, and statuses are available in the full operations blueprint, scoped to the system type that best fits this workflow.",
+  },
+  {
+    label: "Section 06",
+    title: "Measurement Suggestions",
+    accentColor: "border-l-emerald-300",
+    description:
+      "Operational KPIs to track whether improvements are working.",
+    appendixDescription:
+      "Operational KPIs and the rationale for each metric are available in the full operations blueprint, sized to this workflow's risk areas.",
+  },
+] as const;
+
+function ImplementationSectionPreview({
+  label,
+  title,
+  description,
+  accentColor,
+}: {
+  label: string;
+  title: string;
+  description: string;
+  accentColor: string;
+}) {
+  return (
+    <div
+      className={`bg-card border border-card-border border-l-[2px] ${accentColor} rounded-xl shadow-sm overflow-hidden print:hidden`}
+    >
+      <div className="px-6 py-5">
+        <div className="flex items-center gap-2 mb-1">
+          <span className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground">
+            {label}
+          </span>
+          <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-muted/70 border border-border text-[10px] font-semibold tracking-wide uppercase text-muted-foreground">
+            Early access
+          </span>
+        </div>
+        <h2 className="text-base font-semibold text-foreground tracking-tight">
+          {title}
+        </h2>
+        <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+          {description}
+        </p>
+        <p className="text-xs text-muted-foreground/90 mt-2 leading-relaxed">
+          Advanced implementation detail available in the full operations blueprint.
+        </p>
+        <a
+          href="#early-access"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:opacity-80 transition-opacity mt-3"
+        >
+          Join early access
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  );
 }
 
 const RISK_BORDER: Record<GapPoint["riskLevel"], string> = {
@@ -206,11 +284,12 @@ const METRIC_ICONS = [
   <svg key="5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
 ];
 
-export default function ResultOutput({ output, onReset }: ResultOutputProps) {
+export default function ResultOutput({ output, onReset, printMode = "free" }: ResultOutputProps) {
   const [derivationOpen, setDerivationOpen] = useState(false);
   const [processFlowOpen, setProcessFlowOpen] = useState(false);
   const [systemOpen, setSystemOpen] = useState(false);
   const [metricsOpen, setMetricsOpen] = useState(false);
+  const isFree = printMode === "free";
 
   const generatedAt = new Date().toLocaleDateString("en-US", {
     month: "long",
@@ -219,7 +298,7 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
   });
 
   return (
-    <div className="w-full max-w-4xl mx-auto pb-20">
+    <div className="w-full max-w-4xl mx-auto pb-20" data-print-mode={printMode}>
       {/* Report Header */}
       <div className="flex items-start justify-between gap-4 mb-7">
         <div>
@@ -403,7 +482,15 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
           </div>
         </SectionCard>
 
-        {/* 3. Process Flow — collapsible */}
+        {/* 3. Process Flow — early access on free, full on full */}
+        {isFree ? (
+          <ImplementationSectionPreview
+            label={EARLY_ACCESS_SECTIONS[0].label}
+            title={EARLY_ACCESS_SECTIONS[0].title}
+            description={EARLY_ACCESS_SECTIONS[0].description}
+            accentColor={EARLY_ACCESS_SECTIONS[0].accentColor}
+          />
+        ) : (
         <CollapsibleSection
           icon={icons.flow}
           label="Section 03"
@@ -456,6 +543,7 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
             </div>
           </div>
         </CollapsibleSection>
+        )}
 
         {/* 4. Gaps and Friction Points */}
         <SectionCard accentColor="border-l-red-500">
@@ -499,7 +587,15 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
           </div>
         </SectionCard>
 
-        {/* 5. Recommended System Structure — collapsible */}
+        {/* 5. Recommended System Structure — early access on free, full on full */}
+        {isFree ? (
+          <ImplementationSectionPreview
+            label={EARLY_ACCESS_SECTIONS[1].label}
+            title={EARLY_ACCESS_SECTIONS[1].title}
+            description={EARLY_ACCESS_SECTIONS[1].description}
+            accentColor={EARLY_ACCESS_SECTIONS[1].accentColor}
+          />
+        ) : (
         <CollapsibleSection
           icon={icons.system}
           label="Section 05"
@@ -575,8 +671,17 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
             </div>
           </div>
         </CollapsibleSection>
+        )}
 
-        {/* 6. Measurement Suggestions — collapsible */}
+        {/* 6. Measurement Suggestions — early access on free, full on full */}
+        {isFree ? (
+          <ImplementationSectionPreview
+            label={EARLY_ACCESS_SECTIONS[2].label}
+            title={EARLY_ACCESS_SECTIONS[2].title}
+            description={EARLY_ACCESS_SECTIONS[2].description}
+            accentColor={EARLY_ACCESS_SECTIONS[2].accentColor}
+          />
+        ) : (
         <CollapsibleSection
           icon={icons.metrics}
           label="Section 06"
@@ -604,6 +709,7 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
             </div>
           </div>
         </CollapsibleSection>
+        )}
 
         {/* 7. Detailed Improvement Plan */}
         <SectionCard accentColor="border-l-amber-500">
@@ -686,6 +792,28 @@ export default function ResultOutput({ output, onReset }: ResultOutputProps) {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      )}
+
+      {/* Print-only appendix — early-access teaser blocks (free mode) */}
+      {isFree && (
+        <div className="hidden print:block mt-6 pt-4 border-t border-border">
+          <p className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground mb-3">
+            Appendix · Full Operations Blueprint
+          </p>
+          <div className="space-y-3">
+            {EARLY_ACCESS_SECTIONS.map((s) => (
+              <div key={s.title} className="border-l-2 border-border pl-3 py-1">
+                <p className="text-xs font-semibold text-foreground">{s.title}</p>
+                <p className="text-[11px] text-muted-foreground leading-snug mt-0.5">
+                  {s.appendixDescription}
+                </p>
+                <p className="text-[10px] text-muted-foreground/80 mt-1 italic">
+                  Available in the full operations blueprint — join early access at workflow-translator.
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       )}

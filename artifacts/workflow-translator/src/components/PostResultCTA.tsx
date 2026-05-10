@@ -35,15 +35,15 @@ export default function PostResultCTA() {
               </svg>
             </div>
             <div>
-              <p className="text-sm font-semibold text-foreground">You're on the list.</p>
-              <p className="text-xs text-muted-foreground mt-0.5">We'll let you know when additional analyses and saved results become available.</p>
+              <p className="text-sm font-semibold text-foreground">You're on the early-access list.</p>
+              <p className="text-xs text-muted-foreground mt-0.5">We'll reach out as more analyses and saved results become available.</p>
             </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-foreground mb-0.5">Hit the free analysis limit? Get updates when more analyses and saved history are available.</p>
-              <p className="text-xs text-muted-foreground">No spam. We'll only reach out when it's ready.</p>
+              <p className="text-sm font-medium text-foreground mb-0.5">Want updates as more analyses and saved history become available?</p>
+              <p className="text-xs text-muted-foreground">Join early access. No spam — we'll only reach out when it's ready.</p>
             </div>
             <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
               <input
@@ -58,7 +58,7 @@ export default function PostResultCTA() {
                 type="submit"
                 className="shrink-0 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity"
               >
-                Notify me
+                Join early access
               </button>
             </div>
           </form>
