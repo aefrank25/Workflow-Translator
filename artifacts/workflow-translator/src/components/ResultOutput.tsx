@@ -764,9 +764,9 @@ export default function ResultOutput({ output, onReset, printMode = "free" }: Re
         </SectionCard>
       </div>
 
-      {/* What This Enables (unnumbered, after Section 07) */}
+      {/* What This Enables (unnumbered, after Section 07) — web only on free, full PDF on full */}
       {output.outcomes && output.outcomes.length > 0 && (
-        <div className="mt-5 rounded-xl border border-border bg-card overflow-hidden shadow-sm">
+        <div className={`mt-5 rounded-xl border border-border bg-card overflow-hidden shadow-sm ${isFree ? "print:hidden" : ""}`}>
           <div className="px-6 pt-5 pb-4 border-b border-border/60">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-muted-foreground">
