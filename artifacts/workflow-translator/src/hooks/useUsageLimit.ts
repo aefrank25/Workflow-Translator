@@ -1,5 +1,5 @@
 const STORAGE_KEY = "workflowUsageCount";
-const FREE_LIMIT = 2;
+const FREE_LIMIT = 1000;
 
 function readCount(): number {
   try {
