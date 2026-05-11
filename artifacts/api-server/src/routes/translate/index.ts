@@ -54,7 +54,7 @@ Return a JSON object with exactly this structure:
   ],
   "firstThreeImprovements": [
     {
-      "recommendation": "A specific, actionable step starting with a verb. Lead with the capability the business needs — describe what the system or process must do, not which brand to use. If illustrative examples help, add them as a soft follow-on sentence using this format only: 'Examples include X and Y.' Never use parenthetical '(e.g. ...)' inline in the recommendation. Never append 'or similar'. Do not prescribe a single brand unless the input explicitly named it. Good example: 'Implement a scheduling tool with automated booking confirmations and calendar sync. Examples include Calendly and Acuity.' Bad example: 'Set up Calendly or similar scheduling tool.'",
+      "recommendation": "A specific, actionable step starting with a verb. Lead with the capability the business needs — describe what the system or process must do, not which brand to use. If illustrative examples help, add them as a soft follow-on sentence — vary the phrasing naturally so reports do not feel templated. Acceptable patterns: 'Examples include Calendly and Acuity.', 'This is commonly handled through platforms such as Calendly or Acuity.', 'Most scheduling platforms support this workflow.' Never embed vendor names in an inline parenthetical. Never append 'or similar'. Do not prescribe a single brand unless the input explicitly named it. Good example: 'Implement a scheduling tool with automated booking confirmations and calendar sync. This is commonly handled through platforms such as Calendly or Acuity.' Bad example: 'Set up Calendly or similar scheduling tool.'",
       "whyFirst": "Why this improvement addresses the most critical gap and why it needs to happen before the others.",
       "expectedImpact": "A realistic, grounded outcome — what improves and roughly when, without overpromising."
     }
@@ -73,7 +73,7 @@ Constraints:
 - measurementSuggestions: 4–6 metrics
 - firstThreeImprovements: exactly 3, sorted by implementation priority
 - Tone throughout: direct and confident — avoid phrases like 'based on the description', 'appears to', 'likely indicates', 'suggests'; do not make unverifiable absolute claims
-- Tool references: state the functional capability only — never use parenthetical (e.g. ...) format in generated output; if a vendor example genuinely aids clarity, append it as a standalone sentence "Examples include X and Y." — never append "or similar", never lead with a vendor name, never use "tools like"
+- Tool references: state the functional capability first — never use inline parenthetical (e.g. ...) format; if a vendor example genuinely aids clarity, append it as a standalone sentence with natural variation in phrasing ("Examples include X and Y.", "This is commonly handled through platforms such as X or Y.", "Most [category] platforms support this.") — never append "or similar", never lead with a vendor name
 - Return ONLY valid JSON, no markdown, no code blocks`;
 
 router.post("/", async (req, res) => {
