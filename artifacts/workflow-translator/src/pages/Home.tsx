@@ -264,20 +264,20 @@ export default function Home() {
                   <button
                     onClick={handleTranslate}
                     disabled={limitAnalyzing}
-                    className="mt-4 w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all active:scale-[0.99]"
+                    className="mt-5 w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all active:scale-[0.99]"
                   >
                     {limitAnalyzing ? "Analyzing…" : "Generate My Analysis →"}
                   </button>
-                  <p className="text-xs text-muted-foreground text-center mt-2">No signup required to try it.</p>
+                  <p className="text-xs text-muted-foreground text-center mt-3">No signup required to try it.</p>
                 </>
               )}
 
               {/* What you'll get */}
-              <div className="mt-5 sm:mt-8">
+              <div className="mt-6 sm:mt-8">
                 <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
                   What you'll get
                 </p>
-                <ul className="grid grid-cols-1 gap-y-3.5">
+                <ul className="grid grid-cols-1 gap-y-2.5">
                   {(
                     [
                       <>Your biggest <strong className="font-semibold text-foreground/80">operational risk</strong></>,
@@ -314,11 +314,11 @@ export default function Home() {
             </div>
 
             {/* Common workflows people analyze */}
-            <div className="mt-10 sm:mt-12">
+            <div className="mt-8 sm:mt-12">
               <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-4">
                 Common workflows people analyze
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 px-1 sm:px-0">
                 {[
                   "Client onboarding",
                   "Scheduling and booking",
@@ -342,7 +342,7 @@ export default function Home() {
             </div>
 
             {/* Built for */}
-            <div className="mt-10 sm:mt-14">
+            <div className="mt-8 sm:mt-12">
               <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
                 Built for
               </p>
@@ -352,7 +352,7 @@ export default function Home() {
             </div>
 
             {/* How the analysis works */}
-            <div className="mt-10 sm:mt-14">
+            <div className="mt-8 sm:mt-12">
               <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
                 How the analysis works
               </p>
@@ -372,7 +372,7 @@ export default function Home() {
             </div>
 
             {/* Demo video */}
-            <div className="mt-10 sm:mt-12 max-w-lg sm:max-w-2xl mx-auto mb-8">
+            <div className="mt-8 sm:mt-12 max-w-lg sm:max-w-2xl mx-auto mb-8">
               <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-4">
                 See it in action
               </p>
