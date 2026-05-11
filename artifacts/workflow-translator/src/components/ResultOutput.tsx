@@ -7,6 +7,12 @@ interface ResultOutputProps {
   output: WorkflowOutput;
   onReset: () => void;
   printMode?: PrintMode;
+  /**
+   * When true, the detailed sections (Process Flow, Recommended System
+   * Structure, Measurement Suggestions) are revealed. When false (default),
+   * those sections render as locked previews with a CTA to unlock.
+   */
+  unlocked?: boolean;
 }
 
 const EARLY_ACCESS_SECTIONS = [
@@ -52,7 +58,7 @@ function ImplementationSectionPreview({
 }) {
   return (
     <div
-      className={`bg-card border border-card-border border-l-[2px] ${accentColor} rounded-xl shadow-sm overflow-hidden print:hidden`}
+      className={`bg-card border border-card-border border-l-[2px] ${accentColor} rounded-xl shadow-sm overflow-hidden`}
     >
       <div className="px-6 py-5">
         <div className="flex items-center gap-2 mb-1">
@@ -284,12 +290,15 @@ const METRIC_ICONS = [
   <svg key="5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
 ];
 
-export default function ResultOutput({ output, onReset, printMode = "free" }: ResultOutputProps) {
+export default function ResultOutput({ output, onReset, printMode = "free", unlocked = false }: ResultOutputProps) {
   const [derivationOpen, setDerivationOpen] = useState(false);
   const [processFlowOpen, setProcessFlowOpen] = useState(false);
   const [systemOpen, setSystemOpen] = useState(false);
   const [metricsOpen, setMetricsOpen] = useState(false);
-  const isFree = printMode === "free";
+  // When unlocked, reveal the detailed sections; otherwise show locked previews.
+  // The previous `isFree` flag (derived from printMode) is replaced by this
+  // server-driven unlock state so the screen and PDF reflect the real entitlement.
+  const isFree = !unlocked;
 
   const generatedAt = new Date().toLocaleDateString("en-US", {
     month: "long",

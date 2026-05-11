@@ -5,7 +5,7 @@ import { SAMPLE_INPUT } from "@/lib/sampleWorkflow";
 import ResultOutput from "@/components/ResultOutput";
 import LoadingState from "@/components/LoadingState";
 import PostResultCTA from "@/components/PostResultCTA";
-import EarlyAccessCTA from "@/components/EarlyAccessCTA";
+import PaidUnlockCTA from "@/components/PaidUnlockCTA";
 import AppHeader from "@/components/AppHeader";
 import { useUsageLimit } from "@/hooks/useUsageLimit";
 
@@ -55,6 +55,57 @@ export default function Home() {
   });
 
   const savingRef = useRef(false);
+  const [reportIsPaid, setReportIsPaid] = useState(false);
+  const [printMode, setPrintMode] = useState<"free" | "full">("free");
+  const restoredRef = useRef(false);
+
+  // After a successful Stripe checkout the user lands back here with
+  // ?paidReport=<id>. Fetch the report from the server (source of truth for
+  // is_paid) and render it in the unlocked state.
+  useEffect(() => {
+    if (!userLoaded) return;
+    if (restoredRef.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const paidId = params.get("paidReport");
+    if (!paidId) return;
+    restoredRef.current = true;
+
+    if (!isSignedIn) {
+      // Not signed in — bounce to sign-in then come back here.
+      const here = window.location.pathname + window.location.search;
+      const base = import.meta.env.BASE_URL;
+      window.location.href = `${base}sign-in?redirect_url=${encodeURIComponent(here)}`;
+      return;
+    }
+
+    (async () => {
+      try {
+        const res = await fetch(
+          `${import.meta.env.BASE_URL}api/reports/${encodeURIComponent(paidId)}`,
+          { credentials: "include", cache: "no-store" },
+        );
+        if (!res.ok) return;
+        const json = await res.json();
+        const report = json?.report;
+        if (!report) return;
+        setOutput(report.reportJson as WorkflowOutput);
+        setReportIsPaid(Boolean(report.isPaid));
+        setSavedReportId(report.id);
+        try {
+          sessionStorage.setItem(SAVED_REPORT_KEY, report.id);
+          sessionStorage.removeItem(PENDING_REPORT_KEY);
+        } catch {}
+        setAppState("result");
+        // Clean the query string so a refresh doesn't re-trigger this.
+        const url = new URL(window.location.href);
+        url.searchParams.delete("paidReport");
+        url.searchParams.delete("paidCancelled");
+        window.history.replaceState({}, "", url.pathname + url.search);
+      } catch {
+        // Leave URL alone; the user can retry.
+      }
+    })();
+  }, [userLoaded, isSignedIn]);
 
   // Anonymous-to-signed-in handoff: when a user signs in and an unsaved
   // report is sitting in sessionStorage, persist it to their account.
@@ -98,6 +149,7 @@ export default function Home() {
             sessionStorage.removeItem(PENDING_REPORT_KEY);
           } catch {}
           setSavedReportId(id);
+          setReportIsPaid(Boolean(json?.report?.isPaid));
         }
       } catch {
         // Network error — leave pendingReport in place; will retry on next mount/auth change.
@@ -182,6 +234,7 @@ export default function Home() {
       setOutput(data);
       incrementUsage();
       setAppState("result");
+      setReportIsPaid(false);
       // Stash the freshly-generated report so it can be saved to the user's
       // account — either immediately if signed in, or after they sign in.
       try {
@@ -214,6 +267,46 @@ export default function Home() {
       sessionStorage.removeItem(SAVED_REPORT_KEY);
     } catch {}
     setSavedReportId(null);
+    setReportIsPaid(false);
+  };
+
+  const handleCheckout = async () => {
+    if (!savedReportId) {
+      throw new Error("Report is still being saved. Please try again in a moment.");
+    }
+    const res = await fetch(
+      `${import.meta.env.BASE_URL}api/reports/${encodeURIComponent(savedReportId)}/checkout`,
+      { method: "POST", credentials: "include" },
+    );
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err?.error || `Could not start checkout (${res.status}).`);
+    }
+    const json = await res.json();
+    if (json?.alreadyPaid) {
+      // Already unlocked — refetch and reveal.
+      setReportIsPaid(true);
+      return;
+    }
+    if (typeof json?.url === "string") {
+      window.location.href = json.url;
+      return;
+    }
+    throw new Error("Checkout did not return a redirect URL.");
+  };
+
+  const handlePrint = () => {
+    // Switch to "full" print mode if the report is unlocked, then restore.
+    if (reportIsPaid) {
+      setPrintMode("full");
+      // Defer print so React commits the new render first.
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => setPrintMode("free"), 0);
+      }, 50);
+    } else {
+      window.print();
+    }
   };
 
   return (
@@ -476,13 +569,18 @@ export default function Home() {
         {/* Result State */}
         {appState === "result" && output && (
           <>
-            <ResultOutput output={output} onReset={handleReset} />
+            <ResultOutput
+              output={output}
+              onReset={handleReset}
+              printMode={printMode}
+              unlocked={reportIsPaid}
+            />
             <div
               className="mt-6 flex flex-col items-center gap-3 print:hidden"
               id="print-btn"
             >
               <button
-                onClick={() => window.print()}
+                onClick={handlePrint}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-card text-sm font-medium text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
               >
                 <svg
@@ -506,7 +604,14 @@ export default function Home() {
                 AI-generated analysis for informational and planning purposes only. May contain inaccuracies and should not replace professional judgment.
               </p>
             </div>
-            <EarlyAccessCTA />
+            {!reportIsPaid && (
+              <PaidUnlockCTA
+                isSignedIn={Boolean(isSignedIn)}
+                reportId={savedReportId}
+                saving={savingRef.current}
+                onCheckout={handleCheckout}
+              />
+            )}
             {hasReachedLimit && (
               <div className="mt-6 print:hidden" id="post-result-cta">
                 <PostResultCTA />

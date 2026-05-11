@@ -10,6 +10,7 @@ import {
   getClerkProxyHost,
 } from "./middlewares/clerkProxyMiddleware";
 import router from "./routes";
+import { stripeWebhookHandler } from "./routes/stripe/webhook";
 import { logger } from "./lib/logger";
 
 const app: Express = express();
@@ -44,6 +45,15 @@ app.use(
 
 // Clerk proxy must be mounted BEFORE body parsers (it streams raw bytes).
 app.use(CLERK_PROXY_PATH, clerkProxyMiddleware());
+
+// Stripe webhook needs the raw request body for signature verification.
+// MUST be registered BEFORE express.json() — otherwise the body becomes
+// a parsed object and signature verification fails.
+app.post(
+  "/api/stripe/webhook",
+  express.raw({ type: "application/json" }),
+  stripeWebhookHandler,
+);
 
 app.use(cookieParser(cookieSecrets.length > 0 ? cookieSecrets : undefined));
 app.use(cors({ credentials: true, origin: true }));
