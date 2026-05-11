@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "wouter";
 import AppHeader from "@/components/AppHeader";
 
 const DEFAULT_TITLE = "Workflow Translator | Workflow Analysis for Messy Business Operations";
@@ -21,6 +22,7 @@ export default function PrivacyPage() {
       <AppHeader />
       <main className="max-w-2xl mx-auto px-6 py-12">
         <div className="mb-8">
+          <Link href="/" className="text-xs text-muted-foreground hover:text-foreground inline-block mb-4">← Back to Workflow Translator</Link>
           <h1 className="text-2xl font-bold text-foreground tracking-tight mb-2">Privacy Policy</h1>
           <p className="text-xs text-muted-foreground">Last updated: May 2026</p>
         </div>
