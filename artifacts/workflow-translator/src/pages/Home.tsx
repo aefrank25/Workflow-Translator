@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import React, { useState, useRef } from "react";
 import { WorkflowOutput } from "@/types/workflow";
 import { SAMPLE_INPUT } from "@/lib/sampleWorkflow";
 import ResultOutput from "@/components/ResultOutput";
@@ -145,7 +145,7 @@ export default function Home() {
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4 max-w-4xl mx-auto leading-tight">
               Turn messy workflows into a clear operational plan.
             </h1>
-            <p className="text-lg mx-auto leading-loose max-w-lg sm:max-w-2xl px-2 sm:px-0 font-medium text-[#303742] text-center">Describe how work actually happens across texts, spreadsheets, calendars, DMs, and memory. Get a structured workflow analysis of risks, bottlenecks, and what to fix first.</p>
+            <p className="text-base sm:text-lg mx-auto leading-loose max-w-sm sm:max-w-2xl px-2 sm:px-0 font-medium text-[#303742] text-center">Describe how work actually happens across texts, spreadsheets, calendars, DMs, and memory. Get a structured workflow analysis of risks, bottlenecks, and what to fix first.</p>
           </div>
         </div>
       )}
@@ -179,7 +179,7 @@ export default function Home() {
                   setShortInputMessage("");
                 }}
                 placeholder="Clients message me on Instagram or text. I try to respond, check my calendar, sometimes double book, and follow up later if I remember."
-                className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-foreground/40 resize-none hover:border-foreground/30 focus:outline-none focus:ring-2 focus:ring-ring/70 focus:border-ring transition-all"
+                className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-foreground/55 resize-none hover:border-foreground/30 focus:outline-none focus:ring-2 focus:ring-ring/70 focus:border-ring transition-all"
               />
               <p className="text-xs text-muted-foreground mt-1.5">
                 Avoid submitting passwords, financial account details, health records, or other sensitive information.
@@ -264,7 +264,7 @@ export default function Home() {
                   <button
                     onClick={handleTranslate}
                     disabled={limitAnalyzing}
-                    className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all active:scale-[0.99]"
+                    className="mt-4 w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all active:scale-[0.99]"
                   >
                     {limitAnalyzing ? "Analyzing…" : "Generate My Analysis →"}
                   </button>
@@ -278,16 +278,18 @@ export default function Home() {
                   What you'll get
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
-                  {[
-                    "Your biggest operational risk",
-                    "The top 3 improvements to prioritize",
-                    "A mapped workflow with clear stages",
-                    "Gaps and friction points rated by severity",
-                    "A recommended system structure",
-                    "Metrics to track operational improvement",
-                  ].map((item) => (
+                  {(
+                    [
+                      <>Your biggest <strong className="font-semibold text-foreground/80">operational risk</strong></>,
+                      <>The top 3 <strong className="font-semibold text-foreground/80">improvements</strong> to prioritize</>,
+                      <>A mapped workflow with clear <strong className="font-semibold text-foreground/80">stages</strong></>,
+                      <>Gaps and <strong className="font-semibold text-foreground/80">friction points</strong> rated by severity</>,
+                      <>A recommended <strong className="font-semibold text-foreground/80">system structure</strong></>,
+                      <><strong className="font-semibold text-foreground/80">Metrics</strong> to track operational improvement</>,
+                    ] as React.ReactNode[]
+                  ).map((node, i) => (
                     <li
-                      key={item}
+                      key={i}
                       className="flex items-start gap-2 text-sm text-muted-foreground"
                     >
                       <svg
@@ -304,7 +306,7 @@ export default function Home() {
                       >
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
-                      {item}
+                      {node}
                     </li>
                   ))}
                 </ul>
@@ -354,7 +356,7 @@ export default function Home() {
               <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
                 How the analysis works
               </p>
-              <ul className="space-y-1.5">
+              <ul className="space-y-2 sm:space-y-1.5">
                 {[
                   "Reads how your workflow currently operates",
                   "Maps stages, handoffs, and ownership gaps",
@@ -367,16 +369,16 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <p className="text-sm text-muted-foreground mt-4">Workflow Translator helps operators analyze workflow bottlenecks, document operational processes, and identify process improvements before they become systemic problems.</p>
             </div>
 
             {/* Demo video */}
-            <div className="mt-10 max-w-2xl mx-auto">
+            <div className="mt-12 sm:mt-10 max-w-2xl mx-auto">
               <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
                 See it in action
               </p>
               <div
-                className="relative w-full"
-                style={{ paddingBottom: "56.25%" }}
+                className="relative w-full pb-[50%] sm:pb-[56.25%]"
               >
                 <iframe
                   src="https://www.youtube.com/embed/7oXmjvrB3aY"

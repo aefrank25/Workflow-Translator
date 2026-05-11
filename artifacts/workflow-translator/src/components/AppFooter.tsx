@@ -21,7 +21,7 @@ export default function AppFooter() {
         </Link>
         <a
           href="mailto:sonorandatastrategy@gmail.com"
-          className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+          className="text-xs text-muted-foreground hover:text-foreground hover:underline focus:outline-none focus-visible:text-foreground focus-visible:underline focus-visible:rounded-sm transition-colors"
         >
           Contact
         </a>
