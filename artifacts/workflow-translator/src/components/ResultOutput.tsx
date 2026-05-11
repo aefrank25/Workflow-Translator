@@ -76,7 +76,7 @@ function ImplementationSectionPreview({
           href="#early-access"
           className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:opacity-80 transition-opacity mt-3"
         >
-          Get the full report
+          Get the detailed workflow report
           <span aria-hidden="true">→</span>
         </a>
       </div>

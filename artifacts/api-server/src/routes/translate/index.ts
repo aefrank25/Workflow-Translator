@@ -54,7 +54,7 @@ Return a JSON object with exactly this structure:
   ],
   "firstThreeImprovements": [
     {
-      "recommendation": "A specific, actionable step starting with a verb. Lead with the capability the business needs, then optionally name 1–2 example tools in parentheses. Format: 'Implement a [capability description] (e.g. Tool A, Tool B)'. Example: 'Implement a scheduling tool with automated confirmations (e.g. Calendly, Acuity) and route all booking requests through it'. Do not append 'or similar'. Do not lock in a single brand unless the input explicitly named it.",
+      "recommendation": "A specific, actionable step starting with a verb. Lead with the capability the business needs — describe what the system or process must do, not which brand to use. If illustrative examples help, add them as a soft follow-on sentence using this format only: 'Examples include tools like X or Y.' Never use parenthetical '(e.g. ...)' inline in the recommendation. Never append 'or similar'. Do not prescribe a single brand unless the input explicitly named it. Good example: 'Implement a scheduling tool with automated booking confirmations and calendar sync. Examples include tools like Calendly or Acuity.' Bad example: 'Set up Calendly or similar scheduling tool.'",
       "whyFirst": "Why this improvement addresses the most critical gap and why it needs to happen before the others.",
       "expectedImpact": "A realistic, grounded outcome — what improves and roughly when, without overpromising."
     }
@@ -73,7 +73,7 @@ Constraints:
 - measurementSuggestions: 4–6 metrics
 - firstThreeImprovements: exactly 3, sorted by implementation priority
 - Tone throughout: direct and confident — avoid phrases like 'based on the description', 'appears to', 'likely indicates', 'suggests'; do not make unverifiable absolute claims
-- Tool references: lead with the capability, follow with 1–2 illustrative examples in parentheses ("scheduling tool with automated confirmations (e.g. Calendly, Acuity)") — do not append "or similar"; do not prescribe a single brand unless the input explicitly named it
+- Tool references: lead with the capability (describe what it must do), then optionally add a soft follow-on sentence "Examples include tools like X or Y." — never use inline parenthetical examples, never append "or similar", never prescribe a single brand unless the input explicitly named it
 - Return ONLY valid JSON, no markdown, no code blocks`;
 
 router.post("/", async (req, res) => {
