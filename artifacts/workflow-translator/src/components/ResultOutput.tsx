@@ -60,7 +60,7 @@ function ImplementationSectionPreview({
             {label}
           </span>
           <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-muted/70 border border-border text-[10px] font-semibold tracking-wide uppercase text-muted-foreground">
-            Early access
+            Full report
           </span>
         </div>
         <h2 className="text-base font-semibold text-foreground tracking-tight">
@@ -70,13 +70,13 @@ function ImplementationSectionPreview({
           {description}
         </p>
         <p className="text-xs text-muted-foreground/90 mt-2 leading-relaxed">
-          Advanced implementation detail available in the full operations blueprint.
+          Detailed implementation guidance available in the full workflow report.
         </p>
         <a
           href="#early-access"
           className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:opacity-80 transition-opacity mt-3"
         >
-          Join early access
+          Get the full report
           <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -800,7 +800,7 @@ export default function ResultOutput({ output, onReset, printMode = "free" }: Re
       {isFree && (
         <div className="hidden print:block mt-6 pt-4 border-t border-border">
           <p className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground mb-3">
-            Appendix · Full Operations Blueprint
+            Appendix · Full Workflow Report
           </p>
           <div className="space-y-3">
             {EARLY_ACCESS_SECTIONS.map((s) => (
@@ -810,7 +810,7 @@ export default function ResultOutput({ output, onReset, printMode = "free" }: Re
                   {s.appendixDescription}
                 </p>
                 <p className="text-[10px] text-muted-foreground/80 mt-1 italic">
-                  Available in the full operations blueprint — join early access at workflow-translator.
+                  Available in the full workflow report.
                 </p>
               </div>
             ))}

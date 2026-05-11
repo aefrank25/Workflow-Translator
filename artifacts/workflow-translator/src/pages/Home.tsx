@@ -396,12 +396,6 @@ export default function Home() {
         {appState === "result" && output && (
           <>
             <ResultOutput output={output} onReset={handleReset} />
-            <EarlyAccessCTA />
-            {hasReachedLimit && (
-              <div className="mt-6 print:hidden" id="post-result-cta">
-                <PostResultCTA />
-              </div>
-            )}
             <div
               className="mt-6 flex flex-col items-center gap-3 print:hidden"
               id="print-btn"
@@ -431,6 +425,12 @@ export default function Home() {
                 AI-generated analysis for informational and planning purposes only. May contain inaccuracies and should not replace professional judgment.
               </p>
             </div>
+            <EarlyAccessCTA />
+            {hasReachedLimit && (
+              <div className="mt-6 print:hidden" id="post-result-cta">
+                <PostResultCTA />
+              </div>
+            )}
           </>
         )}
       </main>

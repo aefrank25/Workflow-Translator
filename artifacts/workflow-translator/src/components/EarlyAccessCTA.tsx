@@ -52,7 +52,7 @@ export default function EarlyAccessCTA() {
         ) : (
           <>
             <p className="text-base font-semibold text-foreground mb-1.5">
-              Get early access to full workflow reports
+              Get the complete workflow report
             </p>
             <p className="text-xs text-muted-foreground mb-4 leading-relaxed max-w-xl">
               Free analysis includes your biggest risks, workflow stages, and top fixes.
@@ -75,7 +75,7 @@ export default function EarlyAccessCTA() {
                 type="submit"
                 className="shrink-0 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
               >
-                Join early access
+                Get the detailed workflow report →
               </button>
             </form>
           </>

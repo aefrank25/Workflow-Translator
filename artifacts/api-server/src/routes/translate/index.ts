@@ -29,7 +29,7 @@ Return a JSON object with exactly this structure:
       "stepNumber": 1,
       "action": "Active-voice description of a realistic action someone would actually take (e.g. 'Log the booking request in the scheduling system', not 'System auto-processes intake'). Start with a verb.",
       "owner": "A realistic role: Owner, Team Lead, Staff Member, Sales Rep, or System (only use System for genuinely automated steps)",
-      "tool": "Default to a generalized category (e.g. 'spreadsheet or scheduling tool', 'email', 'messaging app'). Only name a specific product if the input explicitly mentions it, or if a recommendation is clearly implied — in which case, use the format: 'scheduling tool (e.g. Calendly or similar)'",
+      "tool": "Default to a generalized category (e.g. 'spreadsheet or scheduling tool', 'email', 'messaging app'). Only name specific products if the input explicitly mentions them, or if a recommendation is clearly implied — in which case, use the format: 'scheduling tool (e.g. Calendly, Acuity)'. Do not append 'or similar'.",
       "output": "The concrete artifact or state change this step produces"
     }
   ],
@@ -41,7 +41,7 @@ Return a JSON object with exactly this structure:
     }
   ],
   "recommendedSystemStructure": {
-    "systemType": "A generalized category name followed by examples in parentheses (e.g. 'Field service management tool (e.g. Jobber, HouseCall Pro, or similar)', 'Lightweight CRM (e.g. HubSpot Free, Zoho, or similar)'). Do not prescribe a single brand.",
+    "systemType": "Lead with the capability, not the brand. Format: '[capability description] (e.g. Tool A, Tool B)'. Example: 'Field service management platform with CRM and scheduling (e.g. Jobber, HouseCall Pro)' or 'Lightweight CRM with pipeline and contact tracking (e.g. HubSpot Free, Zoho CRM)'. Do not append 'or similar'. Do not prescribe a single brand.",
     "coreRecords": ["The main entity types the system must track"],
     "requiredFields": ["Key fields per record, formatted as 'RecordType: field1, field2, field3'"],
     "suggestedStatuses": ["Status values that map to the workflow stages, in order"]
@@ -54,7 +54,7 @@ Return a JSON object with exactly this structure:
   ],
   "firstThreeImprovements": [
     {
-      "recommendation": "A specific, actionable step starting with a verb. Name a tool category with examples in parentheses (e.g. 'Set up a scheduling tool (e.g. Calendly or similar) and route all booking requests through it'). Do not lock in a single brand unless the input explicitly named it.",
+      "recommendation": "A specific, actionable step starting with a verb. Lead with the capability the business needs, then optionally name 1–2 example tools in parentheses. Format: 'Implement a [capability description] (e.g. Tool A, Tool B)'. Example: 'Implement a scheduling tool with automated confirmations (e.g. Calendly, Acuity) and route all booking requests through it'. Do not append 'or similar'. Do not lock in a single brand unless the input explicitly named it.",
       "whyFirst": "Why this improvement addresses the most critical gap and why it needs to happen before the others.",
       "expectedImpact": "A realistic, grounded outcome — what improves and roughly when, without overpromising."
     }
@@ -73,7 +73,7 @@ Constraints:
 - measurementSuggestions: 4–6 metrics
 - firstThreeImprovements: exactly 3, sorted by implementation priority
 - Tone throughout: direct and confident — avoid phrases like 'based on the description', 'appears to', 'likely indicates', 'suggests'; do not make unverifiable absolute claims
-- Tool references: default to category + examples ("scheduling tool (e.g. X or similar)") — only use a single specific brand if the input explicitly mentioned it
+- Tool references: lead with the capability, follow with 1–2 illustrative examples in parentheses ("scheduling tool with automated confirmations (e.g. Calendly, Acuity)") — do not append "or similar"; do not prescribe a single brand unless the input explicitly named it
 - Return ONLY valid JSON, no markdown, no code blocks`;
 
 router.post("/", async (req, res) => {
