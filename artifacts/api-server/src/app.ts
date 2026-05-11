@@ -2,6 +2,13 @@ import express, { type Express } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import pinoHttp from "pino-http";
+import { clerkMiddleware } from "@clerk/express";
+import { publishableKeyFromHost } from "@clerk/shared/keys";
+import {
+  CLERK_PROXY_PATH,
+  clerkProxyMiddleware,
+  getClerkProxyHost,
+} from "./middlewares/clerkProxyMiddleware";
 import router from "./routes";
 import { logger } from "./lib/logger";
 
@@ -14,8 +21,6 @@ if (sessionSecret) cookieSecrets.push(sessionSecret);
 
 const sessionSecretOld = process.env["SESSION_SECRET_OLD"] ?? "";
 if (sessionSecretOld) cookieSecrets.push(sessionSecretOld);
-
-app.use(cookieParser(cookieSecrets.length > 0 ? cookieSecrets : undefined));
 
 app.use(
   pinoHttp({
@@ -36,9 +41,23 @@ app.use(
     },
   }),
 );
-app.use(cors());
+
+// Clerk proxy must be mounted BEFORE body parsers (it streams raw bytes).
+app.use(CLERK_PROXY_PATH, clerkProxyMiddleware());
+
+app.use(cookieParser(cookieSecrets.length > 0 ? cookieSecrets : undefined));
+app.use(cors({ credentials: true, origin: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use(
+  clerkMiddleware((req) => ({
+    publishableKey: publishableKeyFromHost(
+      getClerkProxyHost(req) ?? "",
+      process.env["CLERK_PUBLISHABLE_KEY"],
+    ),
+  })),
+);
 
 app.use("/api", router);
 

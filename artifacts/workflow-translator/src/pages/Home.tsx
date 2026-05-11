@@ -1,4 +1,5 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import { useUser } from "@clerk/react";
 import { WorkflowOutput } from "@/types/workflow";
 import { SAMPLE_INPUT } from "@/lib/sampleWorkflow";
 import ResultOutput from "@/components/ResultOutput";
@@ -7,6 +8,9 @@ import PostResultCTA from "@/components/PostResultCTA";
 import EarlyAccessCTA from "@/components/EarlyAccessCTA";
 import AppHeader from "@/components/AppHeader";
 import { useUsageLimit } from "@/hooks/useUsageLimit";
+
+const PENDING_REPORT_KEY = "wt:pendingReport";
+const SAVED_REPORT_KEY = "wt:savedReportId";
 
 type AppState = "input" | "loading" | "result" | "error";
 
@@ -41,6 +45,68 @@ export default function Home() {
   const [limitEmailSubmitted, setLimitEmailSubmitted] = useState(false);
   const [shortInputMessage, setShortInputMessage] = useState("");
   const { hasReachedLimit, incrementUsage } = useUsageLimit();
+  const { isSignedIn, isLoaded: userLoaded } = useUser();
+  const [savedReportId, setSavedReportId] = useState<string | null>(() => {
+    try {
+      return sessionStorage.getItem(SAVED_REPORT_KEY);
+    } catch {
+      return null;
+    }
+  });
+
+  const savingRef = useRef(false);
+
+  // Anonymous-to-signed-in handoff: when a user signs in and an unsaved
+  // report is sitting in sessionStorage, persist it to their account.
+  useEffect(() => {
+    if (!userLoaded || !isSignedIn) return;
+    if (savedReportId) return;
+    if (savingRef.current) return;
+    let raw: string | null = null;
+    try {
+      raw = sessionStorage.getItem(PENDING_REPORT_KEY);
+    } catch {
+      return;
+    }
+    if (!raw) return;
+    let parsed: { workflowInput: string; reportJson: unknown } | null = null;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      try { sessionStorage.removeItem(PENDING_REPORT_KEY); } catch {}
+      return;
+    }
+    if (!parsed || typeof parsed.workflowInput !== "string" || !parsed.reportJson) return;
+
+    let cancelled = false;
+    savingRef.current = true;
+    (async () => {
+      try {
+        const res = await fetch(`${import.meta.env.BASE_URL}api/reports`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(parsed),
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (cancelled) return;
+        const id: string | undefined = json?.report?.id;
+        if (id) {
+          try {
+            sessionStorage.setItem(SAVED_REPORT_KEY, id);
+            sessionStorage.removeItem(PENDING_REPORT_KEY);
+          } catch {}
+          setSavedReportId(id);
+        }
+      } catch {
+        // Network error — leave pendingReport in place; will retry on next mount/auth change.
+      } finally {
+        savingRef.current = false;
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [userLoaded, isSignedIn, savedReportId]);
 
   const handleLimitEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,6 +182,16 @@ export default function Home() {
       setOutput(data);
       incrementUsage();
       setAppState("result");
+      // Stash the freshly-generated report so it can be saved to the user's
+      // account — either immediately if signed in, or after they sign in.
+      try {
+        sessionStorage.setItem(
+          PENDING_REPORT_KEY,
+          JSON.stringify({ workflowInput: description.trim(), reportJson: data }),
+        );
+        sessionStorage.removeItem(SAVED_REPORT_KEY);
+        setSavedReportId(null);
+      } catch {}
     } catch (err) {
       setErrorMessage(
         err instanceof Error
@@ -133,6 +209,11 @@ export default function Home() {
     setErrorMessage("");
     setShowLimitCapture(false);
     setShortInputMessage("");
+    try {
+      sessionStorage.removeItem(PENDING_REPORT_KEY);
+      sessionStorage.removeItem(SAVED_REPORT_KEY);
+    } catch {}
+    setSavedReportId(null);
   };
 
   return (
