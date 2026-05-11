@@ -51,9 +51,7 @@ export default function EarlyAccessCTA() {
           </div>
         ) : (
           <>
-            <p className="text-base font-semibold text-foreground mb-1.5">
-              Get the complete workflow report
-            </p>
+            <p className="text-base font-semibold text-foreground mb-1.5">Get the full workflow report</p>
             <p className="text-xs text-muted-foreground mb-4 leading-relaxed max-w-xl">
               Free analysis includes your biggest risks, workflow stages, and top fixes.
               Full reports will include detailed process maps, system recommendations,
