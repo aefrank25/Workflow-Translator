@@ -72,9 +72,7 @@ export default function EarlyAccessCTA() {
               <button
                 type="submit"
                 className="shrink-0 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
-              >
-                Get the detailed workflow report →
-              </button>
+              >Get the full report →</button>
             </form>
           </>
         )}
