@@ -277,7 +277,7 @@ export default function Home() {
                 <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
                   What you'll get
                 </p>
-                <ul className="grid grid-cols-1 gap-y-2.5">
+                <ul className="grid grid-cols-1 gap-y-3.5">
                   {(
                     [
                       <>Your biggest <strong className="font-semibold text-foreground/80">operational risk</strong></>,
@@ -290,7 +290,7 @@ export default function Home() {
                   ).map((node, i) => (
                     <li
                       key={i}
-                      className="flex items-start gap-2 text-sm text-muted-foreground"
+                      className="flex items-center gap-2.5 text-sm text-muted-foreground"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -302,7 +302,7 @@ export default function Home() {
                         strokeWidth="2.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="text-primary mt-0.5 shrink-0"
+                        className="text-primary shrink-0"
                       >
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
@@ -314,7 +314,7 @@ export default function Home() {
             </div>
 
             {/* Common workflows people analyze */}
-            <div className="mt-10">
+            <div className="mt-10 sm:mt-12">
               <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-4">
                 Common workflows people analyze
               </p>
@@ -346,7 +346,7 @@ export default function Home() {
               <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
                 Built for
               </p>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-sm text-foreground/65 leading-relaxed">
                 Service businesses and professional practices · Agencies and creative studios · Office managers and admin teams · Operations managers and coordinators · Teams running manual workflows · Spreadsheet-driven businesses
               </p>
             </div>
@@ -364,7 +364,7 @@ export default function Home() {
                   "Highlights operational risks by severity",
                   "Prioritizes what to improve first",
                 ].map((item) => (
-                  <li key={item} className="text-sm text-muted-foreground">
+                  <li key={item} className="text-sm text-foreground/65">
                     – {item}
                   </li>
                 ))}
@@ -372,7 +372,7 @@ export default function Home() {
             </div>
 
             {/* Demo video */}
-            <div className="mt-10 sm:mt-16 max-w-lg sm:max-w-2xl mx-auto mb-8">
+            <div className="mt-10 sm:mt-12 max-w-lg sm:max-w-2xl mx-auto mb-8">
               <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-4">
                 See it in action
               </p>
