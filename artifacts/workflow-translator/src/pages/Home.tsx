@@ -5,6 +5,7 @@ import ResultOutput from "@/components/ResultOutput";
 import LoadingState from "@/components/LoadingState";
 import PostResultCTA from "@/components/PostResultCTA";
 import EarlyAccessCTA from "@/components/EarlyAccessCTA";
+import AppHeader from "@/components/AppHeader";
 import { useUsageLimit } from "@/hooks/useUsageLimit";
 
 type AppState = "input" | "loading" | "result" | "error";
@@ -136,37 +137,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border bg-card print:hidden">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="text-primary-foreground"
-              >
-                <rect x="3" y="3" width="18" height="18" rx="2" />
-                <path d="M3 9h18M9 21V9" />
-              </svg>
-            </div>
-            <span className="font-semibold text-foreground">
-              Workflow Translator
-            </span>
-          </div>
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground bg-muted px-2.5 py-1 rounded-full">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            Analyst-quality output
-          </span>
-        </div>
-      </header>
+      <AppHeader />
       {/* Hero Section */}
       {appState === "input" && (
         <div className="border-b border-border bg-gradient-to-b from-card to-background">
@@ -210,6 +181,9 @@ export default function Home() {
                 placeholder="Clients message me on Instagram or text. I try to respond, check my calendar, sometimes double book, and follow up later if I remember."
                 className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
               />
+              <p className="text-xs text-muted-foreground mt-1.5">
+                Avoid submitting passwords, financial account details, health records, or other sensitive information.
+              </p>
               {appState === "error" && (
                 <div className="mb-4 px-4 py-3 rounded-lg bg-destructive/10 border border-destructive/20 text-sm text-destructive">
                   {errorMessage}
@@ -406,7 +380,7 @@ export default function Home() {
               </div>
             )}
             <div
-              className="mt-6 mb-8 flex justify-center print:hidden"
+              className="mt-6 flex flex-col items-center gap-3 print:hidden"
               id="print-btn"
             >
               <button
@@ -430,6 +404,9 @@ export default function Home() {
                 </svg>
                 Save to PDF / Print
               </button>
+              <p className="text-xs text-muted-foreground italic text-center max-w-md mb-8">
+                AI-generated analysis for informational and planning purposes only. May contain inaccuracies and should not replace professional judgment.
+              </p>
             </div>
           </>
         )}
