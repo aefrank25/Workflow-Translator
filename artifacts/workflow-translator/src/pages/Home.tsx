@@ -145,7 +145,7 @@ export default function Home() {
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4 max-w-4xl mx-auto leading-tight">
               Turn messy workflows into a clear operational plan.
             </h1>
-            <p className="text-lg mx-auto leading-relaxed max-w-2xl font-medium text-[#303742] text-center">Describe how work actually happens across texts, spreadsheets, calendars, DMs, and memory. Get a structured workflow analysis of risks, bottlenecks, and what to fix first.</p>
+            <p className="text-lg mx-auto leading-loose max-w-lg sm:max-w-2xl px-2 sm:px-0 font-medium text-[#303742] text-center">Describe how work actually happens across texts, spreadsheets, calendars, DMs, and memory. Get a structured workflow analysis of risks, bottlenecks, and what to fix first.</p>
           </div>
         </div>
       )}
@@ -179,7 +179,7 @@ export default function Home() {
                   setShortInputMessage("");
                 }}
                 placeholder="Clients message me on Instagram or text. I try to respond, check my calendar, sometimes double book, and follow up later if I remember."
-                className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
+                className="w-full h-48 px-4 py-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-foreground/40 resize-none hover:border-foreground/30 focus:outline-none focus:ring-2 focus:ring-ring/70 focus:border-ring transition-all"
               />
               <p className="text-xs text-muted-foreground mt-1.5">
                 Avoid submitting passwords, financial account details, health records, or other sensitive information.
@@ -268,6 +268,7 @@ export default function Home() {
                   >
                     {limitAnalyzing ? "Analyzing…" : "Generate My Analysis →"}
                   </button>
+                  <p className="text-xs text-muted-foreground text-center mt-2">No signup required to try it.</p>
                 </>
               )}
 
@@ -344,12 +345,35 @@ export default function Home() {
                 Built for
               </p>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Small business owners · Operators and office managers · Agencies and service businesses · Consultants and coordinators · Teams running processes manually
+                Service businesses and client-based practices · Agencies and creative studios · Office managers and admin teams · Operations managers and coordinators · Teams running manual workflows · Spreadsheet-driven businesses
               </p>
             </div>
 
+            {/* How the analysis works */}
+            <div className="mt-8">
+              <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
+                How the analysis works
+              </p>
+              <ul className="space-y-1.5">
+                {[
+                  "Reads how your workflow currently operates",
+                  "Maps stages, handoffs, and ownership gaps",
+                  "Identifies friction points and likely failure areas",
+                  "Highlights operational risks by severity",
+                  "Prioritizes what to improve first",
+                ].map((item) => (
+                  <li key={item} className="text-sm text-muted-foreground">
+                    – {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             {/* Demo video */}
-            <div className="mt-14 max-w-2xl mx-auto">
+            <div className="mt-10 max-w-2xl mx-auto">
+              <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
+                See it in action
+              </p>
               <div
                 className="relative w-full"
                 style={{ paddingBottom: "56.25%" }}
