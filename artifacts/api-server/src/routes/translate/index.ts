@@ -29,7 +29,7 @@ Return a JSON object with exactly this structure:
       "stepNumber": 1,
       "action": "Active-voice description of a realistic action someone would actually take (e.g. 'Log the booking request in the scheduling system', not 'System auto-processes intake'). Start with a verb.",
       "owner": "A realistic role: Owner, Team Lead, Staff Member, Sales Rep, or System (only use System for genuinely automated steps)",
-      "tool": "Default to a generalized category (e.g. 'spreadsheet or scheduling tool', 'email', 'messaging app'). Only name specific products if the input explicitly mentions them, or if a recommendation is clearly implied — in which case, use the format: 'scheduling tool (e.g. Calendly, Acuity)'. Do not append 'or similar'.",
+      "tool": "Use a generalized functional category only: 'scheduling tool', 'job management system', 'email', 'messaging app', 'spreadsheet'. Do not embed vendor names or parenthetical examples. Only reference a specific product if the input explicitly names it, in which case use the product name alone with no parenthetical.",
       "output": "The concrete artifact or state change this step produces"
     }
   ],
@@ -41,7 +41,7 @@ Return a JSON object with exactly this structure:
     }
   ],
   "recommendedSystemStructure": {
-    "systemType": "Lead with the capability, not the brand. Format: '[capability description] (e.g. Tool A, Tool B)'. Example: 'Field service management platform with CRM and scheduling (e.g. Jobber, HouseCall Pro)' or 'Lightweight CRM with pipeline and contact tracking (e.g. HubSpot Free, Zoho CRM)'. Do not append 'or similar'. Do not prescribe a single brand.",
+    "systemType": "Describe the system category and its core functional capability — no vendor names, no parenthetical examples. State what the system must do. Examples of correct output: 'Field service management platform with centralized scheduling, job tracking, and invoicing' or 'Lightweight CRM with pipeline management and contact history'. If a vendor name aids clarity, append it as a standalone sentence after the capability description: 'Examples include Jobber and HouseCall Pro.' Never use parenthetical format. Never append or similar.",
     "coreRecords": ["The main entity types the system must track"],
     "requiredFields": ["Key fields per record, formatted as 'RecordType: field1, field2, field3'"],
     "suggestedStatuses": ["Status values that map to the workflow stages, in order"]
@@ -54,7 +54,7 @@ Return a JSON object with exactly this structure:
   ],
   "firstThreeImprovements": [
     {
-      "recommendation": "A specific, actionable step starting with a verb. Lead with the capability the business needs — describe what the system or process must do, not which brand to use. If illustrative examples help, add them as a soft follow-on sentence using this format only: 'Examples include tools like X or Y.' Never use parenthetical '(e.g. ...)' inline in the recommendation. Never append 'or similar'. Do not prescribe a single brand unless the input explicitly named it. Good example: 'Implement a scheduling tool with automated booking confirmations and calendar sync. Examples include tools like Calendly or Acuity.' Bad example: 'Set up Calendly or similar scheduling tool.'",
+      "recommendation": "A specific, actionable step starting with a verb. Lead with the capability the business needs — describe what the system or process must do, not which brand to use. If illustrative examples help, add them as a soft follow-on sentence using this format only: 'Examples include X and Y.' Never use parenthetical '(e.g. ...)' inline in the recommendation. Never append 'or similar'. Do not prescribe a single brand unless the input explicitly named it. Good example: 'Implement a scheduling tool with automated booking confirmations and calendar sync. Examples include Calendly and Acuity.' Bad example: 'Set up Calendly or similar scheduling tool.'",
       "whyFirst": "Why this improvement addresses the most critical gap and why it needs to happen before the others.",
       "expectedImpact": "A realistic, grounded outcome — what improves and roughly when, without overpromising."
     }
@@ -73,7 +73,7 @@ Constraints:
 - measurementSuggestions: 4–6 metrics
 - firstThreeImprovements: exactly 3, sorted by implementation priority
 - Tone throughout: direct and confident — avoid phrases like 'based on the description', 'appears to', 'likely indicates', 'suggests'; do not make unverifiable absolute claims
-- Tool references: lead with the capability (describe what it must do), then optionally add a soft follow-on sentence "Examples include tools like X or Y." — never use inline parenthetical examples, never append "or similar", never prescribe a single brand unless the input explicitly named it
+- Tool references: state the functional capability only — never use parenthetical (e.g. ...) format in generated output; if a vendor example genuinely aids clarity, append it as a standalone sentence "Examples include X and Y." — never append "or similar", never lead with a vendor name, never use "tools like"
 - Return ONLY valid JSON, no markdown, no code blocks`;
 
 router.post("/", async (req, res) => {
