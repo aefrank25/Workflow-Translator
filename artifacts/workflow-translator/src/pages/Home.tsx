@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { WorkflowOutput } from "@/types/workflow";
 import { SAMPLE_INPUT } from "@/lib/sampleWorkflow";
 import ResultOutput from "@/components/ResultOutput";
@@ -9,9 +9,29 @@ import { useUsageLimit } from "@/hooks/useUsageLimit";
 
 type AppState = "input" | "loading" | "result" | "error";
 
+const PILL_PROMPTS: Record<string, string> = {
+  "Client onboarding":
+    "When a new client signs up, I send them a welcome email manually, then follow up a few days later to schedule a kickoff call. I track their info in a spreadsheet, but sometimes details fall through the cracks — like missing signed contracts or not sending login credentials on time. Handoffs between sales and delivery are mostly done over Slack and often require chasing people down.",
+  "Scheduling and booking":
+    "Clients book appointments by texting or emailing me directly. I check my calendar manually, reply with available times, and sometimes double-book by accident. Reminders go out if I remember. Rescheduling is a long back-and-forth thread. I have no-shows I don't track and no system for cancellations.",
+  "Intake and follow-up":
+    "New leads come in through a web form, social DMs, and referrals. I copy their info into a spreadsheet, try to respond within a day, and set a phone reminder to follow up if I don't hear back. Some leads go cold because I forget to follow up. There's no consistent intake process and qualification happens informally during the first call.",
+  "Order management":
+    "Orders come in through our website and sometimes by phone. I manually update a spreadsheet with order details, email the warehouse team, and cc the customer. Fulfillment status is tracked by checking in with the warehouse over chat. Customers often email asking for updates, and I have to chase the team for an answer each time.",
+  "Content approvals":
+    "Content goes through a few rounds of review before publishing. Writers submit drafts in a shared Google Doc, then tag me in a comment. I review, leave notes, and send back. Sometimes I forget to check for new submissions. Final approval happens over email, but it's easy to lose track of which version is approved and which is still in review.",
+  "Inventory coordination":
+    "I check stock levels a few times a week by logging into our system and manually counting what's low. I text or email the supplier when I need to reorder. Lead times vary and I sometimes run out before the order arrives. There's no automatic trigger for reorders and the process depends on me remembering to check.",
+  "Team handoffs":
+    "When a project moves from one team to another — like from sales to implementation — the handoff is usually a verbal summary in a meeting or a quick Slack message. Context gets lost, tasks are duplicated, and the receiving team often has to go back to the original team with questions. There's no formal handoff document or checklist in place.",
+  "Lead tracking":
+    "New leads come from referrals, LinkedIn, and the website. I add them to a spreadsheet with the date and source, then try to follow up within 48 hours. I track deal stage in a separate column but it gets out of date quickly. I don't have a clear pipeline and it's hard to tell which leads are warm versus cold without reading through old email threads.",
+};
+
 export default function Home() {
   const [appState, setAppState] = useState<AppState>("input");
   const [description, setDescription] = useState("");
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [output, setOutput] = useState<WorkflowOutput | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [showLimitCapture, setShowLimitCapture] = useState(false);
@@ -44,6 +64,18 @@ export default function Home() {
 
   const handleLoadSample = () => {
     setDescription(SAMPLE_INPUT);
+  };
+
+  const handlePillClick = (label: string) => {
+    const prompt = PILL_PROMPTS[label];
+    if (!prompt) return;
+    setDescription(prompt);
+    setShortInputMessage("");
+    setShowLimitCapture(false);
+    setTimeout(() => {
+      textareaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      textareaRef.current?.focus();
+    }, 50);
   };
 
   const handleTranslate = async () => {
@@ -168,6 +200,7 @@ export default function Home() {
 
               <textarea
                 id="process-input"
+                ref={textareaRef}
                 value={description}
                 onChange={(e) => {
                   setDescription(e.target.value);
@@ -319,12 +352,14 @@ export default function Home() {
                   "Team handoffs",
                   "Lead tracking",
                 ].map((label) => (
-                  <span
+                  <button
                     key={label}
-                    className="inline-flex items-center px-3 py-1.5 rounded-full border border-border bg-card text-xs font-medium text-foreground/80"
+                    type="button"
+                    onClick={() => handlePillClick(label)}
+                    className="inline-flex items-center px-3 py-1.5 rounded-full border border-border bg-card text-xs font-medium text-foreground/80 hover:border-primary/50 hover:bg-primary/5 hover:text-primary transition-colors cursor-pointer"
                   >
                     {label}
-                  </span>
+                  </button>
                 ))}
               </div>
             </div>
