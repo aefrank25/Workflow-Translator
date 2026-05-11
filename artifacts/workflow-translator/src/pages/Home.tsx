@@ -154,7 +154,7 @@ export default function Home() {
         {/* Input State */}
         {(appState === "input" || appState === "error") && (
           <div className="max-w-2xl mx-auto -mt-4">
-            <div className="bg-card border border-card-border rounded-xl p-6 sm:p-8 shadow-sm">
+            <div className="bg-card border border-card-border rounded-xl p-6 sm:p-10 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <label
                   htmlFor="process-input"
@@ -273,11 +273,11 @@ export default function Home() {
               )}
 
               {/* What you'll get */}
-              <div className="mt-5">
+              <div className="mt-5 sm:mt-8">
                 <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
                   What you'll get
                 </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
+                <ul className="grid grid-cols-1 gap-y-2.5">
                   {(
                     [
                       <>Your biggest <strong className="font-semibold text-foreground/80">operational risk</strong></>,
@@ -342,7 +342,7 @@ export default function Home() {
             </div>
 
             {/* Built for */}
-            <div className="mt-8">
+            <div className="mt-10 sm:mt-14">
               <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
                 Built for
               </p>
@@ -352,7 +352,7 @@ export default function Home() {
             </div>
 
             {/* How the analysis works */}
-            <div className="mt-8">
+            <div className="mt-10 sm:mt-14">
               <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
                 How the analysis works
               </p>
@@ -372,7 +372,7 @@ export default function Home() {
             </div>
 
             {/* Demo video */}
-            <div className="mt-14 sm:mt-10 max-w-lg sm:max-w-2xl mx-auto mb-8">
+            <div className="mt-10 sm:mt-16 max-w-lg sm:max-w-2xl mx-auto mb-8">
               <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-4">
                 See it in action
               </p>
