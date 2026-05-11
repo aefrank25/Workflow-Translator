@@ -3,7 +3,7 @@ import { Link } from "wouter";
 export default function AppFooter() {
   return (
     <footer className="border-t border-border print:hidden">
-      <div className="max-w-5xl mx-auto px-6 py-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+      <div className="max-w-5xl mx-auto px-6 py-6 flex flex-wrap items-center gap-x-5 gap-y-2 opacity-80">
         <span className="text-xs text-muted-foreground">
           © 2026 Workflow Translator
         </span>

@@ -145,7 +145,7 @@ export default function Home() {
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight mb-4 max-w-4xl mx-auto leading-tight">
               Turn messy workflows into a clear operational plan.
             </h1>
-            <p className="text-base sm:text-lg mx-auto leading-loose max-w-sm sm:max-w-2xl px-2 sm:px-0 font-medium text-[#303742] text-center">Describe how work actually happens across texts, spreadsheets, calendars, DMs, and memory. Get a structured workflow analysis of risks, bottlenecks, and what to fix first.</p>
+            <p className="text-base sm:text-lg mx-auto leading-loose max-w-xl sm:max-w-2xl px-4 sm:px-0 font-medium text-[#303742] text-center">Describe how work actually happens across texts, spreadsheets, calendars, DMs, and memory. Identify bottlenecks, unclear ownership, operational risks, and what to improve first.</p>
           </div>
         </div>
       )}
@@ -347,7 +347,7 @@ export default function Home() {
                 Built for
               </p>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Service businesses and client-based practices · Agencies and creative studios · Office managers and admin teams · Operations managers and coordinators · Teams running manual workflows · Spreadsheet-driven businesses
+                Service businesses and professional practices · Agencies and creative studios · Office managers and admin teams · Operations managers and coordinators · Teams running manual workflows · Spreadsheet-driven businesses
               </p>
             </div>
 
@@ -369,12 +369,11 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <p className="text-sm text-muted-foreground mt-4">Workflow Translator helps operators analyze workflow bottlenecks, document operational processes, and identify process improvements before they become systemic problems.</p>
             </div>
 
             {/* Demo video */}
-            <div className="mt-12 sm:mt-10 max-w-2xl mx-auto">
-              <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
+            <div className="mt-14 sm:mt-10 max-w-lg sm:max-w-2xl mx-auto mb-8">
+              <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-4">
                 See it in action
               </p>
               <div
