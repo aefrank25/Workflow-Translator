@@ -278,16 +278,14 @@ export default function Home() {
                   What you'll get
                 </p>
                 <ul className="grid grid-cols-1 gap-y-2.5">
-                  {(
-                    [
-                      <>Your biggest <strong className="font-semibold text-foreground/80">operational risk</strong></>,
-                      <>The top 3 <strong className="font-semibold text-foreground/80">improvements</strong> to prioritize</>,
-                      <>A mapped workflow with clear <strong className="font-semibold text-foreground/80">stages</strong></>,
-                      <>Gaps and <strong className="font-semibold text-foreground/80">friction points</strong> rated by severity</>,
-                      <>A recommended <strong className="font-semibold text-foreground/80">system structure</strong></>,
-                      <><strong className="font-semibold text-foreground/80">Metrics</strong> to track operational improvement</>,
-                    ] as React.ReactNode[]
-                  ).map((node, i) => (
+                  {[
+                    "Your biggest operational risk",
+                    "The top 3 improvements to prioritize",
+                    "A mapped workflow with clear stages",
+                    "Gaps and friction points rated by severity",
+                    "A recommended system structure",
+                    "Metrics to track operational improvement",
+                  ].map((node, i) => (
                     <li
                       key={i}
                       className="flex items-center gap-2.5 text-sm text-muted-foreground"
