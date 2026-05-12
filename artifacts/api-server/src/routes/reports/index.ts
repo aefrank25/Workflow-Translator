@@ -82,7 +82,8 @@ router.post("/", requireAuth, async (req: AuthedRequest, res) => {
   }
 });
 
-// GET /api/reports — list current user's reports (newest first)
+// GET /api/reports — list current user's reports (newest first).
+// Premium fields are redacted in each row unless that report is paid for.
 router.get("/", requireAuth, async (req: AuthedRequest, res) => {
   try {
     const rows = await db
@@ -90,7 +91,11 @@ router.get("/", requireAuth, async (req: AuthedRequest, res) => {
       .from(reports)
       .where(eq(reports.clerkUserId, req.userId!))
       .orderBy(desc(reports.createdAt));
-    res.json({ reports: rows });
+    const redacted = rows.map((row) => ({
+      ...row,
+      reportJson: redactPremiumFields(row.reportJson, row.isPaid),
+    }));
+    res.json({ reports: redacted });
   } catch (err) {
     req.log.error({ err }, "Error listing reports");
     res.status(500).json({ error: "Failed to list reports" });
