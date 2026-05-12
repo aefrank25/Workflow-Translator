@@ -1,10 +1,25 @@
 import { Router } from "express";
+import { rateLimit } from "express-rate-limit";
 import { openai } from "@workspace/integrations-openai-ai-server";
 import { TranslateWorkflowBody, TranslateWorkflowResponse } from "@workspace/api-zod";
 import { db, pendingReports } from "@workspace/db";
 import { redactPremiumFields } from "../../lib/redactReport";
+import { verifyTranslateToken } from "../../lib/translateToken";
+import tokenRouter from "./token";
+
+const DESCRIPTION_MAX_LENGTH = 4000;
+
+const translateRateLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { error: "Too many requests. Please try again later." },
+});
 
 const router = Router();
+
+router.use("/token", tokenRouter);
 
 const SYSTEM_PROMPT = `You are a business process analyst reviewing a real-world client description. Your job is to produce a structured diagnostic report that reads like it was written by a mid-level consultant — direct, practical, and specific to what the client described. State findings confidently without hedging, but do not assert things you cannot verify from the input.
 
@@ -78,7 +93,18 @@ Constraints:
 - Tool references: state the functional capability first — never use inline parenthetical (e.g. ...) format; if a vendor example genuinely aids clarity, append it as a standalone sentence with natural variation in phrasing ("Examples include X and Y.", "This is commonly handled through platforms such as X or Y.", "Most [category] platforms support this.") — never append "or similar", never lead with a vendor name
 - Return ONLY valid JSON, no markdown, no code blocks`;
 
-router.post("/", async (req, res) => {
+router.post("/", translateRateLimit, async (req, res) => {
+  const token = req.headers["x-translate-token"];
+  if (!token || typeof token !== "string") {
+    res.status(401).json({ error: "Missing translate token. Request a token from /api/translate/token first." });
+    return;
+  }
+  const tokenCheck = verifyTranslateToken(token, req.ip ?? "unknown");
+  if (!tokenCheck.valid) {
+    res.status(401).json({ error: `Invalid or expired translate token: ${tokenCheck.reason}` });
+    return;
+  }
+
   const parseResult = TranslateWorkflowBody.safeParse(req.body);
   if (!parseResult.success) {
     res.status(400).json({ error: "Invalid request: description is required" });
@@ -89,6 +115,11 @@ router.post("/", async (req, res) => {
 
   if (!description || description.trim().length < 10) {
     res.status(400).json({ error: "Please provide a more detailed process description" });
+    return;
+  }
+
+  if (description.length > DESCRIPTION_MAX_LENGTH) {
+    res.status(400).json({ error: `Description must be ${DESCRIPTION_MAX_LENGTH} characters or fewer` });
     return;
   }
 

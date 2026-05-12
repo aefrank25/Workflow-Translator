@@ -217,9 +217,18 @@ export default function Home() {
     setErrorMessage("");
 
     try {
+      const tokenRes = await fetch(`${import.meta.env.BASE_URL}api/translate/token`, {
+        method: "POST",
+      });
+      if (!tokenRes.ok) {
+        const err = await tokenRes.json().catch(() => ({ error: "Unknown error" }));
+        throw new Error(err.error || "Failed to start translation. Please try again.");
+      }
+      const { token } = await tokenRes.json() as { token: string };
+
       const response = await fetch(`${import.meta.env.BASE_URL}api/translate`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-Translate-Token": token },
         body: JSON.stringify({ description: description.trim() }),
       });
 

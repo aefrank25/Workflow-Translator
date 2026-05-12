@@ -78,6 +78,8 @@ components:
         description:
           type: string
           description: The messy business process description to translate
+          minLength: 10
+          maxLength: 4000
       required:
         - description
     WorkflowStage:

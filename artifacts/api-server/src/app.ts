@@ -15,6 +15,11 @@ import { logger } from "./lib/logger";
 
 const app: Express = express();
 
+// Trust one proxy hop so req.ip is the real client IP from X-Forwarded-For
+// set by the outermost reverse proxy (Replit / cloud load balancer).
+// This must be set before any middleware that keys on req.ip (e.g. rate limiting).
+app.set("trust proxy", 1);
+
 const cookieSecrets: string[] = [];
 
 const sessionSecret = process.env["SESSION_SECRET"] ?? "";
@@ -56,9 +61,42 @@ app.post(
 );
 
 app.use(cookieParser(cookieSecrets.length > 0 ? cookieSecrets : undefined));
-app.use(cors({ credentials: true, origin: true }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+
+const allowedOrigins: string[] = (() => {
+  const env = process.env["ALLOWED_ORIGINS"];
+  if (env) return env.split(",").map((o) => o.trim()).filter(Boolean);
+  const replitDomain = process.env["REPLIT_DEV_DOMAIN"];
+  if (replitDomain) return [`https://${replitDomain}`];
+  return [];
+})();
+
+if (allowedOrigins.length === 0) {
+  logger.warn(
+    "ALLOWED_ORIGINS is not configured and REPLIT_DEV_DOMAIN is not set. " +
+      "Cross-origin requests to the API will be blocked. " +
+      "Set ALLOWED_ORIGINS to a comma-separated list of permitted origins.",
+  );
+}
+
+app.use(
+  cors({
+    credentials: true,
+    origin: (origin, callback) => {
+      if (!origin) {
+        callback(null, false);
+        return;
+      }
+      if (allowedOrigins.includes(origin)) {
+        callback(null, origin);
+      } else {
+        callback(null, false);
+      }
+    },
+  }),
+);
+
+app.use(express.json({ limit: "50kb" }));
+app.use(express.urlencoded({ extended: true, limit: "50kb" }));
 
 app.use(
   clerkMiddleware((req) => ({

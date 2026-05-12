@@ -21,6 +21,8 @@ export const HealthCheckResponse = zod.object({
 export const TranslateWorkflowBody = zod.object({
   description: zod
     .string()
+    .min(10)
+    .max(4000)
     .describe("The messy business process description to translate"),
 });
 
