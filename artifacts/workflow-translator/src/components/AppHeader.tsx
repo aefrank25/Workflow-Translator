@@ -3,6 +3,12 @@ import { useLocation } from "wouter";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
+// Auth controls are shown in the header only when paid checkout is live.
+// In waitlist mode (VITE_ENABLE_PAID_CHECKOUT not set / false) the header
+// stays minimal. Auth routes and all auth infrastructure remain fully intact.
+const SHOW_AUTH_CONTROLS =
+  import.meta.env.VITE_ENABLE_PAID_CHECKOUT === "true";
+
 export default function AppHeader() {
   const { user } = useUser();
   const { signOut } = useClerk();
@@ -43,29 +49,32 @@ export default function AppHeader() {
             Workflow Translator
           </span>
         </a>
-        <div className="flex items-center gap-3">
-          <Show when="signed-out">
-            <button
-              type="button"
-              onClick={() => setLocation("/sign-in")}
-              className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
-            >
-              Sign in
-            </button>
-          </Show>
-          <Show when="signed-in">
-            <span className="hidden sm:inline text-sm text-muted-foreground max-w-[180px] truncate">
-              {userLabel}
-            </span>
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
-            >
-              Sign out
-            </button>
-          </Show>
-        </div>
+
+        {SHOW_AUTH_CONTROLS && (
+          <div className="flex items-center gap-3">
+            <Show when="signed-out">
+              <button
+                type="button"
+                onClick={() => setLocation("/sign-in")}
+                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
+              >
+                Sign in
+              </button>
+            </Show>
+            <Show when="signed-in">
+              <span className="hidden sm:inline text-sm text-muted-foreground max-w-[180px] truncate">
+                {userLabel}
+              </span>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
+              >
+                Sign out
+              </button>
+            </Show>
+          </div>
+        )}
       </div>
     </header>
   );
