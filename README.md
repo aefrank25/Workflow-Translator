@@ -205,4 +205,4 @@ Workflow Translator generates AI-assisted operational analysis based on the work
 Built by Amy Frank.
 
 LinkedIn:  
-https://www.linkedin.com/in/aefrank25/
+[https://www.linkedin.com/in/amy-e-f94/]
