@@ -1,120 +1,208 @@
-# AI Opportunity Mapper
+# Workflow Translator
 
-AI Opportunity Mapper is a web-based diagnostic tool that helps small businesses identify practical AI and automation opportunities from a business website and selected business priority.
+Turn messy workflows into clear operational analysis.
 
-Users enter a website URL, choose a priority, and receive a structured opportunity map with a business snapshot, top recommendation, prioritized opportunities, quick wins, and a starter roadmap.
+Workflow Translator analyzes informal business processes described in plain language and converts them into structured workflow stages, operational gaps, risk areas, KPI suggestions, and improvement recommendations.
 
-## What it does
+It is built as a lightweight operational analysis tool for small businesses, service businesses, operations managers, coordinators, and teams running processes manually across texts, spreadsheets, calendars, DMs, and disconnected tools.
 
-AI Opportunity Mapper helps answer:
+## Live App
 
-- Where could AI or automation be useful first?
-- Which opportunities are most practical?
-- What business signal supports each recommendation?
-- What is the likely pain point?
-- How much impact could it have?
-- How difficult might it be?
-- How risky is it to automate or AI-assist?
-- What should the business do first?
+https://workflow-translator.replit.app
 
-## Current version
+---
 
-The current version includes three result modes:
+## What It Does
 
-### Live Scan beta
+Users describe how work currently happens in their business or team.
 
-Live Scan beta scans a limited set of public website pages when available, such as the homepage, about page, services or products page, FAQ/help/support page, and contact/booking/inquiry page.
+Example:
 
-It uses extracted website signals plus the user’s selected priority to generate a practical AI opportunity map.
+> "Clients message us on Instagram or text. We check a shared spreadsheet, manually assign staff, sometimes double-book, and follow up if we remember."
 
-### Demo results
+The app generates a structured workflow analysis including:
 
-The app includes curated demo examples for:
+- Workflow summary
+- Workflow stages
+- Operational gaps and friction points
+- Risk severity indicators
+- Top recommended improvements
+- Suggested operational structure
+- Measurement/KPI suggestions
+- Expected operational outcomes
 
-- Dental clinic
-- Marketing agency
-- Online boutique
+The goal is to help teams:
 
-These demos show what a high-quality opportunity map can look like for different business types.
+- identify operational bottlenecks
+- reduce scheduling and communication failures
+- clarify ownership and handoffs
+- improve process consistency
+- understand what to improve first
 
-### Prototype results
+---
 
-If a live scan fails or the user chooses not to use Live Scan, the app can generate prototype recommendations using URL patterns, selected priority, and business-type logic.
+## Current Product Status
 
-## Output
+Workflow Translator is currently operating in an early public MVP / validation phase.
 
-Each scan result includes:
+### Current free experience
 
-- Business Snapshot
-- Top Recommendation
-- Prioritized Opportunity Cards
-- Impact, Effort, Confidence, and Automation Risk scores
-- Quick Wins
-- 30-Day Starter Roadmap
-- Expanded Opportunity Map notification signup
+Users can:
 
-## Scoring model
+- run up to 2 free workflow analyses
+- generate structured operational reports
+- export free reports to PDF
+- create accounts and save reports
+- join the waitlist for future expanded-report access
 
-Each opportunity is evaluated using four factors:
+### Planned functionality
 
-**Impact**  
-How much the opportunity could improve time, cost, customer friction, manual work, or decision quality.
+Future expanded-report access is planned for:
 
-**Effort**  
-How difficult the opportunity may be to implement based on workflow complexity, systems involved, setup, and human review needs.
+- expanded Process Flow detail
+- Recommended System Structure detail
+- Measurement Suggestions detail
+- deeper prioritization and next-step guidance
 
-**Confidence**  
-How strongly the website signals, selected priority, and business type support the recommendation.
+Stripe infrastructure exists in the codebase but is intentionally disabled during the current validation phase.
 
-**Automation Risk**  
-How risky it would be to automate or AI-assist the workflow based on sensitivity, customer impact, complexity, and need for human judgment.
+---
 
-## Human-in-the-loop approach
+## Tech Stack
 
-The app is designed to avoid over-automation. For customer-facing, health-adjacent, legal, financial, or sensitive workflows, recommendations emphasize staff review, approved templates, and human approval before anything is sent or acted on.
-
-## Tech stack
-
-- Lovable
-- TanStack Start
 - React
 - TypeScript
 - Tailwind CSS
-- Firecrawl for Live Scan beta
-- LLM-based analysis through server-side functions
-- Resend audience capture for expanded analysis notifications
+- Replit
+- Clerk Authentication
+- Replit Postgres
+- Drizzle ORM
+- Express.js
+- OpenAI API
 
-## MVP scope
+---
 
-This version does not include:
+## Features
 
-- User accounts
-- Payment
-- Saved scan history
-- Full report export
-- PDF downloads
-- Persistent dashboard
-- Full-site crawling
-- Complete implementation planning
+### Workflow Analysis Engine
 
-## Planned improvements
+Transforms unstructured workflow descriptions into structured operational reports.
 
-Planned future features include:
+### Operational Risk Detection
 
-- Expanded Opportunity Map
-- Deeper prioritization and sequencing
-- Supporting evidence and signal breakdowns
-- Exportable reports
-- More detailed roadmap sections
-- Saved reports or account-based access
-- Paid full reports or expanded analysis options
+Highlights:
 
-## Why I built it
+- unclear ownership
+- manual process risks
+- communication gaps
+- duplicate work
+- scheduling failures
+- reporting inconsistencies
 
-Many small businesses are interested in AI but do not know where to start. This project explores how AI can support practical business analysis by turning a website and business priority into a structured opportunity map.
+### Structured Workflow Mapping
 
-The goal is to make AI adoption feel more specific, workflow-focused, and risk-aware instead of generic or hype-driven.
+Breaks workflows into:
 
-## Status
+- stages
+- entry triggers
+- exit conditions
+- operational goals
 
-Live Scan beta is in progress. Demo and prototype modes are available for testing.
+### Report Persistence
+
+Authenticated users can save reports to their account.
+
+### Waitlist Infrastructure
+
+Captures user interest for future expanded-report functionality.
+
+### PDF Export
+
+Users can print or export workflow analyses to PDF.
+
+---
+
+## Example Use Cases
+
+- Client onboarding workflows
+- Scheduling and dispatch workflows
+- Intake and follow-up processes
+- Spreadsheet-driven operations
+- Manual approval processes
+- Team handoffs
+- Lead tracking workflows
+- Service business operations
+- Operations cleanup and standardization
+
+---
+
+## Why This Exists
+
+Many small businesses and operational teams run critical workflows across:
+
+- texts
+- spreadsheets
+- DMs
+- shared calendars
+- memory
+- disconnected tools
+
+This creates:
+
+- missed follow-ups
+- duplicate work
+- scheduling conflicts
+- unclear ownership
+- reporting problems
+- operational risk
+
+Workflow Translator aims to make operational structure more accessible without requiring formal consulting engagements or enterprise process-mapping tools.
+
+---
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+Environment variables required may include:
+
+```env
+OPENAI_API_KEY=
+DATABASE_URL=
+CLERK_SECRET_KEY=
+VITE_CLERK_PUBLISHABLE_KEY=
+```
+
+Additional Stripe variables exist in the codebase for future functionality but are not currently required for the public MVP.
+
+---
+
+## Project Status
+
+Active MVP / validation stage.
+
+Current focus:
+
+- usability testing
+- waitlist growth
+- operational feedback
+- refining workflow outputs
+- improving report quality and structure
+
+---
+
+## Disclaimer
+
+Workflow Translator generates AI-assisted operational analysis based on the workflow description provided by the user. Outputs should be reviewed, validated, and adapted before being used for formal documentation, system design, staffing decisions, or implementation planning.
+
+---
+
+## Author
+
+Built by Amy Frank.
+
+LinkedIn:  
+https://www.linkedin.com/in/aefrank25/
