@@ -1,6 +1,6 @@
 import { Router, Request, Response } from "express";
 import { db, capturedEmails, adminSessions } from "@workspace/db";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, gte, and } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 const router = Router();
@@ -128,13 +128,38 @@ router.get("/view", async (req: Request, res: Response) => {
   }
 
   try {
-    const emails = await db
-      .select()
-      .from(capturedEmails)
-      .orderBy(desc(capturedEmails.capturedAt));
+    const sourceFilter =
+      typeof req.query["source"] === "string" && req.query["source"]
+        ? req.query["source"]
+        : null;
+
+    const now = new Date();
+    const startOfToday = new Date(now);
+    startOfToday.setUTCHours(0, 0, 0, 0);
+    const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+
+    const [allEmails, todayEmails, weekEmails] = await Promise.all([
+      db.select().from(capturedEmails).orderBy(desc(capturedEmails.capturedAt)),
+      db.select().from(capturedEmails).where(gte(capturedEmails.capturedAt, startOfToday)),
+      db.select().from(capturedEmails).where(gte(capturedEmails.capturedAt, sevenDaysAgo)),
+    ]);
+
+    const filtered = sourceFilter
+      ? allEmails.filter((e) => e.source === sourceFilter)
+      : allEmails;
+
+    const allSources = [...new Set(allEmails.map((e) => e.source))].sort();
 
     res.setHeader("Content-Type", "text/html");
-    res.send(renderDashboard(emails));
+    res.send(
+      renderDashboard(filtered, {
+        total: allEmails.length,
+        today: todayEmails.length,
+        week: weekEmails.length,
+        sources: allSources,
+        activeSource: sourceFilter,
+      })
+    );
   } catch (err) {
     req.log.error({ err }, "Error fetching captured emails for view");
     res.setHeader("Content-Type", "text/html");
@@ -171,17 +196,11 @@ function renderLoginPage(errorMsg = ""): string {
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f5f5f5;
-      color: #111;
-      padding: 2rem;
+      background: #f5f5f5; color: #111; padding: 2rem;
     }
     .card {
-      max-width: 380px;
-      margin: 6rem auto;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
-      padding: 2rem;
+      max-width: 380px; margin: 6rem auto; background: #fff;
+      border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.10); padding: 2rem;
     }
     h1 { font-size: 1.3rem; margin-bottom: 1rem; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #374151; }
@@ -201,7 +220,7 @@ function renderLoginPage(errorMsg = ""): string {
 </head>
 <body>
   <div class="card">
-    <h1>Admin — Captured Emails</h1>
+    <h1>Admin — Waitlist Emails</h1>
     <form method="POST" action="/api/admin/emails/view">
       <label for="key">API Key</label>
       <input id="key" name="key" type="password" placeholder="Enter your admin API key" autofocus />
@@ -219,82 +238,151 @@ interface CapturedEmail {
   capturedAt: Date;
 }
 
-function renderDashboard(emails: CapturedEmail[]): string {
+interface DashboardStats {
+  total: number;
+  today: number;
+  week: number;
+  sources: string[];
+  activeSource: string | null;
+}
+
+function renderDashboard(emails: CapturedEmail[], stats: DashboardStats): string {
   const rows = emails
     .map(
       (e) =>
-        `<tr><td>${esc(e.email)}</td><td>${esc(e.source)}</td><td>${e.capturedAt
-          .toISOString()
-          .replace("T", " ")
-          .slice(0, 19)} UTC</td></tr>`
+        `<tr>
+          <td>${esc(e.email)}</td>
+          <td><span class="source-tag">${esc(e.source)}</span></td>
+          <td>${e.capturedAt.toISOString().replace("T", " ").slice(0, 19)} UTC</td>
+        </tr>`
     )
     .join("");
 
   const tableBody =
     emails.length === 0
-      ? '<p class="empty">No emails captured yet.</p>'
-      : `<table><thead><tr><th>Email</th><th>Source</th><th>Captured At</th></tr></thead><tbody>${rows}</tbody></table>`;
+      ? `<tr><td colspan="3" class="empty">No emails${stats.activeSource ? ` for source "${esc(stats.activeSource)}"` : ""} yet.</td></tr>`
+      : rows;
+
+  const filterOptions = [
+    `<a href="/api/admin/emails/view" class="filter-btn${!stats.activeSource ? " active" : ""}">All sources</a>`,
+    ...stats.sources.map(
+      (s) =>
+        `<a href="/api/admin/emails/view?source=${encodeURIComponent(s)}" class="filter-btn${stats.activeSource === s ? " active" : ""}">${esc(s)}</a>`
+    ),
+  ].join("");
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Captured Emails — Admin</title>
+  <title>Waitlist Emails — Admin</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f5f5f5;
-      color: #111;
-      padding: 2rem;
+      background: #f5f5f5; color: #111; padding: 2rem; min-height: 100vh;
     }
-    .header {
+    .top-bar {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+      margin-bottom: 1.75rem; flex-wrap: wrap; gap: 1rem;
     }
-    h1 { font-size: 1.5rem; font-weight: 700; }
-    .badge {
-      background: #e0e7ff; color: #3730a3; border-radius: 9999px;
-      padding: 0.25rem 0.75rem; font-size: 0.85rem; font-weight: 600;
-    }
+    h1 { font-size: 1.4rem; font-weight: 700; }
     .actions { display: flex; gap: 0.5rem; align-items: center; }
-    .export-btn {
-      background: #4f46e5; color: #fff; text-decoration: none;
-      border: none; border-radius: 6px;
-      padding: 0.5rem 1.1rem; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    .btn-primary {
+      background: #4f46e5; color: #fff; text-decoration: none; border: none;
+      border-radius: 6px; padding: 0.5rem 1.1rem; font-size: 0.875rem;
+      font-weight: 600; cursor: pointer; display: inline-block;
     }
-    .export-btn:hover { background: #4338ca; }
-    .logout-btn {
+    .btn-primary:hover { background: #4338ca; }
+    .btn-ghost {
       background: transparent; color: #6b7280; border: 1px solid #d1d5db;
-      border-radius: 6px; padding: 0.5rem 1rem; font-size: 0.9rem;
+      border-radius: 6px; padding: 0.5rem 1rem; font-size: 0.875rem;
       font-weight: 500; cursor: pointer;
     }
-    .logout-btn:hover { background: #f3f4f6; color: #111; }
-    .card { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); overflow: hidden; }
+    .btn-ghost:hover { background: #f3f4f6; color: #111; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: #fff; border-radius: 10px; padding: 1.1rem 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+    }
+    .stat-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.05em; color: #6b7280; margin-bottom: 0.35rem; }
+    .stat-value { font-size: 1.9rem; font-weight: 700; color: #111; line-height: 1; }
+
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem;
+    }
+    .filter-btn {
+      text-decoration: none; font-size: 0.8rem; font-weight: 500;
+      padding: 0.3rem 0.75rem; border-radius: 9999px;
+      border: 1px solid #d1d5db; color: #374151; background: #fff;
+    }
+    .filter-btn:hover { border-color: #6366f1; color: #4f46e5; }
+    .filter-btn.active { background: #e0e7ff; border-color: #a5b4fc; color: #3730a3; font-weight: 600; }
+
+    .card { background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.07); overflow: hidden; }
     table { width: 100%; border-collapse: collapse; }
-    thead { background: #f0f0f0; }
-    th, td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid #e5e7eb; font-size: 0.92rem; }
-    th { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+    thead { background: #f9fafb; }
+    th {
+      text-align: left; padding: 0.7rem 1rem; border-bottom: 1px solid #e5e7eb;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: #6b7280;
+    }
+    td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem; }
     tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: #fafafa; }
-    .empty { text-align: center; padding: 3rem; color: #9ca3af; font-size: 1rem; }
+    .source-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 500;
+      padding: 0.15rem 0.55rem; border-radius: 9999px;
+      background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb;
+    }
+    .empty { text-align: center; padding: 3rem; color: #9ca3af; font-size: 0.95rem; }
+    .row-count { font-size: 0.8rem; color: #9ca3af; margin-bottom: 0.5rem; }
   </style>
 </head>
 <body>
-  <div class="header">
-    <div style="display:flex;align-items:center;gap:0.75rem;">
-      <h1>Captured Emails</h1>
-      <span class="badge">${emails.length} total</span>
-    </div>
+  <div class="top-bar">
+    <h1>Waitlist Emails</h1>
     <div class="actions">
-      <a class="export-btn" href="/api/admin/emails/export">Download CSV</a>
+      <a class="btn-primary" href="/api/admin/emails/export">Download CSV</a>
       <form method="POST" action="/api/admin/emails/logout" style="margin:0;">
-        <button type="submit" class="logout-btn">Sign out</button>
+        <button type="submit" class="btn-ghost">Sign out</button>
       </form>
     </div>
   </div>
-  <div class="card">${tableBody}</div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Total captured</div>
+      <div class="stat-value">${stats.total}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Today</div>
+      <div class="stat-value">${stats.today}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Last 7 days</div>
+      <div class="stat-value">${stats.week}</div>
+    </div>
+  </div>
+
+  ${stats.sources.length > 1 ? `<div class="filters">${filterOptions}</div>` : ""}
+
+  <p class="row-count">${emails.length} email${emails.length !== 1 ? "s" : ""}${stats.activeSource ? ` · ${esc(stats.activeSource)}` : ""}</p>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Email</th><th>Source</th><th>Captured At</th></tr>
+      </thead>
+      <tbody>${tableBody}</tbody>
+    </table>
+  </div>
 </body>
 </html>`;
 }
