@@ -45,9 +45,9 @@ export interface WorkflowOutput {
   outcomes: string[];
   workflowSummary: string;
   workflowStages: WorkflowStage[];
-  processFlow: ProcessStep[];
+  processFlow?: ProcessStep[];
   gapsAndFrictionPoints: GapPoint[];
-  recommendedSystemStructure: SystemStructure;
-  measurementSuggestions: MeasurementSuggestion[];
+  recommendedSystemStructure?: SystemStructure;
+  measurementSuggestions?: MeasurementSuggestion[];
   firstThreeImprovements: Improvement[];
 }

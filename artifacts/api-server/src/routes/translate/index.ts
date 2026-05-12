@@ -1,6 +1,8 @@
 import { Router } from "express";
 import { openai } from "@workspace/integrations-openai-ai-server";
 import { TranslateWorkflowBody, TranslateWorkflowResponse } from "@workspace/api-zod";
+import { db, pendingReports } from "@workspace/db";
+import { redactPremiumFields } from "../../lib/redactReport";
 
 const router = Router();
 
@@ -111,13 +113,31 @@ router.post("/", async (req, res) => {
     }
 
     const rawOutput = JSON.parse(content);
-    const parseResult = TranslateWorkflowResponse.safeParse(rawOutput);
-    if (!parseResult.success) {
-      req.log.error({ issues: parseResult.error.issues }, "LLM response failed schema validation");
+    const validated = TranslateWorkflowResponse.safeParse(rawOutput);
+    if (!validated.success) {
+      req.log.error({ issues: validated.error.issues }, "LLM response failed schema validation");
       res.status(500).json({ error: "The generated output was not in the expected format. Please try again." });
       return;
     }
-    res.json(parseResult.data);
+
+    const fullReport = validated.data;
+
+    // Store the full report server-side so premium fields are never sent to the
+    // client before payment. The pending record expires after 24 hours.
+    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    const [pending] = await db
+      .insert(pendingReports)
+      .values({
+        workflowInput: description.trim(),
+        reportJson: fullReport,
+        expiresAt,
+      })
+      .returning({ id: pendingReports.id });
+
+    // Return only the free-tier fields to the client.
+    const redactedReport = redactPremiumFields(fullReport, false);
+
+    res.json({ report: redactedReport, pendingId: pending.id });
   } catch (err) {
     req.log.error({ err }, "Error translating workflow");
     res.status(500).json({ error: "Failed to translate workflow. Please try again." });

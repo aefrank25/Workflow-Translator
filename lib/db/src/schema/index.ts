@@ -20,3 +20,4 @@
 export * from "./capturedEmails";
 export * from "./adminSessions";
 export * from "./reports";
+export * from "./pendingReports";

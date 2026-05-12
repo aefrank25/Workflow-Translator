@@ -1,13 +1,14 @@
 import { Router, type Request, type Response, type NextFunction } from "express";
 import { getAuth } from "@clerk/express";
-import { db, reports } from "@workspace/db";
-import { eq, and, desc } from "drizzle-orm";
+import { db, reports, pendingReports } from "@workspace/db";
+import { eq, and, desc, gt } from "drizzle-orm";
 import {
   getStripeClient,
   getPriceId,
   REPORT_UNLOCK_PRICE_CENTS,
   REPORT_UNLOCK_PRODUCT_NAME,
 } from "../../lib/stripe";
+import { redactPremiumFields } from "../../lib/redactReport";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -29,29 +30,52 @@ function requireAuth(req: AuthedRequest, res: Response, next: NextFunction): voi
   next();
 }
 
-// POST /api/reports — save a generated report to current user's account
+// POST /api/reports — save a generated report to current user's account.
+// Accepts a pendingId (UUID) returned by POST /api/translate. The server
+// looks up the full report from the pending store so premium fields never
+// travel through the client.
 router.post("/", requireAuth, async (req: AuthedRequest, res) => {
-  const { workflowInput, reportJson } = req.body ?? {};
+  const { pendingId } = req.body ?? {};
 
-  if (typeof workflowInput !== "string" || !workflowInput.trim()) {
-    res.status(400).json({ error: "workflowInput is required" });
-    return;
-  }
-  if (!reportJson || typeof reportJson !== "object") {
-    res.status(400).json({ error: "reportJson is required" });
+  if (typeof pendingId !== "string" || !UUID_RE.test(pendingId)) {
+    res.status(400).json({ error: "pendingId is required and must be a valid UUID" });
     return;
   }
 
   try {
+    // Fetch the pending record — enforce expiry so stale tokens cannot be replayed.
+    const [pending] = await db
+      .select()
+      .from(pendingReports)
+      .where(
+        and(
+          eq(pendingReports.id, pendingId),
+          gt(pendingReports.expiresAt, new Date()),
+        ),
+      )
+      .limit(1);
+
+    if (!pending) {
+      res.status(404).json({ error: "Pending report not found or expired. Please generate a new analysis." });
+      return;
+    }
+
+    // Persist the full report (including premium fields) under the user's account.
     const [row] = await db
       .insert(reports)
       .values({
         clerkUserId: req.userId!,
-        workflowInput: workflowInput.trim(),
-        reportJson,
+        workflowInput: pending.workflowInput,
+        reportJson: pending.reportJson,
       })
       .returning();
-    res.json({ report: row });
+
+    // Delete the pending record — it has been consumed.
+    await db.delete(pendingReports).where(eq(pendingReports.id, pendingId));
+
+    // Return only the fields the user is entitled to (isPaid=false for new reports).
+    const redactedJson = redactPremiumFields(row.reportJson, row.isPaid);
+    res.json({ report: { ...row, reportJson: redactedJson } });
   } catch (err) {
     req.log.error({ err }, "Error saving report");
     res.status(500).json({ error: "Failed to save report" });
@@ -73,7 +97,8 @@ router.get("/", requireAuth, async (req: AuthedRequest, res) => {
   }
 });
 
-// GET /api/reports/:id — fetch a single report owned by the current user
+// GET /api/reports/:id — fetch a single report owned by the current user.
+// Premium fields are redacted unless the report has been paid for.
 router.get("/:id", requireAuth, async (req: AuthedRequest, res) => {
   const rawId = req.params["id"];
   const id = typeof rawId === "string" ? rawId : Array.isArray(rawId) ? rawId[0] : undefined;
@@ -93,7 +118,10 @@ router.get("/:id", requireAuth, async (req: AuthedRequest, res) => {
       res.status(404).json({ error: "Report not found" });
       return;
     }
-    res.json({ report: row });
+
+    // Enforce entitlement server-side: strip premium fields until paid.
+    const redactedJson = redactPremiumFields(row.reportJson, row.isPaid);
+    res.json({ report: { ...row, reportJson: redactedJson } });
   } catch (err) {
     req.log.error({ err }, "Error fetching report");
     res.status(500).json({ error: "Failed to fetch report" });

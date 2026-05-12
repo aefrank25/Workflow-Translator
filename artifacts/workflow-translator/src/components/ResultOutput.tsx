@@ -511,13 +511,13 @@ export default function ResultOutput({ output, onReset, printMode = "free", unlo
         >
           <div className="px-6 py-5">
             <div className="space-y-0">
-              {output.processFlow.map((step, i) => (
+              {(output.processFlow ?? []).map((step, i) => (
                 <div key={i} className="flex gap-4">
                   <div className="flex flex-col items-center">
                     <div className="flex items-center justify-center w-7 h-7 rounded-full bg-violet-100 text-violet-700 text-xs font-bold shrink-0 mt-0.5">
                       {step.stepNumber}
                     </div>
-                    {i < output.processFlow.length - 1 && (
+                    {i < (output.processFlow ?? []).length - 1 && (
                       <div className="w-px flex-1 bg-violet-100 mt-1 mb-1 min-h-[20px]" />
                     )}
                   </div>
@@ -617,7 +617,7 @@ export default function ResultOutput({ output, onReset, printMode = "free", unlo
           <div className="px-6 py-5">
             <div className="mb-4 flex items-center gap-3">
               <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">System Type</span>
-              <span className="text-sm font-semibold text-foreground">{output.recommendedSystemStructure.systemType}</span>
+              <span className="text-sm font-semibold text-foreground">{output.recommendedSystemStructure?.systemType}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="rounded-lg bg-muted/40 border border-border p-4">
@@ -630,7 +630,7 @@ export default function ResultOutput({ output, onReset, printMode = "free", unlo
                   <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Core Records</p>
                 </div>
                 <ul className="space-y-1.5">
-                  {output.recommendedSystemStructure.coreRecords.map((r, i) => (
+                  {(output.recommendedSystemStructure?.coreRecords ?? []).map((r, i) => (
                     <li key={i} className="flex items-center gap-2 text-xs text-foreground">
                       <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0" />
                       {r}
@@ -652,7 +652,7 @@ export default function ResultOutput({ output, onReset, printMode = "free", unlo
                   <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Required Fields</p>
                 </div>
                 <ul className="space-y-1.5">
-                  {output.recommendedSystemStructure.requiredFields.map((f, i) => (
+                  {(output.recommendedSystemStructure?.requiredFields ?? []).map((f, i) => (
                     <li key={i} className="flex items-start gap-2 text-xs text-foreground leading-relaxed">
                       <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 shrink-0 mt-1.5" />
                       {f}
@@ -670,7 +670,7 @@ export default function ResultOutput({ output, onReset, printMode = "free", unlo
                   <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Suggested Statuses</p>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {output.recommendedSystemStructure.suggestedStatuses.map((s, i) => (
+                  {(output.recommendedSystemStructure?.suggestedStatuses ?? []).map((s, i) => (
                     <Pill key={i} className="bg-cyan-50 text-cyan-700 border-cyan-200">
                       {s}
                     </Pill>
@@ -702,7 +702,7 @@ export default function ResultOutput({ output, onReset, printMode = "free", unlo
         >
           <div className="px-6 py-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {output.measurementSuggestions.map((m, i) => (
+              {(output.measurementSuggestions ?? []).map((m, i) => (
                 <div key={i} className="rounded-lg border border-border bg-background p-4">
                   <div className="flex items-start gap-3">
                     <div className="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0 mt-0.5">

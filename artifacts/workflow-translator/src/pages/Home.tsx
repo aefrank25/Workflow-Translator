@@ -120,14 +120,14 @@ export default function Home() {
       return;
     }
     if (!raw) return;
-    let parsed: { workflowInput: string; reportJson: unknown } | null = null;
+    let parsed: { pendingId: string } | null = null;
     try {
       parsed = JSON.parse(raw);
     } catch {
       try { sessionStorage.removeItem(PENDING_REPORT_KEY); } catch {}
       return;
     }
-    if (!parsed || typeof parsed.workflowInput !== "string" || !parsed.reportJson) return;
+    if (!parsed || typeof parsed.pendingId !== "string") return;
 
     let cancelled = false;
     savingRef.current = true;
@@ -137,7 +137,7 @@ export default function Home() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "include",
-          body: JSON.stringify(parsed),
+          body: JSON.stringify({ pendingId: parsed!.pendingId }),
         });
         if (!res.ok) return;
         const json = await res.json();
@@ -230,17 +230,18 @@ export default function Home() {
         throw new Error(err.error || `Server error: ${response.status}`);
       }
 
-      const data = await response.json();
-      setOutput(data);
+      const { report, pendingId } = await response.json();
+      setOutput(report);
       incrementUsage();
       setAppState("result");
       setReportIsPaid(false);
-      // Stash the freshly-generated report so it can be saved to the user's
-      // account — either immediately if signed in, or after they sign in.
+      // Stash the server-issued pendingId so the full report (including premium
+      // fields stored server-side) can be claimed when the user signs in.
+      // The actual report JSON is never held client-side before payment.
       try {
         sessionStorage.setItem(
           PENDING_REPORT_KEY,
-          JSON.stringify({ workflowInput: description.trim(), reportJson: data }),
+          JSON.stringify({ pendingId }),
         );
         sessionStorage.removeItem(SAVED_REPORT_KEY);
         setSavedReportId(null);
