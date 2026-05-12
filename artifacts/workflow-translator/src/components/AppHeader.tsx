@@ -44,10 +44,6 @@ export default function AppHeader() {
           </span>
         </a>
         <div className="flex items-center gap-3">
-          <span className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground bg-muted px-2.5 py-1 rounded-full">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            Analyst-quality output
-          </span>
           <Show when="signed-out">
             <button
               type="button"
