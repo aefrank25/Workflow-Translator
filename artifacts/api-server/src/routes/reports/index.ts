@@ -102,7 +102,15 @@ router.get("/:id", requireAuth, async (req: AuthedRequest, res) => {
 
 // POST /api/reports/:id/checkout — create a Stripe Checkout session to unlock
 // the full report. Auth + ownership enforced. Idempotent for already-paid reports.
+// Gated by ENABLE_PAID_CHECKOUT env var; returns 503 when not yet enabled.
 router.post("/:id/checkout", requireAuth, async (req: AuthedRequest, res) => {
+  if (process.env["ENABLE_PAID_CHECKOUT"] !== "true") {
+    res
+      .status(503)
+      .json({ error: "Paid checkout is not yet available. Join the waitlist." });
+    return;
+  }
+
   const rawId = req.params["id"];
   const id = typeof rawId === "string" ? rawId : undefined;
   if (!id || !UUID_RE.test(id)) {

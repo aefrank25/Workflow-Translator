@@ -76,13 +76,13 @@ function ImplementationSectionPreview({
           {description}
         </p>
         <p className="text-xs text-muted-foreground/90 mt-2 leading-relaxed">
-          Detailed implementation guidance available in the full workflow report.
+          Included in the complete workflow report.
         </p>
         <a
           href="#early-access"
           className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:opacity-80 transition-opacity mt-3"
         >
-          Get the detailed workflow report
+          Join the full report waitlist
           <span aria-hidden="true">→</span>
         </a>
       </div>
