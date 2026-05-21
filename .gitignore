@@ -48,6 +48,9 @@ yarn-error.log
 testem.log
 /typings
 attached_assets/Pasted-*.txt
+attached_assets/Screenshot_*.jpg
+attached_assets/targeted_element_*.png
+attached_assets/image_*.png
 
 # logs
 *.log
