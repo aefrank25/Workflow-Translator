@@ -47,6 +47,7 @@ npm-debug.log
 yarn-error.log
 testem.log
 /typings
+attached_assets/Pasted-*.txt
 
 # logs
 *.log
